@@ -2,7 +2,7 @@
   "format": "virtual-office/1",
   "title": "Taka Khata - personal money app",
   "createdAt": "2026-12-26T05:09:28.425583+00:00",
-  "status": "running",
+  "status": "done",
   "team": [
     {
       "id": "pm1",
@@ -35,7 +35,8 @@
       "name": "Mitu",
       "title": "QA Engineer",
       "model": "claude-opus-5-6",
-      "why": ""
+      "why": "",
+      "served": "claude-opus-5-6"
     },
     {
       "id": "reviewer1",
@@ -96,9 +97,9 @@
       "focus": "Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa",
       "assignee": "swe1",
       "deps": [],
-      "status": "review",
+      "status": "done",
       "model": "claude-opus-5-6",
-      "note": "Kaj shesh, kintu ekhono run kora hoyni, amar command chalanor upay nei. package.json, js/dates.js, js/calc.js ar duita test file banalam. Worked example er shob number test e ache. Cholate hobe: node --test test/dates.test.js test/calc.test.js\n\nPRD te ja osposhto, rule bodlaini:\n- 8.1: Dhaka 23:59 e UTC te shob shomoy eki tarikh, alada hoy shudhu 00:01 e. Duitai test korechi.\n- paceDaily er rounding lekha nei. Nearest paisa dhorechi.\n- limitWithoutGoal e shudhu \"floor\" lekha. Whole taka dhorechi.\n- salaryFrom ba goalFrom khali thakle ki hobe lekha nei. Shob mash e count korechi.\n- Bhobishsher tarikh er deposit ar dhar dewa ekhoni count hoy, withdrawal hoy na. Bhobishsher borrowed taka ashar age reserve o hoy na.\n- savingsBalance e \"all deposits\" hubohu rekhechi, tai startDate er ager deposit opening savings er shathe duibar dhora porte pare."
+      "note": "QA and security: Read only, not run. Formulas and exported names match the PRD. Worked example numbers (500, -210, 9,790, 489, 15,790) recompute correctly by hand. Results are integer paisa; paceDaily is rounded to the nearest paisa. No dependencies."
     },
     {
       "id": "R1-T2",
@@ -117,9 +118,9 @@
       "focus": "Schema, memory store ar demo data PRD er column ar function er nam mene cholbe",
       "assignee": "dev1",
       "deps": [],
-      "status": "review",
+      "status": "done",
       "model": "claude-sonnet-5-6",
-      "note": "schema, memory-store, demo-data, duita test likhechi; run hoyni. dates.js, calc.js lagbe. PRD osposhto: updatedAt format (ISO dhorechi), deposit/withdraw category (check kori na), khali dueDate (allow korechi)."
+      "note": "QA and security: Read only, not run. Tabs and column order match the PRD. Tests cover save, update, soft delete, duplicate id and every demo row. By my calculation the demo limit stays above 0, but no test checks that."
     },
     {
       "id": "R1-T3",
@@ -141,16 +142,16 @@
       "deps": [
         "R1-T2"
       ],
-      "status": "review",
+      "status": "done",
       "model": "claude-opus-5-6",
-      "note": "Google auth, Sheets store, config ar duita test file likhechi. Kono test run hoyni. js/dates.js ar js/calc.js o lagbe. Token shudhu Authorization header e.\n\nPRD te osposhto:\n- Bhul row chupchap bad pore, user jane na.\n- Row 1 er header onnorokom hole ki hobe lekha nei; ami error dei.\n- signOut e permission revoke hobe kina lekha nei; ami shudhu token bhuli."
+      "note": "QA and security: Read only, not run. All listed fake fetch cases exist. Token stays in a closure and goes only in the Bearer header; errors never quote Google. Writes are RAW. Minor: sheets-store.test.js also imports memory-store.js."
     }
   ],
   "rounds": [
     {
       "n": 1,
       "prompt": "Taka Khata app er round 1: shudhu hisab (logic) ar data storage. Ekhono kono screen, HTML ba CSS na.\n\nPuro niyom project er docs/PRD.md file e ache. Seta final: formula, column, file er nam ar function er nam bodlano jabe na. Protyek builder age docs/PRD.md er section 3, 5 ar 6 porbe.\n\nBanate hobe:\n1. package.json, js/dates.js, js/calc.js, ar test/dates.test.js, test/calc.test.js (PRD 3 ar 8.1 er protita case; worked example er protita number). Eta shobcheye kothin kaj.\n2. js/schema.js, js/memory-store.js, js/demo-data.js ar test/schema.test.js, test/memory-store.test.js. Demo data te salary, freelance, fixed cost, joma, tin dhoroner due ar partial repayment thakbe.\n3. js/google-auth.js, js/sheets-store.js, js/config.js (export const CLIENT_ID = '') ar test/google-auth.test.js, test/sheets-store.test.js. Test e fake fetch diye Sheets/Drive API nokol korte hobe: file toiri, abar khuje pawa, missing tab, save, update, soft delete, duplicate id, 401, network error.\n   API: Drive GET/POST https://www.googleapis.com/drive/v3/files (q te appProperties has { key='app' and value='taka-khata' } and trashed = false); Sheets https://sheets.googleapis.com/v4/spreadsheets/{id}, :batchUpdate, /values:batchGet, /values/{range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS, /values:batchUpdate. Token shudhu Authorization: Bearer header e.\n\nNiyom: kono dependency na, plain ES module, node --test. Money shob somoy integer paisa. Code chhoto ar porishkar. Ei tin ta kaj alada file e, tai eksathe choltei pare; 3 number shudhu js/schema.js import korbe. README lagbe na. Ami nije test chaliye dekhbo.",
-      "status": "running",
+      "status": "done",
       "startedAt": "2026-12-26T05:09:28.501Z",
       "goal": "PRD onujayi Taka Khata r hisab logic ar data storage layer, test shoho, kono screen ba dependency chhara toiri kora.",
       "focus": [
@@ -159,7 +160,9 @@
         "Google auth ar Sheets storage nirapod, token shudhu Authorization header e",
         "Kono dependency, screen, HTML, CSS ba README na; plain ES module ar node --test"
       ],
-      "decision": "Rafiq hisab korbe, Sadia age schema ar memory store, tarpor Google Sheets. PRD te osposhto kichu thakle builder report e janabe, nije bodlabe na. Token shudhu header e. Protyeke nijer test chaliye asol fol janabe."
+      "decision": "Rafiq hisab korbe, Sadia age schema ar memory store, tarpor Google Sheets. PRD te osposhto kichu thakle builder report e janabe, nije bodlabe na. Token shudhu header e. Protyeke nijer test chaliye asol fol janabe.",
+      "report": "Round 1 er hisab, data storage ar Google Sheets er code ready. Age js/calc.js khulun, tarpor project folder e node --test chalan. Ami shudhu code ar test pore miliyechi, test chalai nai, tai pass korbe kina apni chaliye nishchit hoben. Asol Google sign-in ba asol Sheet diye kichu test hoy nai, shudhu nokol API er test lekha ache. Kono screen ekhono nai.",
+      "endedAt": "2026-12-26T05:16:22.281Z"
     }
   ],
   "usage": {
@@ -176,6 +179,11 @@
     "swe1": {
       "input": 58181,
       "output": 23669,
+      "calls": 1
+    },
+    "qa1": {
+      "input": 70427,
+      "output": 10575,
       "calls": 1
     }
   },

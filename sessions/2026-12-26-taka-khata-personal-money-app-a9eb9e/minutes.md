@@ -55,8 +55,16 @@ PRD te osposhto:
 - Row 1 er header onnorokom hole ki hobe lekha nei; ami error dei.
 - signOut e permission revoke hobe kina lekha nei; ami shudhu token bhuli.
 
+### QA and security check the work
+
+**Mitu:** Code ar test pore dekhechi, kichu chalai nai. Tin tai criteria mile, exploit korar moto security durbolota pai nai. Test pass kora ekhono baki, MD nije chalaben. Asol Google account diye o test hoy nai.
+
+### CEO reports to the MD
+
+**CEO:** Round 1 er hisab, data storage ar Google Sheets er code ready. Age js/calc.js khulun, tarpor project folder e node --test chalan. Ami shudhu code ar test pore miliyechi, test chalai nai, tai pass korbe kina apni chaliye nishchit hoben. Asol Google sign-in ba asol Sheet diye kichu test hoy nai, shudhu nokol API er test lekha ache. Kono screen ekhono nai.
+
 ## Board
 
-- [ ] R1-T1 Date ar hisab er logic, test shoho (Rafiq, review) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
-- [ ] R1-T2 Schema, memory store ar demo data (Sadia, review) - focus: Schema, memory store ar demo data PRD er column ar function er nam mene cholbe
-- [ ] R1-T3 Google auth ar Sheets store, fake fetch test shoho (Sadia, review) - focus: Google auth ar Sheets storage nirapod, token shudhu Authorization header e
+- [x] R1-T1 Date ar hisab er logic, test shoho (Rafiq, done) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
+- [x] R1-T2 Schema, memory store ar demo data (Sadia, done) - focus: Schema, memory store ar demo data PRD er column ar function er nam mene cholbe
+- [x] R1-T3 Google auth ar Sheets store, fake fetch test shoho (Sadia, done) - focus: Google auth ar Sheets storage nirapod, token shudhu Authorization header e

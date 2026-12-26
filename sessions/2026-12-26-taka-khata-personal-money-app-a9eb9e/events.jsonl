@@ -66,3 +66,31 @@
 {"seq":66,"t":1798262093501,"type":"think","who":"dev1","on":false}
 {"seq":67,"t":1798262093501,"type":"say","who":"dev1","text":"Google auth, Sheets store, config ar duita test file likhechi. Kono test run hoyni. js/dates.js ar js/calc.js o lagbe. Token shudhu Authorization header e.\n\nPRD te osposhto:\n- Bhul row chupchap bad pore, user jane na.\n- Row 1 er header onnorokom hole ki hobe lekha nei; ami error dei.\n- signOut e permission revoke hobe kina lekha nei; ami shudhu token bhuli."}
 {"seq":68,"t":1798262093501,"type":"task","id":"R1-T3","status":"review","note":"Google auth, Sheets store, config ar duita test file likhechi. Kono test run hoyni. js/dates.js ar js/calc.js o lagbe. Token shudhu Authorization header e.\n\nPRD te osposhto:\n- Bhul row chupchap bad pore, user jane na.\n- Row 1 er header onnorokom hole ki hobe lekha nei; ami error dei.\n- signOut e permission revoke hobe kina lekha nei; ami shudhu token bhuli."}
+{"seq":69,"t":1798262093574,"type":"phase","phase":"review","label":"QA and security check the work"}
+{"seq":70,"t":1798262093575,"type":"think","who":"qa1","on":true}
+{"seq":71,"t":1798262096141,"type":"tool","who":"qa1","tool":"Glob","target":"."}
+{"seq":72,"t":1798262097163,"type":"tool","who":"qa1","tool":"Read","target":"docs/PRD.md"}
+{"seq":73,"t":1798262099270,"type":"tool","who":"qa1","tool":"Read","target":"package.json"}
+{"seq":74,"t":1798262100441,"type":"tool","who":"qa1","tool":"Read","target":"js/dates.js"}
+{"seq":75,"t":1798262101669,"type":"tool","who":"qa1","tool":"Read","target":"js/calc.js"}
+{"seq":76,"t":1798262102796,"type":"tool","who":"qa1","tool":"Read","target":"js/schema.js"}
+{"seq":77,"t":1798262103923,"type":"tool","who":"qa1","tool":"Read","target":"js/memory-store.js"}
+{"seq":78,"t":1798262105048,"type":"tool","who":"qa1","tool":"Read","target":"js/demo-data.js"}
+{"seq":79,"t":1798262106279,"type":"tool","who":"qa1","tool":"Read","target":"js/google-auth.js"}
+{"seq":80,"t":1798262107404,"type":"tool","who":"qa1","tool":"Read","target":"js/sheets-store.js"}
+{"seq":81,"t":1798262108632,"type":"tool","who":"qa1","tool":"Read","target":"js/config.js"}
+{"seq":82,"t":1798262109760,"type":"tool","who":"qa1","tool":"Read","target":"test/dates.test.js"}
+{"seq":83,"t":1798262110885,"type":"tool","who":"qa1","tool":"Read","target":"test/calc.test.js"}
+{"seq":84,"t":1798262112012,"type":"tool","who":"qa1","tool":"Read","target":"test/schema.test.js"}
+{"seq":85,"t":1798262113240,"type":"tool","who":"qa1","tool":"Read","target":"test/memory-store.test.js"}
+{"seq":86,"t":1798262114367,"type":"tool","who":"qa1","tool":"Read","target":"test/google-auth.test.js"}
+{"seq":87,"t":1798262115494,"type":"tool","who":"qa1","tool":"Read","target":"test/sheets-store.test.js"}
+{"seq":88,"t":1798262182279,"type":"usage","who":"qa1","model":"claude-opus-5-6","served":"claude-opus-5-6","input":70427,"output":10575,"calls":1}
+{"seq":89,"t":1798262182279,"type":"think","who":"qa1","on":false}
+{"seq":90,"t":1798262182279,"type":"say","who":"qa1","text":"Code ar test pore dekhechi, kichu chalai nai. Tin tai criteria mile, exploit korar moto security durbolota pai nai. Test pass kora ekhono baki, MD nije chalaben. Asol Google account diye o test hoy nai."}
+{"seq":91,"t":1798262182280,"type":"task","id":"R1-T1","status":"done","note":"QA and security: Read only, not run. Formulas and exported names match the PRD. Worked example numbers (500, -210, 9,790, 489, 15,790) recompute correctly by hand. Results are integer paisa; paceDaily is rounded to the nearest paisa. No dependencies."}
+{"seq":92,"t":1798262182280,"type":"task","id":"R1-T2","status":"done","note":"QA and security: Read only, not run. Tabs and column order match the PRD. Tests cover save, update, soft delete, duplicate id and every demo row. By my calculation the demo limit stays above 0, but no test checks that."}
+{"seq":93,"t":1798262182280,"type":"task","id":"R1-T3","status":"done","note":"QA and security: Read only, not run. All listed fake fetch cases exist. Token stays in a closure and goes only in the Bearer header; errors never quote Google. Writes are RAW. Minor: sheets-store.test.js also imports memory-store.js."}
+{"seq":94,"t":1798262182280,"type":"phase","phase":"report","label":"CEO reports to the MD"}
+{"seq":95,"t":1798262182281,"type":"say","who":"ceo","text":"Round 1 er hisab, data storage ar Google Sheets er code ready. Age js/calc.js khulun, tarpor project folder e node --test chalan. Ami shudhu code ar test pore miliyechi, test chalai nai, tai pass korbe kina apni chaliye nishchit hoben. Asol Google sign-in ba asol Sheet diye kichu test hoy nai, shudhu nokol API er test lekha ache. Kono screen ekhono nai."}
+{"seq":96,"t":1798262182281,"type":"end","status":"done","text":""}
