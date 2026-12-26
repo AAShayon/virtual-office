@@ -1,0 +1,175 @@
+:root {
+  --bg: #fbf3e4;
+  --card: #ffffff;
+  --ink: #2b1d0e;
+  --muted: #6b5540;
+  --accent: #a4471b;
+  --accent-dark: #7d3512;
+  --line: #e6d3b8;
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", "Kalpurush", "Nirmala UI", "Bangla MN", "Kohinoor Bangla", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+.shop-header {
+  background: var(--accent);
+  color: #fff;
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+
+.shop-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.tagline {
+  margin: 0.25rem 0 0;
+  font-size: 0.9375rem;
+  opacity: 0.92;
+}
+
+main {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.menu-title {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.menu-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0.875rem 1rem;
+}
+
+.item-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.item-price {
+  white-space: nowrap;
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.total-box {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#total-btn {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.875rem 1rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#total-btn:hover {
+  background: var(--accent-dark);
+}
+
+#total-btn:active {
+  background: var(--accent-dark);
+  transform: translateY(1px);
+}
+
+#total-btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.total-out {
+  margin: 0;
+  padding: 0.875rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent-dark);
+}
+
+.shop-footer {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.shop-footer p {
+  margin: 0;
+}
+
+@media (min-width: 480px) {
+  .shop-header {
+    padding: 1.75rem 1rem;
+  }
+
+  .shop-header h1 {
+    font-size: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #total-btn {
+    transition: none;
+  }
+}

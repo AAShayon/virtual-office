@@ -31,6 +31,10 @@
 
 ### Project Manager puts up the board
 
+### Team at work
+
+**Tanvir:** তিনটি ফাইল বানালাম: index.html (বাংলা হেডার, মেনু, মোট বাটন, CSP), styles.css (মোবাইল-ফার্স্ট, ৫২px বাটন), script.js (এক ITEMS অ্যারো থেকে মেনু ও ৭০ টাকার মোট)। এখনো চালিয়ে দেখা হয়নি।
+
 ## Board
 
-- [ ] R1-T1 Build cha-er dokan one-page site (Tanvir, todo) - focus: Bangla text throughout
+- [ ] R1-T1 Build cha-er dokan one-page site (Tanvir, review) - focus: Bangla text throughout
