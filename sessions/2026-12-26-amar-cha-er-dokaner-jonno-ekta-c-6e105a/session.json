@@ -27,7 +27,7 @@
       "title": "Senior Software Engineer",
       "model": "claude-haiku-5-5",
       "why": "",
-      "served": "claude-haiku-5-5"
+      "served": "deepseek-v4.1-flash"
     },
     {
       "id": "qa1",
@@ -107,8 +107,9 @@
       "focus": "File list: index.html, styles.css, script.js",
       "assignee": "swe1",
       "deps": [],
-      "status": "todo",
-      "model": "agentrouter:deepseek-v4.1-flash"
+      "status": "review",
+      "model": "agentrouter:deepseek-v4.1-flash",
+      "note": "README.md banano hoyeche, 34 line, Banglish e. File list, khola, dam bodlanor step (save, refresh, total button verify) ache. Dam `index.html` e na, `script.js` er `ITEMS` e — tai instruction oi moto dewa. Kono external link/password/third-party code nei. Run kora hoyni."
     }
   ],
   "rounds": [
@@ -150,9 +151,9 @@
       "calls": 2
     },
     "swe1": {
-      "input": 20435,
-      "output": 4603,
-      "calls": 1
+      "input": 39234,
+      "output": 6058,
+      "calls": 2
     },
     "qa1": {
       "input": 3749,

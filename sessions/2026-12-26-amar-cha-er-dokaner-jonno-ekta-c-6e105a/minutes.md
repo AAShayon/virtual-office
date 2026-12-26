@@ -74,7 +74,11 @@
 
 ### Project Manager puts up the board
 
+### Team at work
+
+**Tanvir:** README.md banano hoyeche, 34 line, Banglish e. File list, khola, dam bodlanor step (save, refresh, total button verify) ache. Dam `index.html` e na, `script.js` er `ITEMS` e — tai instruction oi moto dewa. Kono external link/password/third-party code nei. Run kora hoyni.
+
 ## Board
 
 - [x] R1-T1 Build cha-er dokan one-page site (Tanvir, done) - focus: Bangla text throughout
-- [ ] R2-T1 Write Banglish README.md (Tanvir, todo) - focus: File list: index.html, styles.css, script.js
+- [ ] R2-T1 Write Banglish README.md (Tanvir, review) - focus: File list: index.html, styles.css, script.js
