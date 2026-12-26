@@ -133,7 +133,8 @@
       "deps": [
         "R1-T2"
       ],
-      "status": "todo"
+      "status": "review",
+      "note": "style.css banalam t1/t2-r class/id use kore (.tea-card, .qty-btn, #total-btn, #total). 360px-e ek column, overflow-x hidden, 44px tap target, maroon/cream theme, Bangla font stack — kono @import/CDN/inline style nai. Kono browser-e run kori ni, tai test howa hoy nai."
     },
     {
       "id": "R1-T4",
@@ -184,9 +185,9 @@
       "calls": 1
     },
     "designer1": {
-      "input": 605,
-      "output": 91,
-      "calls": 1
+      "input": 20270,
+      "output": 2253,
+      "calls": 2
     },
     "swe1": {
       "input": 56623,

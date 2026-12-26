@@ -1,0 +1,200 @@
+/* আমার চা — R1-T3 Mobile-first responsive Bangla styling
+   No external URLs, no @import, no CDN. */
+
+:root {
+  --maroon: #6B2E2E;
+  --maroon-dark: #4A1F1F;
+  --maroon-light: #8A3E3E;
+  --cream: #FBF3E4;
+  --cream-dark: #F3E6CE;
+  --ink: #2E1A12;
+  --card: #FFFDF6;
+  --border: #E4D3B8;
+  --focus: #C87A2E;
+  --radius: 12px;
+  --font-bn: "Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", "Vrinda", sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0.75rem;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: var(--font-bn);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--cream);
+}
+
+main {
+  max-width: 40rem;
+  margin: 0 auto;
+  width: 100%;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--maroon-dark);
+  text-align: center;
+}
+
+#menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  min-width: 0;
+}
+
+/* Tea cards stack in one column at 360px */
+.tea-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.875rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(74, 31, 31, 0.12);
+}
+
+.tea-name {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--maroon-dark);
+  overflow-wrap: break-word;
+}
+
+.tea-price {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--maroon);
+}
+
+/* +/- buttons: minimum 44px tap target */
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.qty-btn {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--maroon-dark);
+  background: var(--cream-dark);
+  border: 2px solid var(--maroon);
+  border-radius: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.qty-btn:active {
+  background: var(--maroon-light);
+  color: #FFFFFF;
+}
+
+.qty-value {
+  min-width: 2.5ch;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Total button: prominent, 44px+ tap target */
+#total-btn {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.75rem 1rem;
+  font-family: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--maroon);
+  border: 2px solid var(--maroon-dark);
+  border-radius: var(--radius);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 4px rgba(74, 31, 31, 0.25);
+}
+
+#total-btn:active {
+  background: var(--maroon-dark);
+}
+
+/* Total area: large and clear */
+#total {
+  display: block;
+  min-height: 3rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--maroon-dark);
+  background: var(--cream-dark);
+  border: 1px dashed var(--maroon);
+  border-radius: var(--radius);
+  text-align: center;
+}
+
+:is(#total-btn, .qty-btn):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (min-width: 600px) {
+  body {
+    padding: 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.875rem;
+  }
+
+  /* Two columns on larger screens */
+  #menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  #total-btn {
+    font-size: 1.25rem;
+  }
+}
+
+@media (min-width: 900px) {
+  #menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 56rem;
+  }
+
+  main {
+    max-width: 56rem;
+  }
+}

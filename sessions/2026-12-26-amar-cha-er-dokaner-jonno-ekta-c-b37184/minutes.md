@@ -39,9 +39,11 @@
 
 **Tanvir:** script.js-e calculateTotal (pure function, teas array ar state theke jog, 0 quantity bad) ar updateTotal add korechi; #total-btn click-e textContent diye "মোট: ৳X" dekhay. index.html-e already #total-btn ar #total chhilo, tai change lage ni. Kichhui run kori ni, tai ekhono test hoyni.
 
+**Mim:** style.css banalam t1/t2-r class/id use kore (.tea-card, .qty-btn, #total-btn, #total). 360px-e ek column, overflow-x hidden, 44px tap target, maroon/cream theme, Bangla font stack — kono @import/CDN/inline style nai. Kono browser-e run kori ni, tai test howa hoy nai.
+
 ## Board
 
 - [ ] R1-T1 Create single page and 4-tea Bangla menu (Tanvir, review) - focus: Bangla menu with 4 teas and prices
 - [ ] R1-T2 Show total price on button click (Tanvir, review) - focus: Button click shows total price
-- [ ] R1-T3 Mobile-first responsive Bangla styling (Mim, todo) - focus: Mobile-friendly responsive layout
+- [ ] R1-T3 Mobile-first responsive Bangla styling (Mim, review) - focus: Mobile-friendly responsive layout
 - [ ] R1-T4 Finalize local-only single-page wiring (Tanvir, todo) - focus: Single one-page site
