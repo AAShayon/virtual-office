@@ -8,9 +8,9 @@ const DAILY = [
 ];
 const EXTRAS = { 7: [500, 'mobile'], 14: [850, 'health'], 21: [1500, 'shopping'] };
 const FIXED = [
-  ['demo-rent', 'Basa bhara', 18000, 'home'],
-  ['demo-net', 'Internet', 1200, 'bills'],
-  ['demo-family', 'Barite pathano', 5000, 'family'],
+  ['demo-rent', 'বাসা ভাড়া', 18000, 'home'],
+  ['demo-net', 'ইন্টারনেট', 1200, 'bills'],
+  ['demo-family', 'বাড়িতে পাঠানো', 5000, 'family'],
 ];
 
 const paisa = (taka) => taka * 100;
@@ -46,10 +46,10 @@ export function demoData(today) {
 
   for (let n = 11; n >= 0; n--) {
     const month = ago(n);
-    entry(day(month, 1), 'income', 60000, 'salary', 'Beton');
-    if (n % 2 === 1) entry(day(month, 12), 'income', 8000 + (n % 3) * 2000, 'freelance', 'Freelance kaj');
-    entry(day(month, 2), 'deposit', 8000, '', 'Joma');
-    if (n === 4) entry(day(month, 18), 'withdraw', 3000, '', 'Joma theke tola');
+    entry(day(month, 1), 'income', 60000, 'salary', 'বেতন');
+    if (n % 2 === 1) entry(day(month, 12), 'income', 8000 + (n % 3) * 2000, 'freelance', 'ফ্রিল্যান্স কাজ');
+    entry(day(month, 2), 'deposit', 8000, '', 'জমা');
+    if (n === 4) entry(day(month, 18), 'withdraw', 3000, '', 'জমা থেকে তোলা');
     for (const [id, name, taka, category] of FIXED) entry(day(month, 5), 'expense', taka, category, name, id);
     for (let d = 1; d <= daysInMonth(month); d++) {
       const [taka, category] = DAILY[(d + n) % DAILY.length];
@@ -63,10 +63,10 @@ export function demoData(today) {
     updatedAt: stamp(date), deleted: false,
   });
   data.dues = [
-    due('demo-lent', day(ago(2), 10), 'lent', 'Rakib', 5000, day(ago(-1), 10)),
-    due('demo-lent-new', day(thisMonth, 1), 'lent', 'Nadia', 2000, day(ago(-1), 15)),
-    due('demo-borrowed', day(ago(1), 8), 'borrowed', 'Shuvo', 6000, day(thisMonth, daysInMonth(thisMonth))),
-    due('demo-baki', day(thisMonth, 1), 'baki', 'Karim Store', 1250, day(ago(-1), 5), 'food'),
+    due('demo-lent', day(ago(2), 10), 'lent', 'রাকিব', 5000, day(ago(-1), 10)),
+    due('demo-lent-new', day(thisMonth, 1), 'lent', 'নাদিয়া', 2000, day(ago(-1), 15)),
+    due('demo-borrowed', day(ago(1), 8), 'borrowed', 'শুভ', 6000, day(thisMonth, daysInMonth(thisMonth))),
+    due('demo-baki', day(thisMonth, 1), 'baki', 'করিম স্টোর', 1250, day(ago(-1), 5), 'food'),
   ];
 
   const repayment = (id, dueId, date, taka) => ({

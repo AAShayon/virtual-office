@@ -140,9 +140,9 @@ const WORDS = {
   'setup.addFixed': ['আরেকটা খরচ', 'Another cost'],
   'setup.start': ['খাতা শুরু করুন', 'Start the ledger'],
 
-  'home.todayLimit': ['আজ খরচ করতে পারবেন', 'You can spend today'],
+  'home.todayLimit': ['আজকের লিমিট', 'Today’s limit'],
   'home.spentToday': ['আজ খরচ হয়েছে', 'Spent today'],
-  'home.leftToday': ['আজ আর বাকি', 'Left today'],
+  'home.leftToday': ['আজ আর খরচ করতে পারবেন', 'You can still spend today'],
   'home.overToday': ['আজ {amount} বেশি খরচ হয়েছে', 'Over today’s limit by {amount}'],
   'home.tomorrow': ['কালকের লিমিট', 'Tomorrow’s limit'],
   'home.lastDay': ['আজ মাসের শেষ দিন', 'Last day of the month'],

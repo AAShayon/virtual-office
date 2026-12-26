@@ -61,10 +61,10 @@ function entryRow(state, entry) {
 }
 
 export function welcome(state) {
-  return String(html`<div class="welcome">
+  return String(html`<div class="welcome intro">
     ${languageChips()}
-    <p class="muted">${t('app.name')}</p>
-    <h1>${t('welcome.title')}</h1>
+    <div class="khata cover"><h1>${t('app.name')}</h1><p>${t('app.tagline')}</p></div>
+    <h2>${t('welcome.title')}</h2>
     <p>${t('welcome.text')}</p>
     <ul>${['welcome.point1', 'welcome.point2', 'welcome.point3'].map((key) => html`<li>${t(key)}</li>`)}</ul>
     ${button(state, state.clientId ? 'sign-in' : 'show-guide', '', t('welcome.google'), 'btn-primary')}
@@ -105,12 +105,13 @@ export function setup(state) {
 }
 
 function limitCard(plan) {
+  const short = plan.shortfall > 0;
   return html`<div class="khata">
-    <p class="khata-label">${t('home.todayLimit')}</p>
-    <p class="khata-amount">${money(plan.todayLimit)}</p>
+    <p class="khata-label">${t('home.leftToday')}</p>
+    <p class="khata-amount">${money(short ? 0 : Math.max(0, plan.leftToday))}</p>
     <div class="khata-split">
+      <div><span>${t('home.todayLimit')}</span><strong>${money(short ? 0 : plan.todayLimit)}</strong></div>
       <div><span>${t('home.spentToday')}</span><strong>${money(plan.spentToday)}</strong></div>
-      <div><span>${t('home.leftToday')}</span><strong>${money(plan.leftToday)}</strong></div>
     </div>
     ${plan.shortfall > 0
       ? html`<p class="khata-flag">${icon('alert')}<span>${t('home.over')}</span></p>`
@@ -161,9 +162,10 @@ export function home(state) {
   const { data, today } = state;
   const plan = state.plan ?? monthPlan(data, today);
   const latest = [...data.entries].sort(newest).slice(0, 5);
+  const wholeTaka = (paisa) => money(Math.round(paisa / 100) * 100);
   return screen(t('nav.home'), html`
-    <p class="muted">${dateLabel(today)}</p>
-    ${state.demo ? html`<div class="notice"><span>${t('demo.note')}</span>${button(state, 'sign-out', '', t('demo.exit'), 'btn-small')}</div>` : ''}
+    <p class="muted home-date">${dateLabel(today)}</p>
+    ${state.demo ? html`<div class="demo-line"><span>${t('demo.note')}</span><button type="button" class="link" data-action="sign-out" data-id="" ${off(state)}>${t('demo.exit')}</button></div>` : ''}
     ${data.skipped > 0 ? html`<div class="notice notice-warn">${icon('alert')}<span>${t('home.skipped', { n: data.skipped })}</span>${button(state, 'reload', '', t('common.reload'), 'btn-small')}</div>` : ''}
     <div class="cols">
       <div class="col">
@@ -172,9 +174,9 @@ export function home(state) {
         <div class="stats">
           ${stat(t('home.tomorrow'), plan.tomorrowLimit === null ? t('home.lastDay') : money(plan.tomorrowLimit))}
           ${stat(t('home.canSave'), money(plan.canSave))}
-          ${stat(t('home.projected'), money(plan.projectedSave))}
+          ${stat(t('home.projected'), wholeTaka(plan.projectedSave))}
         </div>
-        <p class="muted small">${t('home.daysLeft', { days: plan.daysLeft })} · ${t('home.pace', { amount: money(plan.paceDaily) })}</p>
+        <p class="muted small">${t('home.daysLeft', { days: plan.daysLeft })} · ${t('home.pace', { amount: wholeTaka(plan.paceDaily) })}</p>
         ${calculation(plan)}
       </div>
       <div class="col">
