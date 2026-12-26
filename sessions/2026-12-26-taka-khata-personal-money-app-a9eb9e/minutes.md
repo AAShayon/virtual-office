@@ -165,6 +165,14 @@ Kaj 2 chhoto bhage abar korte chai. Budget baraben?
 
 **Rafiq:** js/app.js banalam, onno file chhuini. Kichhui run ba test kora hoyni. MD server diye khule #demo-te dekhben: sign-in chhara Aj screen, lekha jog, bodlano, mocha. Google sign-in, Sheet-e save ar store-er notun id neowa jachai hoyni.
 
+### QA and security check the work
+
+**Mitu:** Tin ta task e pass, security teo exploit korar moto kichu pai nai. Shudhu code pore dekhechi, kichu chalai nai. Builder der report ar ager version amar kache nai, tai test er fol ar 'onno file bodlay nai' confirm korte pari nai.
+
+### CEO reports to the MD
+
+**CEO:** Taka Khata round 3 er code ready: choto shongshodhon, form ar app.js. Work folder e terminal khule python3 -m http.server 8000 chalan, tarpor browser e http://localhost:8000/#demo khulun. index.html e double-click korle app cholbe na. QA shudhu code pore dekheche; browser, Google sign-in ba automatic test chalay nai. Asol Google Sheet er jonno age app er guide dekhe Client ID boshate hobe.
+
 ## Board
 
 - [x] R1-T1 Date ar hisab er logic, test shoho (Rafiq, done) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
@@ -173,6 +181,6 @@ Kaj 2 chhoto bhage abar korte chai. Budget baraben?
 - [x] R2-T1 App er base, style, bhasha ar chart (Farhana, done) - focus: Phone ar desktop dui size ei porishkar dekhabe
 - [ ] R2-T2 Forms, app er control, prepare() ar skipped (Rafiq, failed) - focus: prepare() ar skipped shongshodhon test shoho
 - [x] R2-T3 Shob screen er views (Sadia, done) - focus: Demo mode e puro app shuru theke shesh porjonto cholbe
-- [ ] R3-T1 Task A: choto shongshodhon, test shoho (Sadia, review) - focus: docs/ROUND3.md er brief hubohu mana
-- [ ] R3-T2 Task B: js/forms.js (Rafiq, review) - focus: Budget choto: file ekbar pora, ekbar lekha
-- [ ] R3-T3 Task C: js/app.js (Rafiq, review) - focus: MD nije browser e app chaliye dekhte parben
+- [x] R3-T1 Task A: choto shongshodhon, test shoho (Sadia, done) - focus: docs/ROUND3.md er brief hubohu mana
+- [x] R3-T2 Task B: js/forms.js (Rafiq, done) - focus: Budget choto: file ekbar pora, ekbar lekha
+- [x] R3-T3 Task C: js/app.js (Rafiq, done) - focus: MD nije browser e app chaliye dekhte parben
