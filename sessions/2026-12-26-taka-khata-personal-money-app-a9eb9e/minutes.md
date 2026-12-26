@@ -33,8 +33,12 @@
 
 ### Project Manager puts up the board
 
+### Team at work
+
+**Sadia:** schema, memory-store, demo-data, duita test likhechi; run hoyni. dates.js, calc.js lagbe. PRD osposhto: updatedAt format (ISO dhorechi), deposit/withdraw category (check kori na), khali dueDate (allow korechi).
+
 ## Board
 
-- [ ] R1-T1 Date ar hisab er logic, test shoho (Rafiq, todo) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
-- [ ] R1-T2 Schema, memory store ar demo data (Sadia, todo) - focus: Schema, memory store ar demo data PRD er column ar function er nam mene cholbe
+- [ ] R1-T1 Date ar hisab er logic, test shoho (Rafiq, doing) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
+- [ ] R1-T2 Schema, memory store ar demo data (Sadia, review) - focus: Schema, memory store ar demo data PRD er column ar function er nam mene cholbe
 - [ ] R1-T3 Google auth ar Sheets store, fake fetch test shoho (Sadia, todo) - focus: Google auth ar Sheets storage nirapod, token shudhu Authorization header e

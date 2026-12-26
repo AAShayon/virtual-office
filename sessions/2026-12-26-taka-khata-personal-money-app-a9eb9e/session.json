@@ -50,7 +50,8 @@
       "name": "Sadia",
       "title": "Software Developer",
       "model": "claude-sonnet-5-6",
-      "why": ""
+      "why": "",
+      "served": "claude-sonnet-5-6"
     }
   ],
   "epics": [
@@ -94,7 +95,7 @@
       "focus": "Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa",
       "assignee": "swe1",
       "deps": [],
-      "status": "todo",
+      "status": "doing",
       "model": "claude-opus-5-6"
     },
     {
@@ -114,8 +115,9 @@
       "focus": "Schema, memory store ar demo data PRD er column ar function er nam mene cholbe",
       "assignee": "dev1",
       "deps": [],
-      "status": "todo",
-      "model": "claude-sonnet-5-6"
+      "status": "review",
+      "model": "claude-sonnet-5-6",
+      "note": "schema, memory-store, demo-data, duita test likhechi; run hoyni. dates.js, calc.js lagbe. PRD osposhto: updatedAt format (ISO dhorechi), deposit/withdraw category (check kori na), khali dueDate (allow korechi)."
     },
     {
       "id": "R1-T3",
@@ -161,6 +163,11 @@
     "ceo": {
       "input": 1624,
       "output": 3671,
+      "calls": 1
+    },
+    "dev1": {
+      "input": 48788,
+      "output": 14558,
       "calls": 1
     }
   },
