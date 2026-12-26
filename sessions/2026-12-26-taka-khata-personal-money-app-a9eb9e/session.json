@@ -62,7 +62,7 @@
       "title": "UI Designer",
       "model": "claude-sonnet-5-6",
       "why": "",
-      "served": "claude-sonnet-5-6"
+      "served": "claude-opus-5-6"
     }
   ],
   "epics": [
@@ -350,7 +350,7 @@
       "deps": [],
       "status": "review",
       "model": "claude-sonnet-5-6",
-      "note": "1 views.js, i18n.js: main number\n2 views.js: whole taka\n3 views.js, app.css: demo line\n4 app.css: sticky Save\n5 views.js, app.css: welcome\n6 demo-data.js: Bangla names\n7 app.css: 8px\n\nTest, browser, 360x740, light/dark chalai ni."
+      "note": "1 views.js, i18n.js: main number\n2 views.js: whole taka\n3 views.js, app.css: demo line\n4 app.css: sticky Save; ebar save error Save bar er thik upore\n5 views.js, app.css: welcome\n6 demo-data.js: Bangla names\n7 app.css: 8px\n\nTest, browser, 360x740, light/dark chalai ni."
     },
     {
       "id": "R4-T2",
@@ -368,9 +368,9 @@
       "focus": "docs/ROUND4.md er Task B onujayi README.md lekha",
       "assignee": "dev1",
       "deps": [],
-      "status": "review",
+      "status": "done",
       "model": "claude-haiku-5-5",
-      "note": "I created README.md in the project root, covering each Task B point in ROUND4.md: a Banglish summary, demo link, privacy, local run, tests, client ID location, and one line per js/ file. I did not change any other file. Nothing is run or tested yet. The file is about 65 lines, not 40. The `npm test` wording and port 8000 are not checked against package.json."
+      "note": "QA and security: README.md root e, Task B er shob bishoy ache. Scope, token, localStorage ar js file list code er sathe mile. Asol Client ID, token, email ba test er dabi nei. Proay 62 line, chawa chhilo about 40; fail korar moto na."
     }
   ],
   "rounds": [
@@ -456,14 +456,14 @@
       "calls": 3
     },
     "qa1": {
-      "input": 339569,
-      "output": 31112,
-      "calls": 3
+      "input": 487624,
+      "output": 39977,
+      "calls": 4
     },
     "designer1": {
-      "input": 246532,
-      "output": 53462,
-      "calls": 2
+      "input": 310937,
+      "output": 56525,
+      "calls": 3
     }
   },
   "id": "2026-12-26-taka-khata-personal-money-app-a9eb9e",

@@ -222,6 +222,22 @@ Kaj 2 chhoto bhage abar korte chai. Budget baraben?
 
 Test, browser, 360x740, light/dark chalai ni.
 
+### QA and security check the work
+
+**Mitu:** Code pore dekhechi, kichu chalaini. README pass. Task A er 7 ta point code e ache, kintu sticky Save bar er karone save fail korle error lekha screen er niche dhaka pore. CSS e chhoto ekta fix lagbe.
+
+### Fixing what the checks found
+
+**Farhana:** 1 views.js, i18n.js: main number
+2 views.js: whole taka
+3 views.js, app.css: demo line
+4 app.css: sticky Save; ebar save error Save bar er thik upore
+5 views.js, app.css: welcome
+6 demo-data.js: Bangla names
+7 app.css: 8px
+
+Test, browser, 360x740, light/dark chalai ni.
+
 ## Board
 
 - [x] R1-T1 Date ar hisab er logic, test shoho (Rafiq, done) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
@@ -234,4 +250,4 @@ Test, browser, 360x740, light/dark chalai ni.
 - [x] R3-T2 Task B: js/forms.js (Rafiq, done) - focus: Budget choto: file ekbar pora, ekbar lekha
 - [x] R3-T3 Task C: js/app.js (Rafiq, done) - focus: MD nije browser e app chaliye dekhte parben
 - [ ] R4-T1 Task A: screen er shongshodhon (Farhana, review) - focus: docs/ROUND4.md er Task A er protita screen shongshodhon kora
-- [ ] R4-T2 Task B: README.md (Sadia, review) - focus: docs/ROUND4.md er Task B onujayi README.md lekha
+- [x] R4-T2 Task B: README.md (Sadia, done) - focus: docs/ROUND4.md er Task B onujayi README.md lekha

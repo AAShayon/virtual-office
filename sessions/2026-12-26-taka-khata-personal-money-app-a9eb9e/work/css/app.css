@@ -245,6 +245,12 @@ legend { padding: 0; margin-bottom: .5rem; font-weight: 600; }
   margin: 1rem -1rem 0; padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom));
   background: var(--surface); border-top: 1px solid var(--line);
 }
+/* A failed save shows its reason just above the Save bar */
+.sheet #form-error:not(:empty) {
+  display: block; position: sticky; bottom: calc(4.25rem + env(safe-area-inset-bottom)); z-index: 1;
+  margin: 0 -1rem; padding: .5rem 1rem; background: var(--bg);
+}
+.sheet:has(#form-error:not(:empty)) { scroll-padding-bottom: 8rem; }
 
 /* Welcome, setup, guide */
 .welcome { display: flex; flex-direction: column; gap: 1rem; max-width: 28rem; margin: 1rem auto; }
