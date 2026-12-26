@@ -2,13 +2,176 @@
   "format": "virtual-office/1",
   "title": "Taka Khata - personal money app",
   "createdAt": "2026-12-26T05:09:28.425583+00:00",
-  "status": "idle",
-  "team": [],
-  "epics": [],
-  "stories": [],
-  "tasks": [],
-  "rounds": [],
-  "usage": {},
+  "status": "running",
+  "team": [
+    {
+      "id": "pm1",
+      "role": "pm",
+      "name": "Nusrat",
+      "title": "Project Manager",
+      "model": "claude-opus-5-6",
+      "why": ""
+    },
+    {
+      "id": "ba1",
+      "role": "ba",
+      "name": "Tanvir",
+      "title": "Business Analyst",
+      "model": "claude-haiku-5-5",
+      "why": ""
+    },
+    {
+      "id": "swe1",
+      "role": "swe",
+      "name": "Rafiq",
+      "title": "Senior Software Engineer",
+      "model": "claude-opus-5-6",
+      "why": ""
+    },
+    {
+      "id": "qa1",
+      "role": "qa",
+      "name": "Mitu",
+      "title": "QA Engineer",
+      "model": "claude-opus-5-6",
+      "why": ""
+    },
+    {
+      "id": "reviewer1",
+      "role": "reviewer",
+      "name": "Imran",
+      "title": "Security Reviewer",
+      "model": "claude-opus-5-6",
+      "why": ""
+    },
+    {
+      "id": "dev1",
+      "role": "dev",
+      "name": "Sadia",
+      "title": "Software Developer",
+      "model": "claude-sonnet-5-6",
+      "why": ""
+    }
+  ],
+  "epics": [
+    {
+      "title": "Taka Khata Round 1: hisab ar data storage",
+      "round": 1
+    }
+  ],
+  "stories": [
+    {
+      "id": "R1-S1",
+      "round": 1,
+      "title": "As a user I want amar taka r hisab PRD onujayi nirbhul hok"
+    },
+    {
+      "id": "R1-S2",
+      "round": 1,
+      "title": "As a user I want amar entry gulo thik format e joma thakuk ar demo data diye app dekha jak"
+    },
+    {
+      "id": "R1-S3",
+      "round": 1,
+      "title": "As a user I want amar data nijer Google Sheet e nirapode save hok"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "R1-T1",
+      "story": "R1-S1",
+      "round": 1,
+      "title": "Date ar hisab er logic, test shoho",
+      "instructions": "First read docs/PRD.md sections 3, 5 and 6, plus 8.1 for the test cases. Create package.json first (type module, test script node --test, no dependencies), because another builder is working in parallel. Then create js/dates.js, js/calc.js, test/dates.test.js and test/calc.test.js. Use the exact function names, signatures and formulas from the PRD. Keep all money as integer paisa and follow the PRD rounding rules. Keep functions pure, with no DOM, network or storage. Write the worked example numbers as tests before the code. Do not touch any other file. If the PRD is unclear or contradicts itself, do not change a rule; state it in your report. Run node --test on your two test files and report the real output.",
+      "level": "hard",
+      "acceptance": [
+        "package.json has type module, a node --test script and no dependencies",
+        "Every case in PRD 3 and 8.1 has a test, including every number in the worked example",
+        "All exported names and formulas match the PRD exactly",
+        "Every money result is an integer in paisa",
+        "node --test test/dates.test.js test/calc.test.js passes"
+      ],
+      "focus": "Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa",
+      "assignee": "swe1",
+      "deps": [],
+      "status": "todo",
+      "model": "claude-opus-5-6"
+    },
+    {
+      "id": "R1-T2",
+      "story": "R1-S2",
+      "round": 1,
+      "title": "Schema, memory store ar demo data",
+      "instructions": "First read docs/PRD.md sections 3, 5 and 6. Create js/schema.js, js/memory-store.js, js/demo-data.js, test/schema.test.js and test/memory-store.test.js. Take tab names, column names, column order, validation and store function names exactly from the PRD. The memory store must follow the store interface in the PRD, including save, update, soft delete and duplicate id handling, and must not let callers change stored rows by reference. Demo data must include salary, freelance, fixed cost, joma (savings), all three due types and a partial repayment, with money as integer paisa. Do not create or edit package.json, js/dates.js or js/calc.js; another builder owns them. Plain ES modules, no dependencies. Report anything unclear in the PRD instead of changing it. Run node --test on your two test files and report the real output.",
+      "level": "normal",
+      "acceptance": [
+        "Tab names, columns and their order match the PRD exactly",
+        "Memory store tests cover save, update, soft delete and duplicate id",
+        "Demo data has salary, freelance, fixed cost, joma, all three due types and a partial repayment",
+        "A test checks that every demo row passes schema validation and uses integer paisa",
+        "node --test test/schema.test.js test/memory-store.test.js passes"
+      ],
+      "focus": "Schema, memory store ar demo data PRD er column ar function er nam mene cholbe",
+      "assignee": "dev1",
+      "deps": [],
+      "status": "todo",
+      "model": "claude-sonnet-5-6"
+    },
+    {
+      "id": "R1-T3",
+      "story": "R1-S3",
+      "round": 1,
+      "title": "Google auth ar Sheets store, fake fetch test shoho",
+      "instructions": "First read docs/PRD.md sections 3, 5 and 6, and js/schema.js. Create js/google-auth.js, js/sheets-store.js, js/config.js (export const CLIENT_ID = ''), test/google-auth.test.js and test/sheets-store.test.js. Of the project files, sheets-store.js may import only js/schema.js. Use the names and store interface from the PRD, matching memory-store behaviour. APIs: Drive GET/POST https://www.googleapis.com/drive/v3/files, with q containing appProperties has { key='app' and value='taka-khata' } and trashed = false; Sheets https://sheets.googleapis.com/v4/spreadsheets/{id}, :batchUpdate, /values:batchGet, /values/{range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS and /values:batchUpdate. URL-encode query values and ranges. Send the token only in the Authorization: Bearer header; never put it in a URL, log, error message or persistent storage. Tests use a fake fetch and a fake Google sign-in object, never the real network. Do not edit other files. Report anything unclear in the PRD. Run node --test on your two test files and report the real output.",
+      "level": "hard",
+      "acceptance": [
+        "Fake fetch tests cover file creation, finding the file again, missing tab, save, update, soft delete, duplicate id, 401 and network error",
+        "A test checks every request has the Bearer header and no URL contains the token",
+        "The token never appears in logs, error messages or persistent storage",
+        "Writes use valueInputOption=RAW and columns follow js/schema.js",
+        "js/config.js contains only an empty CLIENT_ID export",
+        "node --test test/google-auth.test.js test/sheets-store.test.js passes"
+      ],
+      "focus": "Google auth ar Sheets storage nirapod, token shudhu Authorization header e",
+      "assignee": "dev1",
+      "deps": [
+        "R1-T2"
+      ],
+      "status": "todo",
+      "model": "claude-opus-5-6"
+    }
+  ],
+  "rounds": [
+    {
+      "n": 1,
+      "prompt": "Taka Khata app er round 1: shudhu hisab (logic) ar data storage. Ekhono kono screen, HTML ba CSS na.\n\nPuro niyom project er docs/PRD.md file e ache. Seta final: formula, column, file er nam ar function er nam bodlano jabe na. Protyek builder age docs/PRD.md er section 3, 5 ar 6 porbe.\n\nBanate hobe:\n1. package.json, js/dates.js, js/calc.js, ar test/dates.test.js, test/calc.test.js (PRD 3 ar 8.1 er protita case; worked example er protita number). Eta shobcheye kothin kaj.\n2. js/schema.js, js/memory-store.js, js/demo-data.js ar test/schema.test.js, test/memory-store.test.js. Demo data te salary, freelance, fixed cost, joma, tin dhoroner due ar partial repayment thakbe.\n3. js/google-auth.js, js/sheets-store.js, js/config.js (export const CLIENT_ID = '') ar test/google-auth.test.js, test/sheets-store.test.js. Test e fake fetch diye Sheets/Drive API nokol korte hobe: file toiri, abar khuje pawa, missing tab, save, update, soft delete, duplicate id, 401, network error.\n   API: Drive GET/POST https://www.googleapis.com/drive/v3/files (q te appProperties has { key='app' and value='taka-khata' } and trashed = false); Sheets https://sheets.googleapis.com/v4/spreadsheets/{id}, :batchUpdate, /values:batchGet, /values/{range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS, /values:batchUpdate. Token shudhu Authorization: Bearer header e.\n\nNiyom: kono dependency na, plain ES module, node --test. Money shob somoy integer paisa. Code chhoto ar porishkar. Ei tin ta kaj alada file e, tai eksathe choltei pare; 3 number shudhu js/schema.js import korbe. README lagbe na. Ami nije test chaliye dekhbo.",
+      "status": "running",
+      "startedAt": "2026-12-26T05:09:28.501Z",
+      "goal": "PRD onujayi Taka Khata r hisab logic ar data storage layer, test shoho, kono screen ba dependency chhara toiri kora.",
+      "focus": [
+        "Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa",
+        "Schema, memory store ar demo data PRD er column ar function er nam mene cholbe",
+        "Google auth ar Sheets storage nirapod, token shudhu Authorization header e",
+        "Kono dependency, screen, HTML, CSS ba README na; plain ES module ar node --test"
+      ],
+      "decision": "Rafiq hisab korbe, Sadia age schema ar memory store, tarpor Google Sheets. PRD te osposhto kichu thakle builder report e janabe, nije bodlabe na. Token shudhu header e. Protyeke nijer test chaliye asol fol janabe."
+    }
+  ],
+  "usage": {
+    "ceo": {
+      "input": 1624,
+      "output": 3671,
+      "calls": 1
+    }
+  },
   "id": "2026-12-26-taka-khata-personal-money-app-a9eb9e",
-  "allowCommands": false
+  "allowCommands": false,
+  "profile": "claude",
+  "lead": "claude-opus-5-6",
+  "build": "claude-sonnet-5-6",
+  "light": "claude-haiku-5-5",
+  "helpers": [],
+  "mode": "saver",
+  "parallel": 2,
+  "leadServed": "claude-opus-5-6"
 }
