@@ -37,8 +37,19 @@
 
 **Sadia:** schema, memory-store, demo-data, duita test likhechi; run hoyni. dates.js, calc.js lagbe. PRD osposhto: updatedAt format (ISO dhorechi), deposit/withdraw category (check kori na), khali dueDate (allow korechi).
 
+**Rafiq:** Kaj shesh, kintu ekhono run kora hoyni, amar command chalanor upay nei. package.json, js/dates.js, js/calc.js ar duita test file banalam. Worked example er shob number test e ache. Cholate hobe: node --test test/dates.test.js test/calc.test.js
+
+PRD te ja osposhto, rule bodlaini:
+- 8.1: Dhaka 23:59 e UTC te shob shomoy eki tarikh, alada hoy shudhu 00:01 e. Duitai test korechi.
+- paceDaily er rounding lekha nei. Nearest paisa dhorechi.
+- limitWithoutGoal e shudhu "floor" lekha. Whole taka dhorechi.
+- salaryFrom ba goalFrom khali thakle ki hobe lekha nei. Shob mash e count korechi.
+- Bhobishsher tarikh er deposit ar dhar dewa ekhoni count hoy, withdrawal hoy na. Bhobishsher borrowed taka ashar age reserve o hoy na.
+- savingsBalance e "all deposits" hubohu rekhechi, tai startDate er ager depos
+[cut]
+
 ## Board
 
-- [ ] R1-T1 Date ar hisab er logic, test shoho (Rafiq, doing) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
+- [ ] R1-T1 Date ar hisab er logic, test shoho (Rafiq, review) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
 - [ ] R1-T2 Schema, memory store ar demo data (Sadia, review) - focus: Schema, memory store ar demo data PRD er column ar function er nam mene cholbe
-- [ ] R1-T3 Google auth ar Sheets store, fake fetch test shoho (Sadia, todo) - focus: Google auth ar Sheets storage nirapod, token shudhu Authorization header e
+- [ ] R1-T3 Google auth ar Sheets store, fake fetch test shoho (Sadia, doing) - focus: Google auth ar Sheets storage nirapod, token shudhu Authorization header e
