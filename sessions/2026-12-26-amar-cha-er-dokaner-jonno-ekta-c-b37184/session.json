@@ -2,7 +2,7 @@
   "format": "virtual-office/1",
   "id": "2026-12-26-amar-cha-er-dokaner-jonno-ekta-c-b37184",
   "createdAt": "2026-12-26T04:42:30.544Z",
-  "status": "running",
+  "status": "done",
   "team": [
     {
       "id": "pm1",
@@ -93,8 +93,8 @@
       "focus": "Bangla menu with 4 teas and prices",
       "assignee": "swe1",
       "deps": [],
-      "status": "review",
-      "note": "index.html ar script.js banalam: lang=\"bn\", viewport, 4 ta cha card (নাম, ৳ দাম, +/- , quantity default 1, 0-er niche jay na), textContent, inline JS/CDN nei. style.css link ache, file ta T3-e banbe. Kichhui run kori ni, tai ekhono test hoyni."
+      "status": "done",
+      "note": "QA: index.html root-e ache, lang=\"bn\", viewport meta ache. script.js-er teas array-te thik 4 ta Bangla cha: দুধ চা ৳30, লাল চা ৳20, মাল্টা চা ৳40, মসলা চা ৳35, renderMenu() diye dekha jay. State default 1; minus button `state[tea.id] > MIN_QTY` (0) guard kore, tai 0-er niche jay na. index.html-e inline JS nei, script.js defer diye local load, kono CDN nei.\nSecurity: index.html has lang=bn and viewport meta; script.js defines exactly 4 Bangla teas with ৳ prices (30/20/40/35) via textContent; quantity defaults to 1, minus guarded by state>0 so never negative; no inline JS and no external/CDN requests (defer local script.js, local style.css). No injection or secret issues."
     },
     {
       "id": "R1-T2",
@@ -113,8 +113,8 @@
       "deps": [
         "R1-T1"
       ],
-      "status": "review",
-      "note": "script.js-e calculateTotal (pure function, teas array ar state theke jog, 0 quantity bad) ar updateTotal add korechi; #total-btn click-e textContent diye \"মোট: ৳X\" dekhay. index.html-e already #total-btn ar #total chhilo, tai change lage ni. Kichhui run kori ni, tai ekhono test hoyni."
+      "status": "done",
+      "note": "QA: totalBtn click-e updateTotal() chole, calculateTotal(state) pure reduce function (tea.price * qty, qty > 0 hole jog) theke jog hiseb kore, totalEl.textContent = \"মোট: ৳\" + ... diye dekhay. Output element load-e khali, click-er por update hoy; bar-bar click-e state theke notun kore hiseb hoy. innerHTML kothao use hoy ni, shudhu textContent.\nSecurity: calculateTotal reads quantity state as a pure reducer, skips qty<=0, multiplies price*qty so large quantities stay correct; updateTotal writes 'মোট: ৳'+number to #total via textContent on click only (empty on load); no innerHTML, no eval, no user data reaches DOM as HTML."
     },
     {
       "id": "R1-T3",
@@ -133,8 +133,8 @@
       "deps": [
         "R1-T2"
       ],
-      "status": "review",
-      "note": "style.css banalam t1/t2-r class/id use kore (.tea-card, .qty-btn, #total-btn, #total). 360px-e ek column, overflow-x hidden, 44px tap target, maroon/cream theme, Bangla font stack — kono @import/CDN/inline style nai. Kono browser-e run kori ni, tai test howa hoy nai."
+      "status": "done",
+      "note": "QA: 600px-er niche #menu flex column, tai 360px-e ek column; box-sizing border-box, min-width:0, max-width:100%, overflow-x:hidden — horizontal scroll-er kono source nei. .qty-btn thik 44x44px, #total-btn min-height 52px full width. Maroon (#6B2E2E) / cream (#FBF3E4) theme, Bangla font stack (Hind Siliguri/Noto Sans Bengali/SolaimanLipi fallback). style.css-e kono url(), @import ba CDN nei.\nSecurity: style.css has no external URL, @import or CDN (font names are local fallbacks only); single-column flex at 360px with min-width:0 and overflow-x hidden; .qty-btn is 44x44px and #total-btn min-height 52px; warm maroon/cream variables. No exploitable weakness; 'Hind Siliguri' is referenced but never fetched, so it falls back cleanly."
     },
     {
       "id": "R1-T4",
@@ -154,15 +154,15 @@
         "R1-T2",
         "R1-T3"
       ],
-      "status": "review",
-      "note": "index.html finalize korechi: meta description, theme-color, title ar Bangla heading-e dokaner naam placeholder ([দোকানের নাম]) add korechi; relative style.css link ar defer script.js link thik ache, kono inline script/style ba external dependency nei. script.js-e menu data ar total logic ek source-ei ache, duplicate nai, tai change lage ni. style.css-e hat di ni. Kichhui run kori ni, tai ekhono test hoyni."
+      "status": "done",
+      "note": "QA: index.html, style.css, script.js — tin local file; style.css relative href, script.js relative src + defer, inline <style>/<script>/style attribute nei. Menu render, +/- quantity ar total button shob ek page-e script.js theke cholche; teas/state/render ekbar-i define, duplicate logic nei. style.css-er mathay R1-T3 header ache; file history dekhar upay nei, tai 'swe1 untouched' verify korte parlam na, kono violation-er chinh nei. Choto cosmetic note: h1/title-e '[দোকানের নাম]' placeholder royeche.\nSecurity: index.html + style.css + script.js only; no other files; relative href/src with defer; no inline script/style; single teas array and single calculateTotal, no duplicated logic; no fetch/storage/secrets/third-party code. Cannot verify style.css authorship, but the file is clean."
     }
   ],
   "rounds": [
     {
       "n": 1,
       "prompt": "Amar cha-er dokaner jonno ekta choto one-page website banao: menu te 4 ta cha dam shoho, ar ekta button jeta chaple total dam dekhay. Bangla lekha, mobile-e bhalo dekhate hobe.",
-      "status": "running",
+      "status": "done",
       "startedAt": "2026-12-26T04:42:30.545Z",
       "goal": "Build a small, mobile-friendly Bangla one-page website for the tea shop that lists 4 teas with prices and shows the total price when a button is clicked.",
       "focus": [
@@ -171,14 +171,16 @@
         "Mobile-friendly responsive layout",
         "Single one-page site"
       ],
-      "decision": "Siddhanto: menu-te 4 ta cha, Bangla naam ar dam; protitar default 1 cup, +/- diye quantity. Button e total = quantity × dam. Alada JS file, self-hosted Bangla font, inline JS nei. Age calculation ar 360px test, tarpor design. Kaj shuru hok."
+      "decision": "Siddhanto: menu-te 4 ta cha, Bangla naam ar dam; protitar default 1 cup, +/- diye quantity. Button e total = quantity × dam. Alada JS file, self-hosted Bangla font, inline JS nei. Age calculation ar 360px test, tarpor design. Kaj shuru hok.",
+      "report": "MD, cha-er dokaner one-page site ready: index.html, script.js, style.css. Browser-e index.html khulben. Menu-te 4 ta cha dam shoho (দুধ চা ৳30, লাল চা ৳20, মাল্টা চা ৳40, মসলা চা ৳35), +/− diye poriman, button chaple মোট: ৳ dekhay. Mobile layout ar Bangla font kora ache. Kintu kichhui browser-e chaliye dekha hoyni, tai click ar 360px display practically test kora hoyni. Ar title/h1-e \"[দোকানের নাম]\" placeholder royeche, asol nam din.",
+      "endedAt": "2026-12-26T04:47:39.377Z"
     }
   ],
   "usage": {
     "ceo": {
-      "input": 2232,
-      "output": 3587,
-      "calls": 2
+      "input": 3984,
+      "output": 3955,
+      "calls": 3
     },
     "ba1": {
       "input": 685,
@@ -196,14 +198,14 @@
       "calls": 4
     },
     "reviewer1": {
-      "input": 1137,
-      "output": 102,
-      "calls": 1
+      "input": 18860,
+      "output": 4415,
+      "calls": 2
     },
     "qa1": {
-      "input": 1239,
-      "output": 325,
-      "calls": 1
+      "input": 18883,
+      "output": 8079,
+      "calls": 2
     },
     "pm1": {
       "input": 3182,

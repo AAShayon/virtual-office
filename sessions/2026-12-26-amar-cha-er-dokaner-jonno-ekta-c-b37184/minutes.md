@@ -43,9 +43,19 @@
 
 **Tanvir:** index.html finalize korechi: meta description, theme-color, title ar Bangla heading-e dokaner naam placeholder ([দোকানের নাম]) add korechi; relative style.css link ar defer script.js link thik ache, kono inline script/style ba external dependency nei. script.js-e menu data ar total logic ek source-ei ache, duplicate nai, tai change lage ni. style.css-e hat di ni. Kichhui run kori ni, tai ekhono test hoyni.
 
+### QA and security check the work
+
+**Farzana:** Read all three files; no run available. Every criterion looks met: 4 Bangla teas, guarded quantity, pure total function via textContent, 44px targets, one-column mobile, three local files. Only a '[দোকানের নাম]' placeholder in heading remains.
+
+**Sabbir:** Read all three files myself; nothing was run. No inline script/style, no CDN or external URLs, no innerHTML or user input, no secrets, no third-party code. All four tasks pass security review; empty total box on load is only cosmetic.
+
+### CEO reports to the MD
+
+**CEO:** MD, cha-er dokaner one-page site ready: index.html, script.js, style.css. Browser-e index.html khulben. Menu-te 4 ta cha dam shoho (দুধ চা ৳30, লাল চা ৳20, মাল্টা চা ৳40, মসলা চা ৳35), +/− diye poriman, button chaple মোট: ৳ dekhay. Mobile layout ar Bangla font kora ache. Kintu kichhui browser-e chaliye dekha hoyni, tai click ar 360px display practically test kora hoyni. Ar title/h1-e "[দোকানের নাম]" placeholder royeche, asol nam din.
+
 ## Board
 
-- [ ] R1-T1 Create single page and 4-tea Bangla menu (Tanvir, review) - focus: Bangla menu with 4 teas and prices
-- [ ] R1-T2 Show total price on button click (Tanvir, review) - focus: Button click shows total price
-- [ ] R1-T3 Mobile-first responsive Bangla styling (Mim, review) - focus: Mobile-friendly responsive layout
-- [ ] R1-T4 Finalize local-only single-page wiring (Tanvir, review) - focus: Single one-page site
+- [x] R1-T1 Create single page and 4-tea Bangla menu (Tanvir, done) - focus: Bangla menu with 4 teas and prices
+- [x] R1-T2 Show total price on button click (Tanvir, done) - focus: Button click shows total price
+- [x] R1-T3 Mobile-first responsive Bangla styling (Mim, done) - focus: Mobile-friendly responsive layout
+- [x] R1-T4 Finalize local-only single-page wiring (Tanvir, done) - focus: Single one-page site
