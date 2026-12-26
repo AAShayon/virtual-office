@@ -1,0 +1,11 @@
+{
+  "name": "টাকা খাতা",
+  "short_name": "টাকা খাতা",
+  "lang": "bn",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#a3211f",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

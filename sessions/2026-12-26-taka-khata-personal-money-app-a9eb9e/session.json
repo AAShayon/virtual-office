@@ -61,7 +61,8 @@
       "name": "Farhana",
       "title": "UI Designer",
       "model": "claude-sonnet-5-6",
-      "why": ""
+      "why": "",
+      "served": "claude-sonnet-5-6"
     }
   ],
   "epics": [
@@ -190,8 +191,9 @@
       "focus": "Phone ar desktop dui size ei porishkar dekhabe",
       "assignee": "designer1",
       "deps": [],
-      "status": "todo",
-      "model": "claude-sonnet-5-6"
+      "status": "review",
+      "model": "claude-sonnet-5-6",
+      "note": "Sat ta file banalam, ekhono run hoy nai. Contract e id, class, chart signature chilo na; ami thik korechi: index.html comment, app.css ar charts.js er upore lekha. Forms/views shegulo dekhe use korben."
     },
     {
       "id": "R2-T2",
@@ -290,6 +292,11 @@
     "qa1": {
       "input": 70427,
       "output": 10575,
+      "calls": 1
+    },
+    "designer1": {
+      "input": 148396,
+      "output": 42349,
       "calls": 1
     }
   },
