@@ -63,8 +63,47 @@ PRD te osposhto:
 
 **CEO:** Round 1 er hisab, data storage ar Google Sheets er code ready. Age js/calc.js khulun, tarpor project folder e node --test chalan. Ami shudhu code ar test pore miliyechi, test chalai nai, tai pass korbe kina apni chaliye nishchit hoben. Asol Google sign-in ba asol Sheet diye kichu test hoy nai, shudhu nokol API er test lekha ache. Kono screen ekhono nai.
 
+## Round 2
+
+### MD briefs the CEO
+
+**CEO:** Round 2 tin ta kaje bhag korlam. Designer age base ar style banabe, tarpor senior engineer ar developer eksathe forms, app ar screen banabe. Hisab er formula keu dhorbe na. Shesh hole apni phone ar desktop size e khule dekhben.
+
+**Goal:** Taka Khata app er shob screen banano, jate demo mode e puro app browser e chole, hisab er formula na bodle.
+
+- Demo mode e puro app shuru theke shesh porjonto cholbe
+- docs/ROUND2.md er contract ar docs/PRD.md section 4, 6, 7, 8 hubohu mana
+- Hisab er formula, column, file ar function er nam bodlabe na
+- Phone ar desktop dui size ei porishkar dekhabe
+- prepare() ar skipped shongshodhon test shoho
+
+### CEO builds the team
+
+### Internal meeting
+
+**Nusrat:** Kaj 1 er export er upor baki duita kaj darabe. Tai designer age shesh korbe, tarpor Rafiq ar Sadia eksathe cholbe. Keu onner file dhorbe na.
+
+**Tanvir:** Nusrat er shathe ekmot, kintu file bhag korlei hobe na. Protyek builder age docs/ROUND2.md ar PRD section 4, 6, 7, 8 puro porbe, nahole screen ar niyom milbe na.
+
+**Farhana:** Tanvir er kotha mene html.js, i18n.js ar charts.js er export contract er nam ei rakhbo. Layout age phone er jonno, tarpor desktop.
+
+**Rafiq:** Farhana er export thik thakle ami forms ar app jore debo. Jhuki holo prepare() ar skipped er bodol e purono test bhanga, tai notun test shoho puro node --test chalabo.
+
+**Sadia:** Rafiq er app.js er jonno boshe thakbo na, contract dhore views.js likhbo. Shob songkhya calc.js theke nebo, views e notun kono hisab likhbo na.
+
+**Mitu:** Sadia ar Rafiq alada likhle jorar jaygay bhul thakte pare. Je pore shesh korbe, she demo mode er protita screen ar form er import ar nam miliye dekhbe.
+
+**Imran:** Form er lekha note ba nam shorashori HTML e boshle script dhukte pare. html.js e escape thakbe, forms ar views shetai use korbe. Token kothao save ba log hobe na.
+
+**CEO:** Tin ta kaj, alada file e. Designer age, tarpor engineer ar developer eksathe. ROUND2.md er contract final. User er lekha shob text escape hobe. calc.js ar dates.js keu bodlabe na. Pore je shesh korbe she jora miliye dekhbe.
+
+### Project Manager puts up the board
+
 ## Board
 
 - [x] R1-T1 Date ar hisab er logic, test shoho (Rafiq, done) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
 - [x] R1-T2 Schema, memory store ar demo data (Sadia, done) - focus: Schema, memory store ar demo data PRD er column ar function er nam mene cholbe
 - [x] R1-T3 Google auth ar Sheets store, fake fetch test shoho (Sadia, done) - focus: Google auth ar Sheets storage nirapod, token shudhu Authorization header e
+- [ ] R2-T1 App er base, style, bhasha ar chart (Farhana, todo) - focus: Phone ar desktop dui size ei porishkar dekhabe
+- [ ] R2-T2 Forms, app er control, prepare() ar skipped (Rafiq, todo) - focus: prepare() ar skipped shongshodhon test shoho
+- [ ] R2-T3 Shob screen er views (Sadia, todo) - focus: Demo mode e puro app shuru theke shesh porjonto cholbe
