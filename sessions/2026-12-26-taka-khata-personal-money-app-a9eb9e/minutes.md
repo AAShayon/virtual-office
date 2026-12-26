@@ -121,6 +121,42 @@ Kono test ba browser e chalano hoyni, shudhu code pora hoyeche. Choto shomossha:
 
 Kaj 2 chhoto bhage abar korte chai. Budget baraben?
 
+## Round 3
+
+### MD briefs the CEO
+
+**CEO:** Round 3 e thik tin ta task: Sadia Task A, Rafiq Task B, tarpor Task C. A ar B eksathe cholbe. Budget $1, ager bar ei kaj $1 e atke giyechilo, tai jhuki ache. C shesh hole apni browser e chaliye dekhben.
+
+**Goal:** docs/ROUND3.md er Task A, B ar C shesh kore Taka Khata app ke demo mode e browser e cholar moto kora.
+
+- Thik tin ta task: A, B, C, ar kichu na
+- docs/ROUND3.md er brief hubohu mana
+- Budget choto: file ekbar pora, ekbar lekha
+- A ar B eksathe, C shudhu B er por
+- MD nije browser e app chaliye dekhte parben
+
+### CEO builds the team
+
+### Internal meeting
+
+**Nusrat:** Ager bar ek boro kaj e budget shesh hoyechilo. Ebar tin bhag thik ache. A ar B alada file, eksathe choluk. C shudhu B er por.
+
+**Tanvir:** Brief docs/ROUND3.md e ache, tai task e notun kore niyom likhbo na. Duita alada version hole builder bhul korbe. Hisab er formula ekdom bodlabe na.
+
+**Rafiq:** Nusrat er sathe ekmot. forms.js age shesh hole app.js e ami or asol export dhore jora dibo, andaj e na. Kom file porle budget o bachbe.
+
+**Sadia:** Ami shudhu Task A er file dhorbo, forms.js ba app.js chhobo na. Tahole Rafiq er sathe kono file niye dhakka lagbe na. Test o shathe likhbo.
+
+**Farhana:** Screen ar style er code ager round e ready. Rafiq jeno ager class ar helper i byabohar kore, notun style na banay. Amar alada kaj lagbe na.
+
+**Mitu:** Ager round e kono test chalano hoyni. Tai je ja chalabe shudhu tai report korbe. Na chalale shoja likhbe je chalano hoyni, MD jeno bhul na bojhen.
+
+**Imran:** Form er lekha user er deya, tai screen e dekhanor age escape korte hobe. Google token shudhu Authorization header e thakbe, kothao save ba log hobe na.
+
+**CEO:** Tin ta task i thakbe. Sadia Task A ar Rafiq Task B eksathe shuru korbe, Task C B er por. Protyeke shudhu nijer ongsho ar okhaner file porbe, ekbar porbe, ekbar likhbe. Ja chalano hoyni ta report e shoja lekha thakbe.
+
+### Project Manager puts up the board
+
 ## Board
 
 - [x] R1-T1 Date ar hisab er logic, test shoho (Rafiq, done) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
@@ -129,3 +165,6 @@ Kaj 2 chhoto bhage abar korte chai. Budget baraben?
 - [x] R2-T1 App er base, style, bhasha ar chart (Farhana, done) - focus: Phone ar desktop dui size ei porishkar dekhabe
 - [ ] R2-T2 Forms, app er control, prepare() ar skipped (Rafiq, failed) - focus: prepare() ar skipped shongshodhon test shoho
 - [x] R2-T3 Shob screen er views (Sadia, done) - focus: Demo mode e puro app shuru theke shesh porjonto cholbe
+- [ ] R3-T1 Task A: choto shongshodhon, test shoho (Sadia, todo) - focus: docs/ROUND3.md er brief hubohu mana
+- [ ] R3-T2 Task B: js/forms.js (Rafiq, todo) - focus: Budget choto: file ekbar pora, ekbar lekha
+- [ ] R3-T3 Task C: js/app.js (Rafiq, todo) - focus: MD nije browser e app chaliye dekhte parben

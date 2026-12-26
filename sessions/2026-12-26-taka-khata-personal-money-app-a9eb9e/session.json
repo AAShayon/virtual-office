@@ -2,7 +2,7 @@
   "format": "virtual-office/1",
   "title": "Taka Khata - personal money app",
   "createdAt": "2026-12-26T05:09:28.425583+00:00",
-  "status": "partial",
+  "status": "running",
   "team": [
     {
       "id": "pm1",
@@ -73,6 +73,10 @@
     {
       "title": "Taka Khata Round 2: shob screen ar demo mode",
       "round": 2
+    },
+    {
+      "title": "Taka Khata Round 3: atke jawa kaj shesh",
+      "round": 3
     }
   ],
   "stories": [
@@ -105,6 +109,16 @@
       "id": "R2-S3",
       "round": 2,
       "title": "As a user I amar hisab, joma ar due shob screen e thik moto dekhte pai"
+    },
+    {
+      "id": "R3-S1",
+      "round": 3,
+      "title": "As a user I want ager round er baki choto shongshodhon gulo thik pete, jate app er bhitorer kaj bhorshar hoy"
+    },
+    {
+      "id": "R3-S2",
+      "round": 3,
+      "title": "As a user I want form diye hishab likhte ar puro app browser e chalate, jate ami demo mode e shob screen byabohar korte "
     }
   ],
   "tasks": [
@@ -240,6 +254,66 @@
       "status": "done",
       "model": "claude-sonnet-5-6",
       "note": "QA and security: Aat ta view ache, khali ar demo data te error er path pai nai, lekha escape hoy. Choto kotha: overMonth() calc er duita songkhya theke min() kore; goal chhara joma thakle \"lokkho\" lekhata thik mane dey na."
+    },
+    {
+      "id": "R3-T1",
+      "story": "R3-S1",
+      "round": 3,
+      "title": "Task A: choto shongshodhon, test shoho",
+      "instructions": "docs/ROUND3.md er Task A hubohu koro, test shoho. docs/ROUND3.md er nijer Task ongsho ar okhane lekha file gulo chara onno file porbe na. Budget choto: protita file ekbar porbe, ekbar likhbe. Shudhu Task A te lekha file bodlabe; js/forms.js ar js/app.js chhobe na. Hisab er formula bodlabe na. Report e likhbe kon file bodlecho, ar test chaliyecho kina; na chalale shoja likhbe chalano hoyni.",
+      "level": "normal",
+      "acceptance": [
+        "docs/ROUND3.md er Task A er protita shongshodhon code e ache",
+        "Task A te chawa protita test lekha ache",
+        "js/forms.js ar js/app.js e ei task theke kono bodol nei",
+        "Report e lekha ache test chalano hoyeche kina ar hole fol ki"
+      ],
+      "focus": "docs/ROUND3.md er brief hubohu mana",
+      "assignee": "dev1",
+      "deps": [],
+      "status": "todo",
+      "model": "claude-sonnet-5-6"
+    },
+    {
+      "id": "R3-T2",
+      "story": "R3-S2",
+      "round": 3,
+      "title": "Task B: js/forms.js",
+      "instructions": "docs/ROUND3.md er Task B onujayi js/forms.js banao. docs/ROUND3.md er nijer Task ongsho ar okhane lekha file gulo chara onno file porbe na. Budget choto: protita file ekbar porbe, ekbar likhbe. Shudhu js/forms.js likhbe, Task A er file chhobe na. Export er nam brief e jemon ache thik temon rakhbe, karon Task C egulo byabohar korbe. User er deya lekha HTML e boshanor age escape korbe. Report e export er talika dibe, ar kichu na chalale shoja likhbe.",
+      "level": "normal",
+      "acceptance": [
+        "js/forms.js ache ar Task B te chawa protita form okhane ache",
+        "Export er nam docs/ROUND3.md er sathe mile",
+        "User er deya lekha escape chhara HTML e boshe na",
+        "js/forms.js chara onno kono file bodlano hoyni"
+      ],
+      "focus": "Budget choto: file ekbar pora, ekbar lekha",
+      "assignee": "swe1",
+      "deps": [],
+      "status": "todo",
+      "model": "claude-sonnet-5-6"
+    },
+    {
+      "id": "R3-T3",
+      "story": "R3-S2",
+      "round": 3,
+      "title": "Task C: js/app.js",
+      "instructions": "docs/ROUND3.md er Task C onujayi js/app.js banao. docs/ROUND3.md er nijer Task ongsho ar okhane lekha file gulo chara onno file porbe na. Budget choto: protita file ekbar porbe, ekbar likhbe. Shudhu js/app.js likhbe. Task B te toiri js/forms.js er asol export er nam byabohar korbe. Google token kothao save ba log korbe na. Report e likhbe ki chaliye dekhecho ar ki dekhoni, jate MD browser e ki dekhben ta janen.",
+      "level": "hard",
+      "acceptance": [
+        "js/app.js ache ar Task C er protita point code e ache",
+        "js/app.js er protita import er nam oi file er asol export er sathe mile",
+        "Code onujayi demo mode Google sign-in chhara shuru hoy",
+        "Google token kothao save ba log hoy na",
+        "Report e lekha ache ki chalano hoyeche ar ki hoyni"
+      ],
+      "focus": "MD nije browser e app chaliye dekhte parben",
+      "assignee": "swe1",
+      "deps": [
+        "R3-T2"
+      ],
+      "status": "todo",
+      "model": "claude-opus-5-6"
     }
   ],
   "rounds": [
@@ -275,13 +349,28 @@
       "decision": "Tin ta kaj, alada file e. Designer age, tarpor engineer ar developer eksathe. ROUND2.md er contract final. User er lekha shob text escape hobe. calc.js ar dates.js keu bodlabe na. Pore je shesh korbe she jora miliye dekhbe.",
       "report": "Round 2 shesh hoyni, app ekhono cholbe na.\n\nReady: base, style, bhasha, chart ar aat ta screen er code.\n\nFail: Kaj 2 budget ($1) shesh hoye theme geche. js/forms.js ar js/app.js nei, prepare() ar skipped shongshodhon o baki. Tai index.html ekhon khule dekhar dorkar nei; Kaj 2 er por otai khulben.\n\nKono test ba browser e chalano hoyni, shudhu code pora hoyeche. Choto shomossha: goal chhara joma te \"lokkho\" lekhata thik na.\n\nKaj 2 chhoto bhage abar korte chai. Budget baraben?",
       "endedAt": "2026-12-26T05:28:22.467Z"
+    },
+    {
+      "n": 3,
+      "prompt": "Taka Khata app er round 3: Rafiq er atke jawa kaj ta shesh koro.\n\nPuro brief docs/ROUND3.md e, Task A, B, C. Thik ei tin ta task banabe, ar kichu na. Protita task er instructions e likhbe: \"docs/ROUND3.md er nijer Task ongsho ar okhane lekha file gulo chara onno file porbe na\". Budget choto, tai file ekbar porbe, ekbar likhbe.\n\nTask A (choto shongshodhon, test shoho): Sadia (dev), normal.\nTask B (js/forms.js): Rafiq (swe), normal.\nTask C (js/app.js): Rafiq (swe), kothin, Task B er por.\nA ar B alada file, eksathe cholbe.\n\nAmi nije browser e chaliye dekhbo.",
+      "status": "running",
+      "startedAt": "2026-12-26T05:29:19.551Z",
+      "goal": "docs/ROUND3.md er Task A, B ar C shesh kore Taka Khata app ke demo mode e browser e cholar moto kora.",
+      "focus": [
+        "Thik tin ta task: A, B, C, ar kichu na",
+        "docs/ROUND3.md er brief hubohu mana",
+        "Budget choto: file ekbar pora, ekbar lekha",
+        "A ar B eksathe, C shudhu B er por",
+        "MD nije browser e app chaliye dekhte parben"
+      ],
+      "decision": "Tin ta task i thakbe. Sadia Task A ar Rafiq Task B eksathe shuru korbe, Task C B er por. Protyeke shudhu nijer ongsho ar okhaner file porbe, ekbar porbe, ekbar likhbe. Ja chalano hoyni ta report e shoja lekha thakbe."
     }
   ],
   "usage": {
     "ceo": {
-      "input": 5139,
-      "output": 7194,
-      "calls": 3
+      "input": 8052,
+      "output": 9971,
+      "calls": 4
     },
     "dev1": {
       "input": 288950,
