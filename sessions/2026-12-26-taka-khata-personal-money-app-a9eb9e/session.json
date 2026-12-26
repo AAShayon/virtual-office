@@ -52,7 +52,7 @@
       "title": "Software Developer",
       "model": "claude-sonnet-5-6",
       "why": "",
-      "served": "claude-sonnet-5-6"
+      "served": "claude-opus-5-6"
     }
   ],
   "epics": [
@@ -141,8 +141,9 @@
       "deps": [
         "R1-T2"
       ],
-      "status": "doing",
-      "model": "claude-opus-5-6"
+      "status": "review",
+      "model": "claude-opus-5-6",
+      "note": "Google auth, Sheets store, config ar duita test file likhechi. Kono test run hoyni. js/dates.js ar js/calc.js o lagbe. Token shudhu Authorization header e.\n\nPRD te osposhto:\n- Bhul row chupchap bad pore, user jane na.\n- Row 1 er header onnorokom hole ki hobe lekha nei; ami error dei.\n- signOut e permission revoke hobe kina lekha nei; ami shudhu token bhuli."
     }
   ],
   "rounds": [
@@ -168,9 +169,9 @@
       "calls": 1
     },
     "dev1": {
-      "input": 48788,
-      "output": 14558,
-      "calls": 1
+      "input": 112580,
+      "output": 42706,
+      "calls": 2
     },
     "swe1": {
       "input": 58181,

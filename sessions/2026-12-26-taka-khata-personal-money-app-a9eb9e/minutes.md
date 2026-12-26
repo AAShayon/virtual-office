@@ -48,8 +48,15 @@ PRD te ja osposhto, rule bodlaini:
 - savingsBalance e "all deposits" hubohu rekhechi, tai startDate er ager depos
 [cut]
 
+**Sadia:** Google auth, Sheets store, config ar duita test file likhechi. Kono test run hoyni. js/dates.js ar js/calc.js o lagbe. Token shudhu Authorization header e.
+
+PRD te osposhto:
+- Bhul row chupchap bad pore, user jane na.
+- Row 1 er header onnorokom hole ki hobe lekha nei; ami error dei.
+- signOut e permission revoke hobe kina lekha nei; ami shudhu token bhuli.
+
 ## Board
 
 - [ ] R1-T1 Date ar hisab er logic, test shoho (Rafiq, review) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
 - [ ] R1-T2 Schema, memory store ar demo data (Sadia, review) - focus: Schema, memory store ar demo data PRD er column ar function er nam mene cholbe
-- [ ] R1-T3 Google auth ar Sheets store, fake fetch test shoho (Sadia, doing) - focus: Google auth ar Sheets storage nirapod, token shudhu Authorization header e
+- [ ] R1-T3 Google auth ar Sheets store, fake fetch test shoho (Sadia, review) - focus: Google auth ar Sheets storage nirapod, token shudhu Authorization header e
