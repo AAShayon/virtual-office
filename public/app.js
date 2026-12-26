@@ -157,7 +157,7 @@ function teamView() {
       const differs = u?.served && u.served !== model.replace(/^[a-z]+:/, '');
       return h('div', { class: 'person' }, face(p), h('div', {}, h('b', {}, p.name), h('div', { class: 'soft' }, p.title), h('div', { class: 'small' }, model),
         differs && h('div', { class: 'small warn' }, `Answered by a different model: ${u.served}`),
-        u && h('div', { class: 'small soft' }, `${u.calls} calls, ${u.input.toLocaleString('en')} in, ${u.output.toLocaleString('en')} out`), p.why && h('div', { class: 'small soft' }, p.why)));
+        u && h('div', { class: 'small soft' }, `${u.calls} ${u.calls === 1 ? 'call' : 'calls'}, ${u.input.toLocaleString('en')} in, ${u.output.toLocaleString('en')} out`), p.why && h('div', { class: 'small soft' }, p.why)));
     })];
 }
 async function filesView() {

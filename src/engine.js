@@ -367,7 +367,7 @@ ${open.map((t) => `${t.id} ${t.title}\n${t.acceptance.map((a) => `- ${a}`).join(
 
 ${m.role === 'qa' ? 'Fail a task only for a real defect or an unmet criterion.' : 'QA covers everything else.'} ${m.role === 'reviewer' || together ? 'For security, fail only a weakness someone could really exploit here.' : ''} Give a result for every task.
 Use this shape:
-{"say":"your summary for the team, max 40 words","results":[{"id":"${open[0].id}","pass":true,${together ? '"secure":true,' : ''}"note":"evidence, or exactly what to fix, max 40 words"}]${together ? ',"report":"the CEO\'s report to the MD if everything passes: what is ready, which file to open, and honestly what was not tested, max 70 words"' : ''}}`,
+{"say":"your summary for the team, max 40 words","results":[{"id":"${open[0].id}","pass":true,${together ? '"secure":true,' : ''}"note":"evidence, or exactly what to fix, max 40 words"}]${together ? ',"report":"the CEO\'s report to the MD if everything passes: what is ready, which file to open, and honestly what was not tested, max 70 words, in the same language and script as the MD\'s request"' : ''}}`,
       (j) => { if (!Array.isArray(j.results)) throw new Error('"results" is missing'); return j; }, { access: inline ? null : 'read', system: SPEAK });
       // Both must finish before anything else starts, so a failure in one never leaves the other running.
       const settled = await Promise.allSettled((together ? inspectors.slice(0, 1) : inspectors).map(inspect));

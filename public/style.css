@@ -50,7 +50,7 @@ main { position: relative; min-width: 0; overflow: hidden; }
 #cams button[aria-pressed=true] { background: var(--gold); color: #221a06; }
 #cams .zoom { display: flex; gap: 3px; justify-content: flex-end; }
 #cams .zoom button { width: 30px; text-align: center; font-size: 15px; }
-#cctv { position: absolute; z-index: 1; inset: 62px 134px 12px 12px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 6px; }
+#cctv { position: absolute; z-index: 1; inset: 74px 134px 12px 12px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 6px; }
 #cctv button { background: none; border: 1px solid #0b100e; border-radius: 4px; padding: 6px 8px; display: flex; justify-content: space-between; align-items: flex-start; font: 11px ui-monospace, monospace; color: #fff; text-shadow: 0 1px 3px #000, 0 0 2px #000; }
 #cctv button:hover { border-color: var(--gold); }
 body.wall main { background: #0b100e; }
@@ -107,7 +107,7 @@ dialog::backdrop { background: #0a0f0dbb; }
 dialog h2 { margin: 0 0 4px; font-size: 17px; }
 
 @media (max-width: 1080px) {
-  body, body.wide { grid-template-columns: 1fr; grid-template-rows: auto minmax(340px, 1fr) minmax(220px, 40dvh); overflow: auto; }
+  body, body.wide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(340px, 1fr) minmax(220px, 40dvh); overflow: auto; }
   body.wide main { visibility: visible; }
   body.wide .columns { grid-template-columns: 1fr; }
   #side { border-right: 0; border-bottom: 1px solid var(--line); }
@@ -119,4 +119,15 @@ dialog h2 { margin: 0 0 4px; font-size: 17px; }
   #sessions:empty { display: none; }
   #panel { border-left: 0; }
   #expand { display: none; }
+}
+@media (max-width: 640px) {
+  #side { grid-template-columns: 1fr auto; gap: 8px; padding: 10px 12px; }
+  .side-foot { grid-column: 1 / -1; }
+  .side-foot button { flex: 1; padding: 4px 8px; }
+  #sessions button { width: 170px; }
+  #cams { left: 0; right: 0; top: 66px; display: flex; overflow-x: auto; padding: 0 12px 4px; }
+  #cams button { flex: none; }
+  #cctv { inset: 104px 8px 8px; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); }
+  #cctv time { display: none; }
+  #settings { grid-template-columns: 1fr; max-height: 40dvh; overflow-y: auto; }
 }
