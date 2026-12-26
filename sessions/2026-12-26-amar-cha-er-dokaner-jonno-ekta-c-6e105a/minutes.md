@@ -78,7 +78,15 @@
 
 **Tanvir:** README.md banano hoyeche, 34 line, Banglish e. File list, khola, dam bodlanor step (save, refresh, total button verify) ache. Dam `index.html` e na, `script.js` er `ITEMS` e — tai instruction oi moto dewa. Kono external link/password/third-party code nei. Run kora hoyni.
 
+### QA and security check the work
+
+**Farhana:** R2-T1 pass ar secure. README Banglish e ache, tin tai file listed, browser e khola ar dam bodlanor step (save, refresh, total button verify) ache. Kono external link, password ba third-party code nei.
+
+### CEO reports to the MD
+
+**CEO:** README.md toiri, Banglish e ache; file list, khola ar dam bodlanor step (save, refresh, total button check) thik ache. Kono external link, password ba third-party code nei. index.html browser e khulo. Ami kichhu run korte parini, tai browser e dekhe nitum: menu ar total button kaj korche kina.
+
 ## Board
 
 - [x] R1-T1 Build cha-er dokan one-page site (Tanvir, done) - focus: Bangla text throughout
-- [ ] R2-T1 Write Banglish README.md (Tanvir, review) - focus: File list: index.html, styles.css, script.js
+- [x] R2-T1 Write Banglish README.md (Tanvir, done) - focus: File list: index.html, styles.css, script.js

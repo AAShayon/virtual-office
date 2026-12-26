@@ -2,7 +2,7 @@
   "format": "virtual-office/1",
   "id": "2026-12-26-amar-cha-er-dokaner-jonno-ekta-c-6e105a",
   "createdAt": "2026-12-26T04:50:41.093Z",
-  "status": "running",
+  "status": "done",
   "team": [
     {
       "id": "pm1",
@@ -107,9 +107,9 @@
       "focus": "File list: index.html, styles.css, script.js",
       "assignee": "swe1",
       "deps": [],
-      "status": "review",
+      "status": "done",
       "model": "agentrouter:deepseek-v4.1-flash",
-      "note": "README.md banano hoyeche, 34 line, Banglish e. File list, khola, dam bodlanor step (save, refresh, total button verify) ache. Dam `index.html` e na, `script.js` er `ITEMS` e — tai instruction oi moto dewa. Kono external link/password/third-party code nei. Run kora hoyni."
+      "note": "QA and security: README.md root e ache, Banglish e lekha; index.html, styles.css, script.js listed; double-click/drag step ache; price edit e save, refresh, total button check ache; kono external link ba third-party code nei."
     }
   ],
   "rounds": [
@@ -132,7 +132,7 @@
     {
       "n": 2,
       "prompt": "Ei website er jonno ekta choto README.md lekho: ki file ache, kivabe khulte hoy, ar dam kivabe bodlate hoy. Banglish e.",
-      "status": "running",
+      "status": "done",
       "startedAt": "2026-12-26T04:53:33.510Z",
       "goal": "Ekta chhoto Banglish README.md banao jekhane project er file list, khola upay ar dam bodlanor niyom spashto thake.",
       "focus": [
@@ -141,7 +141,9 @@
         "Dam bodlanor niyom ar save-refresh kore total dekha",
         "Sadharon Banglish, chhoto o scannable"
       ],
-      "decision": "Ek tai task: swe1 likhbe README.md, level light. Dam bodlanor niyom index.html ar script.js duitai dekhe likhbe jate bhul instruction na jay. Sesh e save, refresh ar total button chapar verify step thakbe."
+      "decision": "Ek tai task: swe1 likhbe README.md, level light. Dam bodlanor niyom index.html ar script.js duitai dekhe likhbe jate bhul instruction na jay. Sesh e save, refresh ar total button chapar verify step thakbe.",
+      "report": "README.md toiri, Banglish e ache; file list, khola ar dam bodlanor step (save, refresh, total button check) thik ache. Kono external link, password ba third-party code nei. index.html browser e khulo. Ami kichhu run korte parini, tai browser e dekhe nitum: menu ar total button kaj korche kina.",
+      "endedAt": "2026-12-26T04:54:44.343Z"
     }
   ],
   "usage": {
@@ -156,9 +158,9 @@
       "calls": 2
     },
     "qa1": {
-      "input": 3749,
-      "output": 8146,
-      "calls": 1
+      "input": 8059,
+      "output": 11698,
+      "calls": 2
     }
   },
   "title": "Amar cha-er dokaner jonno ekta choto one-page website banao: menu te 4 ta cha da",
