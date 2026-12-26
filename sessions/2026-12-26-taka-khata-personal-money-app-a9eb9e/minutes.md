@@ -103,11 +103,13 @@ PRD te osposhto:
 
 **Farhana:** Sat ta file banalam, ekhono run hoy nai. Contract e id, class, chart signature chilo na; ami thik korechi: index.html comment, app.css ar charts.js er upore lekha. Forms/views shegulo dekhe use korben.
 
+**Sadia:** js/views.js-e sob screen likhechi; run kora hoyni. app.js nei, tai naam milano baki. Rafiq upor-er note dekhben, bisheshoto settings-save. calc.js-e na thakay duita chhoto hisab views-e: goal-eaten, due-paid.
+
 ## Board
 
 - [x] R1-T1 Date ar hisab er logic, test shoho (Rafiq, done) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
 - [x] R1-T2 Schema, memory store ar demo data (Sadia, done) - focus: Schema, memory store ar demo data PRD er column ar function er nam mene cholbe
 - [x] R1-T3 Google auth ar Sheets store, fake fetch test shoho (Sadia, done) - focus: Google auth ar Sheets storage nirapod, token shudhu Authorization header e
 - [ ] R2-T1 App er base, style, bhasha ar chart (Farhana, review) - focus: Phone ar desktop dui size ei porishkar dekhabe
-- [ ] R2-T2 Forms, app er control, prepare() ar skipped (Rafiq, todo) - focus: prepare() ar skipped shongshodhon test shoho
-- [ ] R2-T3 Shob screen er views (Sadia, todo) - focus: Demo mode e puro app shuru theke shesh porjonto cholbe
+- [ ] R2-T2 Forms, app er control, prepare() ar skipped (Rafiq, doing) - focus: prepare() ar skipped shongshodhon test shoho
+- [ ] R2-T3 Shob screen er views (Sadia, review) - focus: Demo mode e puro app shuru theke shesh porjonto cholbe

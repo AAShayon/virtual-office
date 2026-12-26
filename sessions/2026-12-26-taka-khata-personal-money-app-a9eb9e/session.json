@@ -53,7 +53,7 @@
       "title": "Software Developer",
       "model": "claude-sonnet-5-6",
       "why": "",
-      "served": "claude-opus-5-6"
+      "served": "claude-sonnet-5-6"
     },
     {
       "id": "designer1",
@@ -214,7 +214,7 @@
       "deps": [
         "R2-T1"
       ],
-      "status": "todo",
+      "status": "doing",
       "model": "claude-opus-5-6"
     },
     {
@@ -236,8 +236,9 @@
       "deps": [
         "R2-T1"
       ],
-      "status": "todo",
-      "model": "claude-sonnet-5-6"
+      "status": "review",
+      "model": "claude-sonnet-5-6",
+      "note": "js/views.js-e sob screen likhechi; run kora hoyni. app.js nei, tai naam milano baki. Rafiq upor-er note dekhben, bisheshoto settings-save. calc.js-e na thakay duita chhoto hisab views-e: goal-eaten, due-paid."
     }
   ],
   "rounds": [
@@ -280,9 +281,9 @@
       "calls": 2
     },
     "dev1": {
-      "input": 112580,
-      "output": 42706,
-      "calls": 2
+      "input": 288950,
+      "output": 65125,
+      "calls": 3
     },
     "swe1": {
       "input": 58181,
