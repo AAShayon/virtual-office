@@ -1,0 +1,115 @@
+{
+  "format": "virtual-office/1",
+  "id": "2026-12-26-amar-cha-er-dokaner-jonno-ekta-c-6e105a",
+  "createdAt": "2026-12-26T04:50:41.093Z",
+  "status": "running",
+  "team": [
+    {
+      "id": "pm1",
+      "role": "pm",
+      "name": "Rafiq",
+      "title": "Product Manager",
+      "model": "claude-haiku-5-5",
+      "why": ""
+    },
+    {
+      "id": "ba1",
+      "role": "ba",
+      "name": "Nusrat",
+      "title": "Business Analyst",
+      "model": "claude-haiku-5-5",
+      "why": ""
+    },
+    {
+      "id": "swe1",
+      "role": "swe",
+      "name": "Tanvir",
+      "title": "Senior Software Engineer",
+      "model": "claude-haiku-5-5",
+      "why": ""
+    },
+    {
+      "id": "qa1",
+      "role": "qa",
+      "name": "Farhana",
+      "title": "QA Engineer",
+      "model": "claude-haiku-5-5",
+      "why": ""
+    },
+    {
+      "id": "reviewer1",
+      "role": "reviewer",
+      "name": "Imran",
+      "title": "Security Reviewer",
+      "model": "claude-haiku-5-5",
+      "why": ""
+    }
+  ],
+  "epics": [
+    {
+      "title": "Cha-er Dokan One-Page Menu",
+      "round": 1
+    }
+  ],
+  "stories": [
+    {
+      "id": "R1-S1",
+      "round": 1,
+      "title": "As a customer I see 4 cha items with dam and tap one button to see the total dam on my phone"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "R1-T1",
+      "story": "R1-S1",
+      "round": 1,
+      "title": "Build cha-er dokan one-page site",
+      "instructions": "Create index.html, styles.css and script.js in the project root. index.html has a Bangla shop header, the 4-item menu and one total button. script.js renders the menu and the total from a single ITEMS array (name and price). styles.css is mobile-first. Prices: Masala Cha 15, Doodh Cha 25, Lebu Cha 20, Kalo Cha 10 taka; total is 70 taka. No CDN, external fonts or libraries, Bangla via system font stack, works offline.",
+      "level": "normal",
+      "acceptance": [
+        "index.html opens offline and shows the shop name and all 4 cha items with their dam in Bangla",
+        "Pressing the total button shows the sum of the 4 menu prices (70 taka), computed from the same data used to render the menu",
+        "At a 360px wide viewport there is no horizontal scroll, text is readable and the button is easy to tap",
+        "The page makes no external network requests and uses no CDN scripts or fonts"
+      ],
+      "focus": "Bangla text throughout",
+      "assignee": "swe1",
+      "deps": [],
+      "status": "todo",
+      "model": "claude-haiku-5-5"
+    }
+  ],
+  "rounds": [
+    {
+      "n": 1,
+      "prompt": "Amar cha-er dokaner jonno ekta choto one-page website banao: menu te 4 ta cha dam shoho, ar ekta button jeta chaple total dam dekhay. Bangla lekha, mobile-e bhalo dekhate hobe.",
+      "status": "running",
+      "startedAt": "2026-12-26T04:50:41.095Z",
+      "goal": "Deliver a Bangla, mobile-first one-page site for the cha shop with 4 priced items and one button that shows the total dam.",
+      "focus": [
+        "Bangla text throughout",
+        "4 cha items with dam on the menu",
+        "One button shows total dam",
+        "Mobile-friendly responsive layout"
+      ],
+      "decision": "Team ekmat: ek jon SWE full page banabe, char cha ar ek total button, Bangla, mobile-first, bina external library. Designer/dev lagbe na karon parallel kaj nei. Board e ekta task, tarpor QA ar security review."
+    }
+  ],
+  "usage": {
+    "ceo": {
+      "input": 938,
+      "output": 10104,
+      "calls": 1
+    }
+  },
+  "title": "Amar cha-er dokaner jonno ekta choto one-page website banao: menu te 4 ta cha da",
+  "profile": "tokensbd",
+  "lead": "claude-haiku-5-5",
+  "build": "claude-haiku-5-5",
+  "light": "claude-haiku-5-5",
+  "helpers": [],
+  "mode": "saver",
+  "parallel": 2,
+  "allowCommands": false,
+  "leadServed": "claude-haiku-5-5"
+}

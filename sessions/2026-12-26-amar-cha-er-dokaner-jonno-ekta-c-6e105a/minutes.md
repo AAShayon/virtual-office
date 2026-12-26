@@ -1,0 +1,36 @@
+# Amar cha-er dokaner jonno ekta choto one-page website banao: menu te 4 ta cha da
+
+## Round 1
+
+### MD briefs the CEO
+
+**CEO:** MD, apnar cha-er dokaner jonno ek page er site banabo, Bangla menu te char cha dam shoho, ek button e total dam, mobile e sundor dekhabe. Ek senior engineer banabe, tarpor QA ar security review hobe.
+
+**Goal:** Deliver a Bangla, mobile-first one-page site for the cha shop with 4 priced items and one button that shows the total dam.
+
+- Bangla text throughout
+- 4 cha items with dam on the menu
+- One button shows total dam
+- Mobile-friendly responsive layout
+
+### CEO builds the team
+
+### Internal meeting
+
+**Nusrat:** Menu te char cha: masala 15, doodh 25, lebu 20, kalo 10 taka, Bangla lekha. Naam ar dam ekta data list e thakuk, jate menu ar total button same source theke ashe.
+
+**Tanvir:** BA-r point thik. Ami index.html, styles.css, script.js likhbo; menu ar total ek array theke render hobe, tai dam bodlale button o thik thakbe. Kono external library ba CDN chara offline cholbe.
+
+**Farhana:** SWE offline bolechhe, tai ami 360px mobile e horizontal scroll, button tap size ar Bangla text readable kina check korbo; button chaple total thik dakhe kina.
+
+**Imran:** QA-r mobile test er sathe ami dekbo kono external script ba CDN nei kina, karon setai main risk; ekta CSP meta tag diye static page aro safe hobe.
+
+**Rafiq:** Sobai ekmat, scope chhoto rakhbo: ek page, char cha, ek total button, Bangla, mobile-first. Cart, order form ba payment ei round e na, ek delivery te finished product.
+
+**CEO:** Team ekmat: ek jon SWE full page banabe, char cha ar ek total button, Bangla, mobile-first, bina external library. Designer/dev lagbe na karon parallel kaj nei. Board e ekta task, tarpor QA ar security review.
+
+### Project Manager puts up the board
+
+## Board
+
+- [ ] R1-T1 Build cha-er dokan one-page site (Tanvir, todo) - focus: Bangla text throughout
