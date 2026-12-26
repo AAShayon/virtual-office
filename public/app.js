@@ -1,4 +1,4 @@
-import { createScene, spot, COLORS } from './scene.js';
+import { createScene, spot, COLORS, CAMERAS } from './scene.js';
 
 const $ = (id) => document.getElementById(id);
 function h(tag, props = {}, ...kids) {
@@ -37,7 +37,7 @@ function arrange(phase, instant) {
   go('md', 'md');
   go('ceo', phase === 'briefing' || phase === 'report' ? 'visitor' : meeting ? 'meeting' : 'ceo', 0);
   [...S.team.keys()].forEach((id, i) => go(id, meeting ? 'meeting' : phase === 'end' || phase === '' ? 'coffee' : 'desk', meeting ? i + 1 : i));
-  if (!instant) scene.focus({ briefing: 'md', report: 'md', meeting: 'meeting', planning: 'meeting', work: 'floor', review: 'floor', hiring: 'floor' }[phase]);
+  if (!instant || S.status === 'running') scene.focus({ briefing: 'md', report: 'md', meeting: 'meeting', planning: 'meeting', work: 'floor', review: 'floor', hiring: 'floor' }[phase]);
 }
 function apply(ev, quiet) {
   const show = !quiet;
@@ -55,7 +55,7 @@ function apply(ev, quiet) {
       S.team.set(ev.member.id, { ...ev.member });
       S.feed.push({ kind: 'note', text: `CEO hired ${ev.member.name} as ${ev.member.title}.` });
       scene.ensure(ev.member.id, ev.member.role, ev.member.name);
-      if (show) { scene.place(ev.member.id, spot('entrance'), true); scene.place(ev.member.id, spot('desk', S.team.size - 1)); } break;
+      if (show) { scene.fillDesks(S.team.size); scene.place(ev.member.id, spot('entrance'), true); scene.place(ev.member.id, spot('desk', S.team.size - 1)); } break;
     }
     case 'say':
       S.feed.push({ kind: 'say', who: ev.who, text: ev.text });
@@ -69,7 +69,7 @@ function apply(ev, quiet) {
       S.epics.push(ev.epic); S.stories.push(...ev.stories); S.tasks.push(...ev.tasks.map((t) => ({ ...t }))); break;
     case 'task': { const t = S.tasks.find((x) => x.id === ev.id); if (t) { t.status = ev.status; t.note = ev.note ?? t.note; } break; }
     case 'usage':
-      S.usage[ev.who] = ev; if (S.team.has(ev.who)) S.team.get(ev.who).model = ev.model; break;
+      S.usage[ev.who] = ev; break;
     case 'commit': S.feed.push({ kind: 'tool', text: `git ${ev.hash}: ${ev.message}` }); break;
     case 'notice': S.feed.push({ kind: 'note', text: ev.text }); break;
     case 'end':
@@ -81,9 +81,9 @@ function apply(ev, quiet) {
 }
 function settle() {
   for (const m of S.team.values()) scene.ensure(m.id, m.role, m.name);
-  arrange(S.phase, true); scene.board(S.tasks.filter((t) => t.round === S.rounds.at(-1)?.n));
+  scene.fillDesks(S.team.size); arrange(S.phase, true); scene.board(S.tasks.filter((t) => t.round === S.rounds.at(-1)?.n));
   scene.meeting(S.phaseLabel || config.company, S.rounds.at(-1)?.goal ?? '');
-  scene.focus('home');
+  if (S.status !== 'running') scene.focus('home');
 }
 function resetScene() {
   scene.clear(); scene.ensure('md', 'md', 'MD'); scene.ensure('ceo', 'ceo', 'CEO');
@@ -128,7 +128,7 @@ function taskCard(t, open) {
   const who = person(t.assignee), story = S.stories.find((s) => s.id === t.story);
   const waits = t.deps.map((d) => S.tasks.find((x) => x.id === d)?.title).filter(Boolean);
   return h('details', { class: 'task', open, 'data-id': t.id },
-    h('summary', {}, h('b', {}, t.title), h('div', { class: 'soft small' }, `${TASK[t.status]}, ${who.name}`), t.focus && h('div', { class: 'focus' }, `Focus: ${t.focus}`)),
+    h('summary', {}, h('b', {}, t.title), h('div', { class: 'soft small' }, [TASK[t.status], who.name, t.model?.split(/[:/]/).pop()].filter(Boolean).join(', ')), t.focus && h('div', { class: 'focus' }, `Focus: ${t.focus}`)),
     h('div', { class: 'body' }, story && h('p', { class: 'soft' }, story.title), h('p', {}, t.instructions),
       t.acceptance.length > 0 && h('div', {}, 'Acceptance criteria', h('ul', {}, t.acceptance.map((a) => h('li', {}, a)))),
       waits.length > 0 && h('p', { class: 'soft' }, `Waits for: ${waits.join(', ')}`), t.note && h('p', {}, `Latest note: ${t.note}`)));
@@ -153,7 +153,7 @@ function teamView() {
   const people = [person('ceo'), ...S.team.values()], total = Object.values(S.usage).reduce((a, u) => [a[0] + u.input, a[1] + u.output], [0, 0]);
   return [h('p', { class: 'soft' }, `Tokens used: ${total[0].toLocaleString('en')} in, ${total[1].toLocaleString('en')} out`),
     ...people.map((p) => {
-      const u = S.usage[p.id], model = u?.model ?? p.model ?? S.ceoModel ?? '';
+      const u = S.usage[p.id], model = u?.model ?? p.model ?? S.lead ?? '';
       const differs = u?.served && u.served !== model.replace(/^[a-z]+:/, '');
       return h('div', { class: 'person' }, face(p), h('div', {}, h('b', {}, p.name), h('div', { class: 'soft' }, p.title), h('div', { class: 'small' }, model),
         differs && h('div', { class: 'small warn' }, `Answered by a different model: ${u.served}`),
@@ -184,12 +184,12 @@ async function loadList() {
     h('span', {}, s.title), h('span', { class: 'soft small' }, s.tasks ? `${LABEL[s.status]}, ${s.done}/${s.tasks} tasks` : s.imported ? 'Imported' : LABEL[s.status]))));
 }
 async function open(id) {
-  stream?.close(); replaying?.stop(); replaying = null; $('error').textContent = '';
+  stream?.close(); waiting = []; replaying?.stop(); replaying = null; $('error').textContent = '';
   current = id; S = blank(); resetScene(); settle();
   if (id) {
     const s = await api(`sessions/${id}`);
     if (current !== id) return;
-    Object.assign(S, { title: s.title, ceoModel: s.ceoModel });
+    Object.assign(S, { title: s.title, lead: s.lead });
     fillSettings(s); connect(id);
   } else fillSettings();
   history.replaceState(null, '', id ? `#${id}` : location.pathname);
@@ -201,10 +201,28 @@ function connect(id) {
   stream.onmessage = (m) => {
     if (id !== current) return;
     const ev = JSON.parse(m.data);
-    if (ev.type === 'live') { if (!live) { live = true; settle(); } render(); return; }
-    apply(ev, !live);
-    if (live) { render(); if (['board', 'end', 'round'].includes(ev.type)) loadList(); if (tab === 'files' && ['task', 'end'].includes(ev.type)) filesView().catch(() => {}); }
+    if (ev.type === 'live') { if (!live) { live = true; settle(); if (tab === 'talk') setTimeout(() => { $('view').scrollTop = $('view').scrollHeight; }, 60); } render(); return; }
+    if (live) return pace(id, ev);
+    apply(ev, true);
   };
+}
+// The meeting can arrive all at once, so people take turns on screen while the real work carries on.
+let waiting = [], pumping = false;
+const HOLD = { phase: 2600, say: 2600, hire: 450 };
+function pace(id, ev) {
+  waiting.push([id, ev]); if (!pumping) pump();
+}
+function pump() {
+  const next = waiting.shift();
+  pumping = Boolean(next); if (!next) return;
+  const [id, ev] = next;
+  if (id === current && !replaying) show(ev);
+  const hold = waiting.length ? HOLD[ev.type] ?? 0 : ['phase', 'say'].includes(ev.type) ? 1200 : 0;
+  setTimeout(pump, id === current && !document.hidden ? hold : 0);
+}
+function show(ev) {
+  apply(ev, false);
+  render(); if (['board', 'end', 'round'].includes(ev.type)) loadList(); if (tab === 'files' && ['task', 'end'].includes(ev.type)) filesView().catch(() => {});
 }
 async function replay() {
   if (replaying) return open(current);
@@ -212,7 +230,7 @@ async function replay() {
   stream.close();
   await new Promise((done) => { const es = new EventSource(`/api/sessions/${id}/stream`); es.onmessage = (m) => { const ev = JSON.parse(m.data); if (ev.type === 'live') { es.close(); done(); } else all.push(ev); }; });
   let stopped = false; replaying = { stop: () => { stopped = true; } };
-  const { title, ceoModel } = S; S = { ...blank(), title, ceoModel }; resetScene(); settle();
+  const { title, lead } = S; S = { ...blank(), title, lead }; resetScene(); settle();
   const wait = { round: 1500, phase: 3600, say: 3200, hire: 900, tool: 350, task: 500, think: 250, end: 2500 };
   for (const ev of all) {
     if (stopped) return;
@@ -227,25 +245,25 @@ let settings = {};
 function fillSettings(s) {
   const usable = (k) => config.profiles.find((p) => p.key === k)?.ready;
   const profile = usable(s?.profile) ? s.profile : (usable(config.defaultProfile) ? config.defaultProfile : config.profiles.find((p) => p.ready)?.key ?? config.defaultProfile);
-  settings = { profile, ceoModel: s?.ceoModel, workers: s?.workers, parallel: s?.parallel ?? config.parallel, allowCommands: s?.allowCommands ?? false };
+  settings = { profile, mode: s?.mode ?? 'saver', lead: s?.lead, build: s?.build, light: s?.light, helpers: s?.helpers ?? [], parallel: s?.parallel ?? config.parallel, allowCommands: s?.allowCommands ?? false };
   drawSettings();
 }
 function drawSettings() {
   const p = config.profiles.find((x) => x.key === settings.profile);
-  if (!p.ceo.includes(settings.ceoModel)) settings.ceoModel = p.ceo[0];
-  settings.workers = (settings.workers ?? []).filter((w) => p.workers.includes(w));
-  if (!settings.workers.length) settings.workers = p.workers.filter((w) => w !== 'qwen-cli');
+  for (const tier of ['lead', 'build', 'light']) if (!p[tier].includes(settings[tier])) settings[tier] = p[tier][0];
   const wanted = config.profiles.find((x) => x.key === config.defaultProfile);
-  $('settings-toggle').textContent = `Decisions, testing, security: ${settings.ceoModel}`;
-  $('standin').textContent = wanted.ready ? '' : `${wanted.ceo[0]} is not available yet. ${wanted.reason}`;
+  $('settings-toggle').textContent = `Lead: ${settings.lead}, ${settings.mode === 'full' ? 'full meeting' : 'token saver'}`;
+  $('standin').textContent = wanted.ready ? '' : `${wanted.lead[0]} is not available yet. ${wanted.reason}`;
   const select = (value, options, set) => h('select', { onchange: (e) => { set(e.target.value); drawSettings(); } }, options.map(([v, label, off]) => h('option', { value: v, selected: v === value, disabled: Boolean(off) }, label)));
+  const model = (tier, label) => h('label', {}, label, select(settings[tier], p[tier].map((m) => [m, m]), (v) => { settings[tier] = v; }));
   $('settings').replaceChildren(
     h('label', {}, 'AI account', select(settings.profile, config.profiles.map((x) => [x.key, x.ready ? x.label : `${x.label} (not ready)`, !x.ready]), (v) => { settings.profile = v; })),
-    h('label', {}, 'Lead model (CEO, PM, Senior SWE, QA, Security)', select(settings.ceoModel, p.ceo.map((m) => [m, m]), (v) => { settings.ceoModel = v; })),
-    h('fieldset', {}, h('legend', {}, 'Models the CEO may give to other staff'), p.workers.map((m) => h('label', {}, h('input', { type: 'checkbox', checked: settings.workers.includes(m), onchange: (e) => {
-      settings.workers = p.workers.filter((w) => w === m ? e.target.checked : settings.workers.includes(w)); drawSettings();
-    } }), ` ${m}`))),
+    h('label', {}, 'Token use', select(settings.mode, [['saver', 'Saver: plan and meeting in one call'], ['full', 'Full: everyone thinks separately']], (v) => { settings.mode = v; })),
+    model('lead', 'Decisions, testing, security'), model('build', 'Building'), model('light', 'Documentation and small edits'),
     h('label', {}, 'Tasks at the same time', h('input', { type: 'number', min: 1, max: 4, value: settings.parallel, onchange: (e) => { settings.parallel = e.target.value; } })),
+    config.helpers.length > 0 && h('fieldset', {}, h('legend', {}, 'Optional helpers for small tasks'), config.helpers.map((x) => h('label', {}, h('input', { type: 'checkbox', checked: settings.helpers.includes(x.id), onchange: (e) => {
+      settings.helpers = config.helpers.map((y) => y.id).filter((id) => id === x.id ? e.target.checked : settings.helpers.includes(id));
+    } }), ` ${x.label}`))),
     h('label', { class: 'full' }, h('input', { type: 'checkbox', checked: settings.allowCommands, onchange: (e) => { settings.allowCommands = e.target.checked; } }),
       ' Let staff run node, npm and python on this computer to test their work'),
     ...config.profiles.filter((x) => !x.ready).map((x) => h('div', { class: 'full small soft' }, `${x.label}: ${x.reason}`)));
@@ -294,5 +312,15 @@ $('import-claude').addEventListener('click', async () => {
 config = await api('config');
 $('company').textContent = config.company; document.title = config.company;
 scene = createScene($('stage'), $('labels'), config.company);
+function pickCamera(key) {
+  scene.setCamera(key); $('cctv').hidden = key !== 'wall'; document.body.classList.toggle('wall', key === 'wall');
+  for (const b of $('cams').querySelectorAll('[data-cam]')) b.setAttribute('aria-pressed', String(b.dataset.cam === key));
+}
+$('cams').append(...[['auto', 'Follow work'], ['wall', 'CC cameras'], ...CAMERAS.map((c) => [c.key, c.name]), ['all', 'Whole area']]
+  .map(([key, name]) => h('button', { 'data-cam': key, 'aria-pressed': String(key === 'auto'), onclick: () => pickCamera(key) }, name)),
+h('div', { class: 'zoom' }, h('button', { 'aria-label': 'Zoom in', onclick: () => scene.zoom(0.7) }, '+'), h('button', { 'aria-label': 'Zoom out', onclick: () => scene.zoom(1.4) }, '−')));
+$('cctv').append(...CAMERAS.map((c, i) => h('button', { onclick: () => pickCamera(c.key) }, h('span', {}, `CAM ${i + 1}  ${c.name}`), h('time', {}))));
+const tick = () => { for (const t of $('cctv').querySelectorAll('time')) t.textContent = new Date().toLocaleTimeString('en-GB'); };
+tick(); setInterval(tick, 1000);
 await open(location.hash.slice(1) || config.active || null).catch((e) => { fail(e); return open(null); });
 if (!config.git) $('error').textContent = 'Sessions are not being saved to git, because this folder is not its own git repository.';

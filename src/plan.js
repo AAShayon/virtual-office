@@ -24,8 +24,8 @@ export function resolveModel(name, home, profiles) {
 
 const str = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
-/** Turns the CEO's hiring list into a valid team: known roles, allowed models, core roles always filled. */
-export function normalizeTeam(hires, { workers, maxTeam, existing = [], leadModel, leadRoles = [] }) {
+/** Turns the CEO's hiring list into a valid team: known roles, unique names, core roles always filled. */
+export function normalizeTeam(hires, { modelFor = () => '', maxTeam, existing = [] }) {
   const team = [...existing];
   const add = (h) => {
     let name = str(h.name, 24) || DEFAULT_NAMES[h.role];
@@ -34,7 +34,7 @@ export function normalizeTeam(hires, { workers, maxTeam, existing = [], leadMode
     while (team.some((m) => m.id === `${h.role}${n}`)) n++;
     team.push({
       id: `${h.role}${n}`, role: h.role, name, title: str(h.title, 40) || ROLES[h.role],
-      model: leadModel && leadRoles.includes(h.role) ? leadModel : workers.includes(h.model) ? h.model : workers[0], why: str(h.why, 160),
+      model: modelFor(h.role), why: str(h.why, 160),
     });
   };
   const wanted = (Array.isArray(hires) ? hires : []).filter((h) => h && h.role !== 'ceo' && ROLES[h.role]);
@@ -60,6 +60,7 @@ export function normalizeBoard(raw, { team, maxTasks, round = 1, focus = [] }) {
       tasks.push({
         id, story: story.id, round, title: str(t?.title, 120) || 'Task',
         instructions: String(t?.instructions ?? t?.title ?? '').slice(0, 4000),
+        level: ['hard', 'light'].includes(t?.level) ? t.level : 'normal',
         acceptance: (Array.isArray(t?.acceptance) ? t.acceptance : []).map((a) => str(a, 240)).filter(Boolean).slice(0, 8),
         focus: focus[Number(t?.focus) - 1] ?? '',
         assignee: builders.includes(who) ? who.id : builders[tasks.length % builders.length].id,

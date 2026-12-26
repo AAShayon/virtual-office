@@ -12,14 +12,14 @@ import { claudeArgs, childEnv } from '../src/providers.js';
 import { listClaudeSessions, readClaudeSession } from '../src/claude-sessions.js';
 
 const tmp = () => fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'office-')));
-const workers = ['w1', 'w2'];
 const config = (port = 0) => ({
   company: 'Test Co', port, defaultProfile: 'p',
   limits: { parallel: 2, maxTasks: 6, maxTeam: 7, fixRounds: 1, talkTimeoutSec: 5, workTimeoutSec: 5, maxBudgetUsdPerCall: 1 },
-  profiles: { p: { label: 'P', ceo: ['boss'], workers, keyEnv: 'NOPE', keyFile: '~/none' } },
+  leadRoles: ['pm', 'swe', 'qa', 'reviewer'], helpers: [{ id: 'extra', label: 'Extra' }],
+  profiles: { p: { label: 'P', lead: ['boss'], build: ['mid'], light: ['small', 'small2'], keyEnv: 'NOPE', keyFile: '~/none' } },
 });
 const board = { epic: 'E', stories: [{ title: 'S', tasks: [
-  { id: 'a', title: 'A', focus: 2, assignee: 'dev1', instructions: 'x', acceptance: ['ok'], dependsOn: [] },
+  { id: 'a', title: 'A', focus: 2, level: 'light', assignee: 'dev1', instructions: 'x', acceptance: ['ok'], dependsOn: [] },
   { id: 'b', title: 'B', assignee: 'dev1', instructions: 'y', acceptance: ['ok'], dependsOn: ['a'] }] }] };
 
 /** Stands in for the AI: answers by what each prompt asks for. */
@@ -30,13 +30,14 @@ function fakeAI({ qa = () => true, security = false, onBuild = () => {} } = {}) 
     calls.push(o);
     if (o.signal.aborted) throw new Error('Stopped');
     let text = 'Fine by me.';
-    if (o.prompt.includes('"hires"')) text = '```json\n' + JSON.stringify({ say: 'On it', goal: 'g', focus: ['Look', 'Speed'], hires: [{ role: 'dev', name: 'Rafi', model: 'w2' }] }) + '\n```';
+    if (o.prompt.includes('Plan the whole round')) text = JSON.stringify({ say: 'On it', goal: 'g', focus: ['Look', 'Speed'], hires: [{ role: 'dev', name: 'Rafi' }], meeting: [{ role: 'ba', text: 'Point' }, { role: 'ghost', text: 'Boo' }], decision: 'Go', ...board });
+    else if (o.prompt.includes('"hires"')) text = '```json\n' + JSON.stringify({ say: 'On it', goal: 'g', focus: ['Look', 'Speed'], hires: [{ role: 'dev', name: 'Rafi' }] }) + '\n```';
     else if (o.prompt.includes('Write the board')) text = JSON.stringify(board);
     else if (o.access === 'edit') { await onBuild(o); fs.writeFileSync(path.join(o.cwd, 'index.html'), '<h1>hi</h1>'); o.onTool('Write', 'index.html'); text = 'Built.'; }
-    else if (o.access === 'read') {
-      if (o.prompt.startsWith('Check')) qaRuns++; else if (security) return { text: JSON.stringify({ results: o.prompt.match(/R\d+-T\d+(?= )/g).map((id) => ({ id, pass: false, note: 'XSS' })) }), served: 's', usage: { input: 1, output: 1 } };
+    else if (o.prompt.includes('"results"')) {
+      if (o.prompt.startsWith('Check')) qaRuns++; else if (security && o.prompt.startsWith(' Review')) return { text: JSON.stringify({ results: o.prompt.match(/R\d+-T\d+(?= )/g).map((id) => ({ id, pass: false, note: 'XSS' })) }), served: 's', usage: { input: 1, output: 1 } };
       const ids = [...new Set(o.prompt.match(/R\d+-T\d+/g))];
-      text = JSON.stringify({ say: 'Checked', results: ids.map((id) => ({ id, pass: qa(id, qaRuns), note: 'note' })) });
+      text = JSON.stringify({ say: 'Checked', results: ids.map((id) => ({ id, pass: qa(id, qaRuns), secure: !security, note: 'note' })), report: 'Ready' });
     }
     return { text, served: `real-${o.model}`, usage: { input: 10, output: 2 } };
   } };
@@ -54,24 +55,40 @@ test('reads JSON with or without a code fence, and rejects prose', () => {
   assert.throws(() => extractJSON('no json here'));
 });
 
-test('team always has the core roles, allowed models and unique names', () => {
-  const team = normalizeTeam([{ role: 'dev', name: 'Rafi', model: 'expensive' }, { role: 'dev', name: 'Rafi', model: 'w2' }, { role: 'hacker' }], { workers, maxTeam: 7 });
+test('team always has the core roles and unique names', () => {
+  const team = normalizeTeam([{ role: 'dev', name: 'Rafi' }, { role: 'dev', name: 'Rafi' }, { role: 'hacker' }], { maxTeam: 7 });
   for (const r of ['pm', 'ba', 'swe', 'qa', 'reviewer']) assert.ok(team.some((m) => m.role === r), r);
-  assert.ok(team.every((m) => workers.includes(m.model)));
   assert.equal(new Set(team.map((m) => m.name)).size, team.length);
   assert.equal(new Set(team.map((m) => m.id)).size, team.length);
 });
 
-test('CEO, PM and senior engineer share the lead model; the rest get worker models', async () => {
-  const root = tmp(), ai = fakeAI();
-  const app = createApp({ root, config: { ...config(), leadRoles: ['pm', 'swe'] }, run: ai.run });
-  const id = app.office.start({ prompt: 'x' }); await app.office.active.done;
-  const s = app.store.load(id);
-  for (const m of s.team) assert.equal(m.model, ['pm', 'swe'].includes(m.role) ? 'boss' : m.role === 'dev' ? 'w2' : 'w1', m.role);
+test('each kind of work goes to its own model, and helpers only when switched on', async () => {
+  const ai = fakeAI(), o = office(ai);
+  const id = o.office.start({ prompt: 'x' }); await o.office.active.done;
+  assert.deepEqual(ai.calls.map((c) => c.model), ['boss', 'small', 'mid', 'boss']);
+  assert.equal(o.store.load(id).rounds[0].report, 'Ready');
+  ai.calls.length = 0;
+  o.office.start({ id, prompt: 'y', helpers: ['extra', 'unknown'] }); await o.office.active.done;
+  assert.equal(ai.calls[1].model, 'extra');
+});
+
+test('full mode lets everyone think separately', async () => {
+  const ai = fakeAI(), o = office(ai);
+  const id = o.office.start({ prompt: 'x', mode: 'full' }); await o.office.active.done;
+  assert.equal(o.store.load(id).status, 'done');
+  assert.ok(ai.calls.length > 10);
+  assert.ok(ai.calls.some((c) => c.prompt.startsWith(' Review the security')));
+});
+
+test('a failing helper is replaced once and the switch is reported', async () => {
+  const ai = fakeAI(), run = ai.run, o = office({ run: (c) => c.model === 'extra' ? Promise.reject(new Error('offline')) : run(c) });
+  const id = o.office.start({ prompt: 'x', helpers: ['extra'] }); await o.office.active.done;
+  assert.equal(o.store.load(id).status, 'done');
+  assert.ok(o.store.events(id).some((e) => e.type === 'notice' && e.text.includes('offline')));
 });
 
 test('board drops cycles and unknown assignees, and refuses an empty plan', () => {
-  const team = normalizeTeam([], { workers, maxTeam: 7 });
+  const team = normalizeTeam([], { maxTeam: 7 });
   const b = normalizeBoard({ stories: [{ tasks: [{ id: 'x', dependsOn: ['y'], assignee: 'qa1' }, { id: 'y', dependsOn: ['x', 'zz'] }] }] }, { team, maxTasks: 6 });
   assert.deepEqual(b.tasks.map((t) => t.deps), [[], ['R1-T1']]);
   assert.ok(b.tasks.every((t) => t.assignee === 'swe1'));
@@ -101,7 +118,7 @@ test('a full round runs every phase and commits each step', async () => {
   assert.ok(s.tasks.every((t) => t.status === 'done'));
   assert.deepEqual(s.rounds[0].focus, ['Look', 'Speed']);
   assert.equal(s.tasks[0].focus, 'Speed');
-  assert.equal(s.ceoServed, 'real-boss');
+  assert.equal(s.leadServed, 'real-boss');
   assert.deepEqual(o.store.events(id).filter((e) => e.type === 'phase').map((e) => e.phase), ['briefing', 'hiring', 'meeting', 'planning', 'work', 'review', 'report']);
   assert.equal(o.log('log', '--oneline').trim().split('\n').length, 4);
   assert.equal(o.log('status', '--porcelain').trim(), '');
@@ -128,7 +145,7 @@ test('work with a security hole is never marked done, even when QA passes it', a
   const id = o.office.start({ prompt: 'x' }); await o.office.active.done;
   const s = o.store.load(id);
   assert.equal(s.status, 'partial');
-  assert.ok(s.tasks.every((t) => t.status === 'failed' && t.note === 'Security: XSS'));
+  assert.ok(s.tasks.every((t) => t.status === 'failed' && t.note.startsWith('QA and security')));
 });
 
 test('a worker model can live on another AI account', () => {

@@ -56,8 +56,8 @@ export function createApp({ root = ROOT, config, run, sessionsDir = path.join(ro
     if (post && !sameOrigin(req)) return json(res, 403, { error: 'Not allowed' });
     if (a === 'config') {
       const profiles = await Promise.all(Object.entries(config.profiles).map(async ([key, p]) =>
-        ({ key, label: p.label, ceo: p.ceo, workers: p.workers, ...await profileStatus(p) })));
-      return json(res, 200, { company: config.company, defaultProfile: config.defaultProfile, leadRoles: config.leadRoles ?? [], parallel: config.limits.parallel, previewPort, profiles, git: await git.ready(), active: office.active?.id ?? null });
+        ({ key, label: p.label, lead: p.lead, build: p.build, light: p.light, ...await profileStatus(p) })));
+      return json(res, 200, { company: config.company, defaultProfile: config.defaultProfile, helpers: config.helpers ?? [], parallel: config.limits.parallel, previewPort, profiles, git: await git.ready(), active: office.active?.id ?? null });
     }
     if (a === 'claude-sessions') {
       if (!post) return json(res, 200, listClaudeSessions());

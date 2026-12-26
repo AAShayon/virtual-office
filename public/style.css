@@ -45,6 +45,16 @@ main { position: relative; min-width: 0; overflow: hidden; }
 #top strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: min(38ch, 42vw); }
 #phase { color: var(--gold); font-size: 13px; }
 #top .row { align-items: flex-start; }
+#cams { position: absolute; z-index: 2; right: 16px; top: 62px; display: grid; gap: 3px; }
+#cams button { background: #131b18d9; border-color: transparent; padding: 3px 10px; font-size: 12px; text-align: right; }
+#cams button[aria-pressed=true] { background: var(--gold); color: #221a06; }
+#cams .zoom { display: flex; gap: 3px; justify-content: flex-end; }
+#cams .zoom button { width: 30px; text-align: center; font-size: 15px; }
+#cctv { position: absolute; z-index: 1; inset: 62px 134px 12px 12px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; gap: 6px; }
+#cctv button { background: none; border: 1px solid #0b100e; border-radius: 4px; padding: 6px 8px; display: flex; justify-content: space-between; align-items: flex-start; font: 11px ui-monospace, monospace; color: #fff; text-shadow: 0 1px 3px #000, 0 0 2px #000; }
+#cctv button:hover { border-color: var(--gold); }
+body.wall main { background: #0b100e; }
+body.wall #composer { display: none; }
 #composer { position: absolute; z-index: 2; left: 50%; bottom: 16px; translate: -50%; width: min(640px, calc(100% - 32px)); background: #1a2420f2; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
 #composer label { font-weight: 600; }
 #prompt { display: block; width: 100%; resize: vertical; max-height: 40vh; margin: 6px 0 8px; background: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
@@ -97,7 +107,7 @@ dialog::backdrop { background: #0a0f0dbb; }
 dialog h2 { margin: 0 0 4px; font-size: 17px; }
 
 @media (max-width: 1080px) {
-  body, body.wide { grid-template-columns: 1fr; grid-template-rows: auto minmax(320px, 58dvh) auto; height: auto; min-height: 100dvh; overflow: auto; }
+  body, body.wide { grid-template-columns: 1fr; grid-template-rows: auto minmax(340px, 1fr) minmax(220px, 40dvh); overflow: auto; }
   body.wide main { visibility: visible; }
   body.wide .columns { grid-template-columns: 1fr; }
   #side { border-right: 0; border-bottom: 1px solid var(--line); }
@@ -107,6 +117,6 @@ dialog h2 { margin: 0 0 4px; font-size: 17px; }
   #sessions { grid-column: 1 / -1; order: 5; display: flex; gap: 4px; overflow-x: auto; }
   #sessions button { width: 220px; flex: none; }
   #sessions:empty { display: none; }
-  #panel { border-left: 0; min-height: 60dvh; }
+  #panel { border-left: 0; }
   #expand { display: none; }
 }
