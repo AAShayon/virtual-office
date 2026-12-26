@@ -2,7 +2,7 @@
   "format": "virtual-office/1",
   "id": "2026-12-26-amar-cha-er-dokaner-jonno-ekta-c-6e105a",
   "createdAt": "2026-12-26T04:50:41.093Z",
-  "status": "done",
+  "status": "running",
   "team": [
     {
       "id": "pm1",
@@ -51,6 +51,10 @@
     {
       "title": "Cha-er Dokan One-Page Menu",
       "round": 1
+    },
+    {
+      "title": "Project README.md",
+      "round": 2
     }
   ],
   "stories": [
@@ -58,6 +62,11 @@
       "id": "R1-S1",
       "round": 1,
       "title": "As a customer I see 4 cha items with dam and tap one button to see the total dam on my phone"
+    },
+    {
+      "id": "R2-S1",
+      "round": 2,
+      "title": "As a cha dokan owner, I want a short Banglish README so I can open the site and change prices without help."
     }
   ],
   "tasks": [
@@ -80,6 +89,26 @@
       "status": "done",
       "model": "claude-haiku-5-5",
       "note": "QA and security: script.js builds the menu from ITEMS and sums the same array (15+25+20+10=৭০); textContent only, no innerHTML, no secrets, no external requests; CSP is strict. Layout fits 360px by reading. Not run."
+    },
+    {
+      "id": "R2-T1",
+      "story": "R2-S1",
+      "round": 2,
+      "title": "Write Banglish README.md",
+      "instructions": "Project root e README.md banao, Banglish e (Bangla Latin script e), 40 line er niche. Section: 1) File gulo — index.html (menu, cha item ar Bangla dam), styles.css (design, mobile view), script.js (total hisheb), README.md (ei file). 2) Kivabe khulben — index.html e double-click ba browser e drag korlei cholbe, internet chara o chole, mobile e o bhalo dekhay. 3) Dam kivabe bodlaben — index.html e cha item er dam edit koro (Bangla number), save koro, page refresh koro; total hisheb script.js e hole oi number ta o melao; tarpor total button chapo ar notun dam dekho. Kono external link, password ba third-party code rakhbe na.",
+      "level": "light",
+      "acceptance": [
+        "README.md project root e ache ar Banglish e lekha",
+        "index.html, styles.css, script.js tin tai file list e ache",
+        "index.html kivabe browser e khulben ta step kore dewa ache",
+        "Dam bodlanor step ache, sathe save, refresh ar total button chapar verify step ache",
+        "Kono external link, password ba third-party code nei"
+      ],
+      "focus": "File list: index.html, styles.css, script.js",
+      "assignee": "swe1",
+      "deps": [],
+      "status": "todo",
+      "model": "agentrouter:deepseek-v4.1-flash"
     }
   ],
   "rounds": [
@@ -98,13 +127,27 @@
       "decision": "Team ekmat: ek jon SWE full page banabe, char cha ar ek total button, Bangla, mobile-first, bina external library. Designer/dev lagbe na karon parallel kaj nei. Board e ekta task, tarpor QA ar security review.",
       "report": "The cha-er dokan page is ready: open index.html in a browser from the work folder. It shows the shop name, four cha items with Bangla prices, and the total button shows ৭০ টাকা. Security looks clean: no injection surface, no secrets, no third-party code, and the CSP blocks outside loads. I judged only by reading; nothing was opened, rendered, or tested at 360px, offline, or in any browser.",
       "endedAt": "2026-12-26T04:53:11.380Z"
+    },
+    {
+      "n": 2,
+      "prompt": "Ei website er jonno ekta choto README.md lekho: ki file ache, kivabe khulte hoy, ar dam kivabe bodlate hoy. Banglish e.",
+      "status": "running",
+      "startedAt": "2026-12-26T04:53:33.510Z",
+      "goal": "Ekta chhoto Banglish README.md banao jekhane project er file list, khola upay ar dam bodlanor niyom spashto thake.",
+      "focus": [
+        "File list: index.html, styles.css, script.js",
+        "Kivabe khulben: index.html browser e double-click",
+        "Dam bodlanor niyom ar save-refresh kore total dekha",
+        "Sadharon Banglish, chhoto o scannable"
+      ],
+      "decision": "Ek tai task: swe1 likhbe README.md, level light. Dam bodlanor niyom index.html ar script.js duitai dekhe likhbe jate bhul instruction na jay. Sesh e save, refresh ar total button chapar verify step thakbe."
     }
   ],
   "usage": {
     "ceo": {
-      "input": 938,
-      "output": 10104,
-      "calls": 1
+      "input": 2151,
+      "output": 14897,
+      "calls": 2
     },
     "swe1": {
       "input": 20435,
@@ -122,7 +165,9 @@
   "lead": "claude-haiku-5-5",
   "build": "claude-haiku-5-5",
   "light": "claude-haiku-5-5",
-  "helpers": [],
+  "helpers": [
+    "agentrouter:deepseek-v4.1-flash"
+  ],
   "mode": "saver",
   "parallel": 2,
   "allowCommands": false,

@@ -43,6 +43,38 @@
 
 **CEO:** The cha-er dokan page is ready: open index.html in a browser from the work folder. It shows the shop name, four cha items with Bangla prices, and the total button shows ৭০ টাকা. Security looks clean: no injection surface, no secrets, no third-party code, and the CSP blocks outside loads. I judged only by reading; nothing was opened, rendered, or tested at 360px, offline, or in any browser.
 
+## Round 2
+
+### MD briefs the CEO
+
+**CEO:** README.md Banglish e lekha hoyeche: file list, kivabe khulben, ar dam bodlanor niyom. Ekjon developer likhbe, punoray notun manush lagbe na. Kaj sesh hole apnake pathiye dibo.
+
+**Goal:** Ekta chhoto Banglish README.md banao jekhane project er file list, khola upay ar dam bodlanor niyom spashto thake.
+
+- File list: index.html, styles.css, script.js
+- Kivabe khulben: index.html browser e double-click
+- Dam bodlanor niyom ar save-refresh kore total dekha
+- Sadharon Banglish, chhoto o scannable
+
+### CEO builds the team
+
+### Internal meeting
+
+**Nusrat:** Dui dik theke manush ase: dokandar dam bodlabe, customer khulbe. Tai README e sadharon Banglish hobe, jargon chara, ar tin proshner uttor: ki file, kivabe khulbo, dam kothay.
+
+**Tanvir:** Dam gulo index.html e lekha, total script.js e hisheb hoy. Tai README e boli dam index.html e bodlan, save kore page refresh korle notun total dekhabe.
+
+**Farhana:** Verify kora sahaj: price bodle save koro, page refresh koro, button chapo, notun total ashe kina dekho. Ei step ta README e ek line e thakle MD nije check korte parben.
+
+**Imran:** README e kono password, link ba third-party code thaka uchit na. Sudhu file name ar niyom, tai safe — tao dhora chhoto rakho.
+
+**Rafiq:** Ek page, chhoto, scannable. Beshi kichu na: file list, khola, dam. Ekjon developer likhlei hobe, notun hire lage na.
+
+**CEO:** Ek tai task: swe1 likhbe README.md, level light. Dam bodlanor niyom index.html ar script.js duitai dekhe likhbe jate bhul instruction na jay. Sesh e save, refresh ar total button chapar verify step thakbe.
+
+### Project Manager puts up the board
+
 ## Board
 
 - [x] R1-T1 Build cha-er dokan one-page site (Tanvir, done) - focus: Bangla text throughout
+- [ ] R2-T1 Write Banglish README.md (Tanvir, todo) - focus: File list: index.html, styles.css, script.js
