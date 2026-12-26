@@ -33,9 +33,13 @@
 
 ### Project Manager writes the board
 
+### Team at work
+
+**Tanvir:** index.html ar script.js banalam: lang="bn", viewport, 4 ta cha card (নাম, ৳ দাম, +/- , quantity default 1, 0-er niche jay na), textContent, inline JS/CDN nei. style.css link ache, file ta T3-e banbe. Kichhui run kori ni, tai ekhono test hoyni.
+
 ## Board
 
-- [ ] R1-T1 Create single page and 4-tea Bangla menu (Tanvir, todo) - focus: Bangla menu with 4 teas and prices
+- [ ] R1-T1 Create single page and 4-tea Bangla menu (Tanvir, review) - focus: Bangla menu with 4 teas and prices
 - [ ] R1-T2 Show total price on button click (Tanvir, todo) - focus: Button click shows total price
 - [ ] R1-T3 Mobile-first responsive Bangla styling (Mim, todo) - focus: Mobile-friendly responsive layout
 - [ ] R1-T4 Finalize local-only single-page wiring (Tanvir, todo) - focus: Single one-page site
