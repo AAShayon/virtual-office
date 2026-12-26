@@ -2,7 +2,7 @@
   "format": "virtual-office/1",
   "title": "Taka Khata - personal money app",
   "createdAt": "2026-12-26T05:09:28.425583+00:00",
-  "status": "done",
+  "status": "running",
   "team": [
     {
       "id": "pm1",
@@ -77,6 +77,10 @@
     {
       "title": "Taka Khata Round 3: atke jawa kaj shesh",
       "round": 3
+    },
+    {
+      "title": "Taka Khata round 4: screen shongshodhon ar README",
+      "round": 4
     }
   ],
   "stories": [
@@ -119,6 +123,16 @@
       "id": "R3-S2",
       "round": 3,
       "title": "As a user I want form diye hishab likhte ar puro app browser e chalate, jate ami demo mode e shob screen byabohar korte "
+    },
+    {
+      "id": "R4-S1",
+      "round": 4,
+      "title": "As a user I can use the Taka Khata screens with the problems the MD found in the browser fixed"
+    },
+    {
+      "id": "R4-S2",
+      "round": 4,
+      "title": "As the owner I can read README.md to understand and start the app"
     }
   ],
   "tasks": [
@@ -317,6 +331,44 @@
       "status": "done",
       "model": "claude-opus-5-6",
       "note": "QA and security: Task C er point gulo code e ache, shob import export er sathe mile. #demo memory store e chole, sign-in lage na. localStorage e shudhu lang, theme, clientId, email. Builder er report pai nai, oi criterion jachai hoy nai."
+    },
+    {
+      "id": "R4-T1",
+      "story": "R4-S1",
+      "round": 4,
+      "title": "Task A: screen er shongshodhon",
+      "instructions": "docs/ROUND4.md er Task A ongsho poro ar okhane lekha protita shongshodhon koro. docs/ROUND4.md er nijer Task ongsho ar okhane lekha file gulo chara onno file porbe na, onno kichu bodlabe na. README.md dhorbe na, ota Task B er. Budget choto: file ekbar poro, tarpor shudhu dorkari jaygay chhoto edit koro, puro file notun kore likho na. Task A te na bola thakle function er nam, export, form field er nam ba hisab er formula bodlabe na. User er lekha dekhanor shomoy ekhonkar HTML escape rakho. Sheshe protita point er jonno kon file e ki bodlecho ta chhoto kore janao, ar ja chalao ni ta chalao ni bolo.",
+      "level": "normal",
+      "acceptance": [
+        "docs/ROUND4.md er Task A er protita point code e kora hoyeche",
+        "Task A te lekha file chara onno kono file bodlay ni",
+        "Task A te bola na thakle kono export, function ba form field er nam bodlay ni",
+        "Report e protita point er pashe bodlano file er nam ache, ar ki chalano hoyni ta lekha ache"
+      ],
+      "focus": "docs/ROUND4.md er Task A er protita screen shongshodhon kora",
+      "assignee": "designer1",
+      "deps": [],
+      "status": "todo",
+      "model": "claude-sonnet-5-6"
+    },
+    {
+      "id": "R4-T2",
+      "story": "R4-S2",
+      "round": 4,
+      "title": "Task B: README.md",
+      "instructions": "docs/ROUND4.md er Task B ongsho poro ar shei onujayi README.md lekho. docs/ROUND4.md er nijer Task ongsho ar okhane lekha file gulo chara onno file porbe na, onno kichu bodlabe na. Shudhu README.md likhbe. Bhasha, ongsho ar command Task B te jemon bola ache temon rakho. Asol Client ID, token ba email likhbe na. Ja test kora hoyni ta test kora hoyeche bole likhbe na.",
+      "level": "light",
+      "acceptance": [
+        "README.md project er root e ache",
+        "docs/ROUND4.md er Task B te chawa protita bishoy README.md te ache",
+        "README.md chara onno kono file bodlay ni",
+        "README.md te kono asol Client ID, token, email ba test er mittha dabi nei"
+      ],
+      "focus": "docs/ROUND4.md er Task B onujayi README.md lekha",
+      "assignee": "dev1",
+      "deps": [],
+      "status": "todo",
+      "model": "claude-haiku-5-5"
     }
   ],
   "rounds": [
@@ -369,13 +421,27 @@
       "decision": "Tin ta task i thakbe. Sadia Task A ar Rafiq Task B eksathe shuru korbe, Task C B er por. Protyeke shudhu nijer ongsho ar okhaner file porbe, ekbar porbe, ekbar likhbe. Ja chalano hoyni ta report e shoja lekha thakbe.",
       "report": "Taka Khata round 3 er code ready: choto shongshodhon, form ar app.js. Work folder e terminal khule python3 -m http.server 8000 chalan, tarpor browser e http://localhost:8000/#demo khulun. index.html e double-click korle app cholbe na. QA shudhu code pore dekheche; browser, Google sign-in ba automatic test chalay nai. Asol Google Sheet er jonno age app er guide dekhe Client ID boshate hobe.",
       "endedAt": "2026-12-26T05:36:36.135Z"
+    },
+    {
+      "n": 4,
+      "prompt": "Taka Khata app er round 4: ami browser e chaliye dekhechi, app cholche. Ja ja thik korte hobe docs/ROUND4.md e lekha ache.\n\nThik duita task banabe:\nTask A (screen er shongshodhon): Farhana (designer), normal.\nTask B (README.md): Sadia (dev), light.\nDuita alada file, eksathe cholbe. Protyeke docs/ROUND4.md er nijer Task ongsho ar okhane lekha file gulo chara onno file porbe na, onno kichu bodlabe na.",
+      "status": "running",
+      "startedAt": "2026-12-26T05:38:35.952Z",
+      "goal": "docs/ROUND4.md e lekha screen er shongshodhon shesh kora ar README.md toiri kora, onno kichu na bodle.",
+      "focus": [
+        "docs/ROUND4.md er Task A er protita screen shongshodhon kora",
+        "docs/ROUND4.md er Task B onujayi README.md lekha",
+        "Nijer Task ongsho ar okhane lekha file chara onno file na pora, onno kichu na bodlano",
+        "Duita task alada file e, eksathe cholbe"
+      ],
+      "decision": "Duita task, eksathe: Farhana Task A, Sadia Task B. Shudhu docs/ROUND4.md er nijer ongsho ar okhaner file. Chhoto edit, nam ar export oporibortito, README te kono gopon tothyo na. Ja chalano hoyni ta report e shoja bola hobe."
     }
   ],
   "usage": {
     "ceo": {
-      "input": 8052,
-      "output": 9971,
-      "calls": 4
+      "input": 11367,
+      "output": 11953,
+      "calls": 5
     },
     "dev1": {
       "input": 429280,

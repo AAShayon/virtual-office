@@ -157,7 +157,7 @@ Navigation: bottom bar on phones, side bar from 900 px. **Aj**, **Khata**, **+**
 
 1. **Welcome**: what the app does, "Google diye shuru", "Demo dekho". With no client ID configured, the Google button opens a setup guide with links and a field for the client ID.
 2. **First-time setup**: salary, "ei masher salary ki peye gecho?", cash in hand now, savings goal, "ei masher joma ki hoye geche?", savings so far, fixed costs with "ei mash e deya hoye geche". Sets `startDate` to today and the From months to this or next month. All can be left empty.
-3. **Aj**: today's limit as the main number, with spent and left today; tomorrow's limit; days left; what can be saved; the calculation line by line; this month's fixed costs with a "Dilam" button; latest entries. Clear overspent state.
+3. **Aj**: what can still be spent today as the main number (`max(0, leftToday)`, and 0 when the month is over), with today's limit and spent today beside it; tomorrow's limit; days left; what can be saved; the calculation line by line; this month's fixed costs with a "Dilam" button; latest entries. Clear overspent state.
 4. **Khata**: entries of a month, by day, filter by type, edit and delete.
 5. **Dhar-baki**: what I will get and what I owe, each due with progress, due date, overdue mark, "Ferot" for partial or full repayment, repayment history.
 6. **Report**: month and year, totals, category bars, spending per day, income against expense per month, table of the numbers.

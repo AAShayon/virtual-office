@@ -173,6 +173,41 @@ Kaj 2 chhoto bhage abar korte chai. Budget baraben?
 
 **CEO:** Taka Khata round 3 er code ready: choto shongshodhon, form ar app.js. Work folder e terminal khule python3 -m http.server 8000 chalan, tarpor browser e http://localhost:8000/#demo khulun. index.html e double-click korle app cholbe na. QA shudhu code pore dekheche; browser, Google sign-in ba automatic test chalay nai. Asol Google Sheet er jonno age app er guide dekhe Client ID boshate hobe.
 
+## Round 4
+
+### MD briefs the CEO
+
+**CEO:** Round 4 e thik duita task dicchi: Farhana screen er shongshodhon korbe, Sadia README.md likhbe, duijon eksathe. Dujonei shudhu docs/ROUND4.md er nijer ongsho mene cholbe. Shesh hole apni browser e abar dekhe niben.
+
+**Goal:** docs/ROUND4.md e lekha screen er shongshodhon shesh kora ar README.md toiri kora, onno kichu na bodle.
+
+- docs/ROUND4.md er Task A er protita screen shongshodhon kora
+- docs/ROUND4.md er Task B onujayi README.md lekha
+- Nijer Task ongsho ar okhane lekha file chara onno file na pora, onno kichu na bodlano
+- Duita task alada file e, eksathe cholbe
+
+### CEO builds the team
+
+### Internal meeting
+
+**Nusrat:** Budget $1, ar Round 2 te budget shesh hoye kaj theme gechilo. Tai thik duita task, file ekbar pora, ekbar lekha.
+
+**Tanvir:** Nusrat er shathe ekmot. MD nije app chaliye list likhechen, tai docs/ROUND4.md i shesh kotha. Nijer theke notun kichu jog kora jabe na.
+
+**Farhana:** Ami Task A er protita point dhore shudhu oi jaygatuku thik korbo. Puro file notun kore likhbo na, jate cholonto screen na bhange.
+
+**Rafiq:** Farhana, function er nam, export ar form er field er nam bodlaben na. Ogulo app.js, forms.js ar views.js er moddhe jora, bodlale app theme jabe.
+
+**Sadia:** Ami shudhu README.md likhbo, tai Farhana r shathe file niye dhakka lagbe na. Task B te ja ache tar baire kono dabi likhbo na.
+
+**Mitu:** Protita point er pashe kon file e ki bodleche ta report e chai. Test na chalale sheta shoja likhte hobe, pass bola jabe na.
+
+**Imran:** README te asol Client ID, token ba email jeno na thake. Screen e user er lekha dekhanor shomoy ekhonkar escape kora bad deya jabe na.
+
+**CEO:** Duita task, eksathe: Farhana Task A, Sadia Task B. Shudhu docs/ROUND4.md er nijer ongsho ar okhaner file. Chhoto edit, nam ar export oporibortito, README te kono gopon tothyo na. Ja chalano hoyni ta report e shoja bola hobe.
+
+### Project Manager puts up the board
+
 ## Board
 
 - [x] R1-T1 Date ar hisab er logic, test shoho (Rafiq, done) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
@@ -184,3 +219,5 @@ Kaj 2 chhoto bhage abar korte chai. Budget baraben?
 - [x] R3-T1 Task A: choto shongshodhon, test shoho (Sadia, done) - focus: docs/ROUND3.md er brief hubohu mana
 - [x] R3-T2 Task B: js/forms.js (Rafiq, done) - focus: Budget choto: file ekbar pora, ekbar lekha
 - [x] R3-T3 Task C: js/app.js (Rafiq, done) - focus: MD nije browser e app chaliye dekhte parben
+- [ ] R4-T1 Task A: screen er shongshodhon (Farhana, todo) - focus: docs/ROUND4.md er Task A er protita screen shongshodhon kora
+- [ ] R4-T2 Task B: README.md (Sadia, todo) - focus: docs/ROUND4.md er Task B onujayi README.md lekha
