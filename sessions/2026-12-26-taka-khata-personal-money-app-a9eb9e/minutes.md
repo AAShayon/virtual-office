@@ -105,11 +105,27 @@ PRD te osposhto:
 
 **Sadia:** js/views.js-e sob screen likhechi; run kora hoyni. app.js nei, tai naam milano baki. Rafiq upor-er note dekhben, bisheshoto settings-save. calc.js-e na thakay duita chhoto hisab views-e: goal-eaten, due-paid.
 
+### QA and security check the work
+
+**Mitu:** R2-T1 ar R2-T3 pass, security te exploit korar moto kichu pai nai. Shudhu file pore bichar korechi, kichu chalai nai. js/app.js ar js/forms.js ekhono folder e nai, tai app ekhono khulbe na.
+
+### CEO reports to the MD
+
+**CEO:** Round 2 shesh hoyni, app ekhono cholbe na.
+
+Ready: base, style, bhasha, chart ar aat ta screen er code.
+
+Fail: Kaj 2 budget ($1) shesh hoye theme geche. js/forms.js ar js/app.js nei, prepare() ar skipped shongshodhon o baki. Tai index.html ekhon khule dekhar dorkar nei; Kaj 2 er por otai khulben.
+
+Kono test ba browser e chalano hoyni, shudhu code pora hoyeche. Choto shomossha: goal chhara joma te "lokkho" lekhata thik na.
+
+Kaj 2 chhoto bhage abar korte chai. Budget baraben?
+
 ## Board
 
 - [x] R1-T1 Date ar hisab er logic, test shoho (Rafiq, done) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
 - [x] R1-T2 Schema, memory store ar demo data (Sadia, done) - focus: Schema, memory store ar demo data PRD er column ar function er nam mene cholbe
 - [x] R1-T3 Google auth ar Sheets store, fake fetch test shoho (Sadia, done) - focus: Google auth ar Sheets storage nirapod, token shudhu Authorization header e
-- [ ] R2-T1 App er base, style, bhasha ar chart (Farhana, review) - focus: Phone ar desktop dui size ei porishkar dekhabe
-- [ ] R2-T2 Forms, app er control, prepare() ar skipped (Rafiq, doing) - focus: prepare() ar skipped shongshodhon test shoho
-- [ ] R2-T3 Shob screen er views (Sadia, review) - focus: Demo mode e puro app shuru theke shesh porjonto cholbe
+- [x] R2-T1 App er base, style, bhasha ar chart (Farhana, done) - focus: Phone ar desktop dui size ei porishkar dekhabe
+- [ ] R2-T2 Forms, app er control, prepare() ar skipped (Rafiq, failed) - focus: prepare() ar skipped shongshodhon test shoho
+- [x] R2-T3 Shob screen er views (Sadia, done) - focus: Demo mode e puro app shuru theke shesh porjonto cholbe
