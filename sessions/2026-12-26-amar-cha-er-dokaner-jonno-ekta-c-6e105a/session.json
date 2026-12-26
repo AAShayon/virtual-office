@@ -2,7 +2,7 @@
   "format": "virtual-office/1",
   "id": "2026-12-26-amar-cha-er-dokaner-jonno-ekta-c-6e105a",
   "createdAt": "2026-12-26T04:50:41.093Z",
-  "status": "running",
+  "status": "done",
   "team": [
     {
       "id": "pm1",
@@ -35,7 +35,8 @@
       "name": "Farhana",
       "title": "QA Engineer",
       "model": "claude-haiku-5-5",
-      "why": ""
+      "why": "",
+      "served": "claude-haiku-5-5"
     },
     {
       "id": "reviewer1",
@@ -76,16 +77,16 @@
       "focus": "Bangla text throughout",
       "assignee": "swe1",
       "deps": [],
-      "status": "review",
+      "status": "done",
       "model": "claude-haiku-5-5",
-      "note": "তিনটি ফাইল বানালাম: index.html (বাংলা হেডার, মেনু, মোট বাটন, CSP), styles.css (মোবাইল-ফার্স্ট, ৫২px বাটন), script.js (এক ITEMS অ্যারো থেকে মেনু ও ৭০ টাকার মোট)। এখনো চালিয়ে দেখা হয়নি।"
+      "note": "QA and security: script.js builds the menu from ITEMS and sums the same array (15+25+20+10=৭০); textContent only, no innerHTML, no secrets, no external requests; CSP is strict. Layout fits 360px by reading. Not run."
     }
   ],
   "rounds": [
     {
       "n": 1,
       "prompt": "Amar cha-er dokaner jonno ekta choto one-page website banao: menu te 4 ta cha dam shoho, ar ekta button jeta chaple total dam dekhay. Bangla lekha, mobile-e bhalo dekhate hobe.",
-      "status": "running",
+      "status": "done",
       "startedAt": "2026-12-26T04:50:41.095Z",
       "goal": "Deliver a Bangla, mobile-first one-page site for the cha shop with 4 priced items and one button that shows the total dam.",
       "focus": [
@@ -94,7 +95,9 @@
         "One button shows total dam",
         "Mobile-friendly responsive layout"
       ],
-      "decision": "Team ekmat: ek jon SWE full page banabe, char cha ar ek total button, Bangla, mobile-first, bina external library. Designer/dev lagbe na karon parallel kaj nei. Board e ekta task, tarpor QA ar security review."
+      "decision": "Team ekmat: ek jon SWE full page banabe, char cha ar ek total button, Bangla, mobile-first, bina external library. Designer/dev lagbe na karon parallel kaj nei. Board e ekta task, tarpor QA ar security review.",
+      "report": "The cha-er dokan page is ready: open index.html in a browser from the work folder. It shows the shop name, four cha items with Bangla prices, and the total button shows ৭০ টাকা. Security looks clean: no injection surface, no secrets, no third-party code, and the CSP blocks outside loads. I judged only by reading; nothing was opened, rendered, or tested at 360px, offline, or in any browser.",
+      "endedAt": "2026-12-26T04:53:11.380Z"
     }
   ],
   "usage": {
@@ -106,6 +109,11 @@
     "swe1": {
       "input": 20435,
       "output": 4603,
+      "calls": 1
+    },
+    "qa1": {
+      "input": 3749,
+      "output": 8146,
       "calls": 1
     }
   },

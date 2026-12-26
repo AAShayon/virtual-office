@@ -32,3 +32,12 @@
 {"seq":32,"t":1798260736205,"type":"think","who":"swe1","on":false}
 {"seq":33,"t":1798260736205,"type":"say","who":"swe1","text":"তিনটি ফাইল বানালাম: index.html (বাংলা হেডার, মেনু, মোট বাটন, CSP), styles.css (মোবাইল-ফার্স্ট, ৫২px বাটন), script.js (এক ITEMS অ্যারো থেকে মেনু ও ৭০ টাকার মোট)। এখনো চালিয়ে দেখা হয়নি।"}
 {"seq":34,"t":1798260736206,"type":"task","id":"R1-T1","status":"review","note":"তিনটি ফাইল বানালাম: index.html (বাংলা হেডার, মেনু, মোট বাটন, CSP), styles.css (মোবাইল-ফার্স্ট, ৫২px বাটন), script.js (এক ITEMS অ্যারো থেকে মেনু ও ৭০ টাকার মোট)। এখনো চালিয়ে দেখা হয়নি।"}
+{"seq":35,"t":1798260736283,"type":"phase","phase":"review","label":"QA and security check the work"}
+{"seq":36,"t":1798260736284,"type":"think","who":"qa1","on":true}
+{"seq":37,"t":1798260791379,"type":"usage","who":"qa1","model":"claude-haiku-5-5","served":"claude-haiku-5-5","input":3749,"output":8146,"calls":1}
+{"seq":38,"t":1798260791379,"type":"think","who":"qa1","on":false}
+{"seq":39,"t":1798260791380,"type":"say","who":"qa1","text":"Read index.html, script.js and styles.css. R1-T1 passes: menu and total come from one ITEMS list (15+25+20+10=৭০), CSP blocks external loads, and all output goes through textContent. Could not open or run the page here."}
+{"seq":40,"t":1798260791380,"type":"task","id":"R1-T1","status":"done","note":"QA and security: script.js builds the menu from ITEMS and sums the same array (15+25+20+10=৭০); textContent only, no innerHTML, no secrets, no external requests; CSP is strict. Layout fits 360px by reading. Not run."}
+{"seq":41,"t":1798260791380,"type":"phase","phase":"report","label":"CEO reports to the MD"}
+{"seq":42,"t":1798260791380,"type":"say","who":"ceo","text":"The cha-er dokan page is ready: open index.html in a browser from the work folder. It shows the shop name, four cha items with Bangla prices, and the total button shows ৭০ টাকা. Security looks clean: no injection surface, no secrets, no third-party code, and the CSP blocks outside loads. I judged only by reading; nothing was opened, rendered, or tested at 360px, offline, or in any browser."}
+{"seq":43,"t":1798260791381,"type":"end","status":"done","text":""}

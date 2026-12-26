@@ -35,6 +35,14 @@
 
 **Tanvir:** তিনটি ফাইল বানালাম: index.html (বাংলা হেডার, মেনু, মোট বাটন, CSP), styles.css (মোবাইল-ফার্স্ট, ৫২px বাটন), script.js (এক ITEMS অ্যারো থেকে মেনু ও ৭০ টাকার মোট)। এখনো চালিয়ে দেখা হয়নি।
 
+### QA and security check the work
+
+**Farhana:** Read index.html, script.js and styles.css. R1-T1 passes: menu and total come from one ITEMS list (15+25+20+10=৭০), CSP blocks external loads, and all output goes through textContent. Could not open or run the page here.
+
+### CEO reports to the MD
+
+**CEO:** The cha-er dokan page is ready: open index.html in a browser from the work folder. It shows the shop name, four cha items with Bangla prices, and the total button shows ৭০ টাকা. Security looks clean: no injection surface, no secrets, no third-party code, and the CSP blocks outside loads. I judged only by reading; nothing was opened, rendered, or tested at 360px, offline, or in any browser.
+
 ## Board
 
-- [ ] R1-T1 Build cha-er dokan one-page site (Tanvir, review) - focus: Bangla text throughout
+- [x] R1-T1 Build cha-er dokan one-page site (Tanvir, done) - focus: Bangla text throughout
