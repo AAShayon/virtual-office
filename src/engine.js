@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { runAgent as defaultRun } from './providers.js';
-import { ROLES, extractJSON, normalizeTeam, normalizeBoard, schedule } from './plan.js';
+import { BUILDERS, extractJSON, normalizeTeam, normalizeBoard, schedule } from './plan.js';
 
 const clip = (s, n) => (s.length > n ? s.slice(0, n) + '\n[cut]' : s);
 const SPEAK = 'Reply in the language and script the MD used (Bangla, Banglish or English). Speak plainly, in first person, no markdown.';
@@ -12,6 +12,8 @@ export class Office {
   constructor({ store, git, config, run = defaultRun }) {
     Object.assign(this, { store, git, config, run });
     this.active = null;
+    // These people always work with the same model as the CEO.
+    this.leadRoles = config.leadRoles ?? [];
     this.listeners = new Set();
   }
 
@@ -59,8 +61,11 @@ export class Office {
     if (id) {
       session = this.store.load(id);
       const next = this.settings(options, session);
-      if (next.profile !== session.profile) for (const m of session.team) m.model = next.workers[0];
       Object.assign(session, next);
+      for (const m of session.team) {
+        if (this.leadRoles.includes(m.role)) m.model = next.ceoModel;
+        else if (!next.workers.includes(m.model)) m.model = next.workers[0];
+      }
     } else session = this.store.create({ title: text.split('\n')[0].slice(0, 80), ...this.settings(options) });
     session.status = 'running';
     session.rounds.push({ n: session.rounds.length + 1, prompt: text, status: 'running', startedAt: new Date().toISOString() });
@@ -116,7 +121,7 @@ export class Office {
   #ceo(session) { return { id: 'ceo', role: 'ceo', name: 'CEO', title: 'Chief Executive Officer', model: session.ceoModel }; }
 
   #system({ session }, m, extra = '') {
-    return `You are ${m.role === 'ceo' ? 'the CEO' : `${m.name}, ${m.title}`} at ${this.config.company}, a small software company. The user of this office is the MD, who owns the company and only gives the request. Never claim something was built, run or tested unless you did it in this turn or it is reported to you. ${extra}`;
+    return `You are ${m.role === 'ceo' ? 'the CEO' : `${m.name}, ${m.title}`} at ${this.config.company}, a small software company. The user of this office is the MD and owner, who owns the company and only gives the request. Never claim something was built, run or tested unless you did it in this turn or it is reported to you. ${extra}`;
   }
 
   async #ask(ctx, m, prompt, { access = null, system = '' } = {}) {
@@ -197,13 +202,13 @@ ${round.prompt}
 ${this.#background(ctx)}
 
 Current team: ${team}.
-Hire only the people this work needs, at most ${maxTeam} in total. There must be a pm, a ba, a qa and at least one dev. Allowed roles: pm, ba, designer, dev, qa, reviewer. Allowed models: ${session.workers.join(', ')}. Small jobs need one or two builders.
+Hire only the people this work needs, at most ${maxTeam} in total. There must be one pm, one ba, one swe (the senior engineer, who leads the technical side and builds) and one qa. Add a dev or designer only if there is enough work. Allowed roles: pm, ba, swe, designer, dev, qa, reviewer. Allowed models: ${session.workers.join(', ')} (${this.leadRoles.join(' and ')} get theirs automatically). Small jobs need one or two builders.
 Use this shape:
 {"say":"what you tell the MD: how you understood it and what happens next, max 45 words","goal":"one sentence","focus":["2 to 5 short points taken from the request that all work must serve"],"hires":[{"role":"dev","name":"short Bangladeshi first name","title":"job title","model":"one allowed model","why":"short reason"}]}`,
     (j) => { if (typeof j.say !== 'string' || !j.say.trim()) throw new Error('"say" is missing'); return j; }, { system: SPEAK });
     this.#say(ctx, ceo, brief.say.trim());
     const before = new Set(session.team.map((m) => m.id));
-    session.team = normalizeTeam(brief.hires, { workers: session.workers, maxTeam, existing: session.team });
+    session.team = normalizeTeam(brief.hires, { workers: session.workers, maxTeam, existing: session.team, leadModel: session.ceoModel, leadRoles: this.leadRoles });
     round.goal = clip(String(brief.goal ?? ''), 400);
     round.focus = [].concat(brief.focus ?? []).map((f) => clip(String(f), 160)).filter(Boolean).slice(0, 6);
     this.emit(session.id, { type: 'focus', round: round.n, understood: brief.say.trim(), goal: round.goal, focus: round.focus });
@@ -218,11 +223,12 @@ Use this shape:
     const team = session.team;
     this.#phase(ctx, 'meeting', 'Internal meeting');
     const facts = `The MD's request:\n<request>\n${round.prompt}\n</request>\nGoal: ${round.goal}\nFocus points:\n${round.focus.map((f, i) => `${i + 1}. ${f}`).join('\n')}\n\n${this.#background(ctx)}`;
-    const order = ['ba', 'designer', 'dev', 'reviewer', 'qa', 'pm'];
+    const order = ['ba', 'designer', 'swe', 'dev', 'reviewer', 'qa', 'pm'];
     const angle = {
       ba: 'State what the user really needs, and one thing that is unclear with the assumption you suggest.',
       designer: 'Give the look, layout and one interaction that matters.',
-      dev: 'Propose the technical approach and files, and name one risk. Prefer few files and no dependencies.',
+      swe: 'Set the technical approach and the files, and name one risk. Prefer few files and no dependencies.',
+      dev: 'Say how you would build your part within the senior engineer\'s approach.',
       reviewer: 'Name the quality or security point to watch.',
       qa: 'Say how you will check it, with the most important test.',
       pm: 'Sum up how you will split the work and what comes first.',
@@ -237,11 +243,11 @@ Use this shape:
     this.emit(session.id, { type: 'decision', round: round.n, text: round.decision });
 
     this.#phase(ctx, 'planning', 'Project Manager writes the board');
-    const builders = team.filter((m) => ['dev', 'designer'].includes(m.role));
+    const builders = team.filter((m) => BUILDERS.includes(m.role));
     const board = await this.#askJSON(ctx, team.find((m) => m.role === 'pm'), `${facts}\n\nMeeting:\n${ctx.log.join('\n')}
 
 Write the board. At most ${this.config.limits.maxTasks} tasks, fewer is better; do not make tasks for meetings or QA. Two tasks that touch the same file must depend on each other. List tasks in working order. "focus" is the number of the focus point the task serves; every focus point needs at least one task.
-Assign tasks only to: ${builders.map((m) => `${m.id} (${m.name}, ${m.title})`).join(', ')}.
+Give the hardest or most central task to the senior engineer (swe). Assign tasks only to: ${builders.map((m) => `${m.id} (${m.name}, ${m.title})`).join(', ')}.
 Use this shape:
 {"epic":"name","stories":[{"title":"As a user I ...","tasks":[{"id":"t1","title":"short","focus":1,"assignee":"${builders[0].id}","instructions":"what to build, exact file names, how it connects to other files","acceptance":["checkable statement"],"dependsOn":[]}]}]}`,
     (j) => normalizeBoard(j, { team, maxTasks: this.config.limits.maxTasks, round: round.n, focus: round.focus }));
@@ -273,7 +279,7 @@ ${t.instructions}
 ${t.focus ? `It serves this point of the MD's request: ${t.focus}` : ''}
 Acceptance criteria:\n${t.acceptance.map((a) => `- ${a}`).join('\n') || '- The task works as described'}
 ${fix ? `\nQA rejected it. Fix this:\n${fix}\n` : ''}
-Work only inside the current folder, with relative paths. Look at existing files before editing. Do only this task, completely. ${session.allowCommands ? 'You may run node, npm test and python3 to check your work.' : 'You cannot run commands, so say that your work is not run yet.'}
+The project folder is ${this.store.work(session.id)} and it is the only place you can write. Use full paths inside it. Look at existing files before editing. Do only this task, completely. ${session.allowCommands ? 'You may run node, npm test and python3 to check your work.' : 'You cannot run commands, so say that your work is not run yet.'}
 Finish with at most 40 words on what you changed.`, { access: 'edit', system: SPEAK });
       this.#say(ctx, m, clip(text, 800));
       this.#task(ctx, t, 'review', text);
@@ -293,7 +299,7 @@ Finish with at most 40 words on what you changed.`, { access: 'edit', system: SP
       const open = tasks.filter((t) => t.status === 'review');
       if (!open.length) return;
       this.#phase(ctx, 'review', pass ? 'QA checks the fixes' : 'QA checks the work');
-      const result = await this.#askJSON(ctx, qa, `Check these tasks against their acceptance criteria. Read the actual files; do not trust the builder's words. ${session.allowCommands ? 'Run node, npm test or python3 where that proves something.' : 'You cannot run anything here, so judge by reading, and say so.'} Do not change files.
+      const result = await this.#askJSON(ctx, qa, `Check these tasks against their acceptance criteria. The project folder is ${this.store.work(session.id)}. Read the actual files; do not trust the builder's words. ${session.allowCommands ? 'Run node, npm test or python3 where that proves something.' : 'You cannot run anything here, so judge by reading, and say so.'} Do not change files.
 
 The MD's request: ${clip(ctx.round.prompt, 3000)}
 ${open.map((t) => `${t.id} ${t.title}\n${t.acceptance.map((a) => `- ${a}`).join('\n')}`).join('\n\n')}
@@ -337,4 +343,3 @@ Report to the MD: what is ready, which file to open, and honestly what failed or
     this.#say(ctx, ceo, round.report);
   }
 }
-export { ROLES };

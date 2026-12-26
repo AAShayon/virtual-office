@@ -1,7 +1,8 @@
 {
   "company": "MD Studio",
   "port": 4310,
-  "defaultProfile": "tokensbd",
+  "defaultProfile": "claude",
+  "leadRoles": ["pm", "swe"],
   "limits": { "parallel": 2, "maxTasks": 6, "maxTeam": 7, "fixRounds": 1, "talkTimeoutSec": 180, "workTimeoutSec": 600, "maxBudgetUsdPerCall": 1 },
   "profiles": {
     "tokensbd": {

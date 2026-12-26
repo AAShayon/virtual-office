@@ -42,7 +42,7 @@ main { position: relative; min-width: 0; overflow: hidden; }
 #top { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; justify-content: space-between; gap: 12px; padding: 14px 16px; pointer-events: none; }
 #top > * { pointer-events: auto; }
 #top > div:first-child { min-width: 0; background: #131b18d9; padding: 6px 12px; border-radius: 8px; }
-#top strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 46ch; }
+#top strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: min(38ch, 42vw); }
 #phase { color: var(--gold); font-size: 13px; }
 #top .row { align-items: flex-start; }
 #composer { position: absolute; z-index: 2; left: 50%; bottom: 16px; translate: -50%; width: min(640px, calc(100% - 32px)); background: #1a2420f2; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
@@ -55,8 +55,9 @@ main { position: relative; min-width: 0; overflow: hidden; }
 #settings fieldset, #settings .full { grid-column: 1 / -1; }
 #settings fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
 #settings legend { padding: 0; }
-#error { color: var(--red); margin: 6px 0 0; }
-#error:empty { display: none; }
+#error { position: absolute; z-index: 3; top: 76px; left: 16px; right: 16px; width: fit-content; background: #3a201c; border: 1px solid #7c4137; border-radius: 8px; padding: 8px 12px; margin: 0; }
+#standin { color: var(--gold); margin: 6px 4px 0; }
+#error:empty, #standin:empty { display: none; }
 
 #panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--panel); border-left: 1px solid var(--line); }
 #tabs { display: flex; gap: 2px; padding: 10px 10px 0; border-bottom: 1px solid var(--line); }
@@ -101,7 +102,11 @@ dialog h2 { margin: 0 0 4px; font-size: 17px; }
   body.wide .columns { grid-template-columns: 1fr; }
   #side { border-right: 0; border-bottom: 1px solid var(--line); }
   #sessions { max-height: 130px; }
-  .side-foot { grid-template-columns: 1fr 1fr; }
+  #side { display: grid; grid-template-columns: 1fr auto auto; align-items: center; }
+  .side-foot { display: flex; }
+  #sessions { grid-column: 1 / -1; order: 5; display: flex; gap: 4px; overflow-x: auto; }
+  #sessions button { width: 220px; flex: none; }
+  #sessions:empty { display: none; }
   #panel { border-left: 0; min-height: 60dvh; }
   #expand { display: none; }
 }

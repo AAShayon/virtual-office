@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-export const COLORS = { md: '#d9dde0', ceo: '#f2b544', pm: '#8fb8ea', ba: '#c7a6e8', designer: '#f29ab2', dev: '#6fcf97', qa: '#f0a36b', reviewer: '#7fd1cf' };
+export const COLORS = { md: '#d9dde0', ceo: '#f2b544', pm: '#8fb8ea', ba: '#c7a6e8', designer: '#f29ab2', swe: '#b9d65c', dev: '#6fcf97', qa: '#f0a36b', reviewer: '#7fd1cf' };
 const SKIN = ['#c68e63', '#a8714a', '#d8a57c', '#8f5d3c'];
 const HAIR = ['#1c1613', '#2b1d15', '#120f0e'];
 const CORRIDOR = -1.1;
@@ -31,7 +31,7 @@ export function spot(kind, n = 0) {
 export function createScene(stage, labels, company) {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color('#1b2622');
-  scene.fog = new THREE.Fog('#1b2622', 45, 85);
+  scene.fog = new THREE.Fog('#1b2622', 90, 160);
   const renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -40,7 +40,7 @@ export function createScene(stage, labels, company) {
   stage.prepend(renderer.domElement);
   const camera = new THREE.PerspectiveCamera(36, 1, 0.5, 150);
   const controls = new OrbitControls(camera, renderer.domElement);
-  Object.assign(controls, { enableDamping: true, maxPolarAngle: 1.25, minPolarAngle: 0.3, minDistance: 9, maxDistance: 60 });
+  Object.assign(controls, { enableDamping: true, maxPolarAngle: 1.25, minPolarAngle: 0.3, minDistance: 9, maxDistance: 110 });
   const HOME = { at: new THREE.Vector3(0, 0, 0.6), dir: new THREE.Vector3(0.1, 1, 1.08).normalize() };
   controls.target.copy(HOME.at);
   let goal = null;
@@ -270,7 +270,7 @@ export function createScene(stage, labels, company) {
   };
 
   let width = 0, height = 0;
-  function distance() { return Math.max(30, 37 / Math.max(0.55, Math.min(1.35, width / height)) * 1.12); }
+  function distance() { return Math.max(34, 18.2 / (Math.tan(THREE.MathUtils.degToRad(18)) * (width / height))); }
   function home(jump) {
     goal = { at: HOME.at.clone(), pos: HOME.at.clone().addScaledVector(HOME.dir, distance()) };
     if (jump) { camera.position.copy(goal.pos); controls.target.copy(goal.at); goal = null; }
@@ -327,7 +327,7 @@ export function createScene(stage, labels, company) {
       p.head.rotation.y = calm ? 0 : Math.sin(t * 0.7) * 0.18;
       if (!talk && p.bubble.textContent) p.bubble.textContent = '';
       v.set(pos.x, 2.3 + p.body.position.y, pos.z).project(camera);
-      p.tag.style.transform = `translate(${((v.x + 1) / 2) * width}px, ${((1 - v.y) / 2) * height}px)`;
+      p.tag.style.transform = `translate(${((v.x + 1) / 2) * width}px, ${Math.max(talk ? 175 : 0, ((1 - v.y) / 2) * height)}px)`;
       p.tag.style.zIndex = talk ? 5000 : Math.round((1 - v.z) * 4000);
       p.tag.style.visibility = v.z < 1 ? 'visible' : 'hidden';
     }

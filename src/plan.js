@@ -11,14 +11,15 @@ export function extractJSON(text) {
 
 export const ROLES = {
   ceo: 'CEO', pm: 'Project Manager', ba: 'Business Analyst', designer: 'UI/UX Designer',
-  dev: 'Software Engineer', qa: 'QA Engineer', reviewer: 'Code Reviewer',
+  swe: 'Senior Software Engineer', dev: 'Software Engineer', qa: 'QA Engineer', reviewer: 'Code Reviewer',
 };
-const DEFAULT_NAMES = { pm: 'Nadia', ba: 'Tanvir', designer: 'Mim', dev: 'Rafi', qa: 'Sadia', reviewer: 'Arif' };
-const REQUIRED = ['pm', 'ba', 'dev', 'qa'];
+const DEFAULT_NAMES = { pm: 'Nadia', ba: 'Tanvir', designer: 'Mim', swe: 'Farhan', dev: 'Rafi', qa: 'Sadia', reviewer: 'Arif' };
+const REQUIRED = ['pm', 'ba', 'swe', 'qa'];
+export const BUILDERS = ['swe', 'dev', 'designer'];
 const str = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
 /** Turns the CEO's hiring list into a valid team: known roles, allowed models, core roles always filled. */
-export function normalizeTeam(hires, { workers, maxTeam, existing = [] }) {
+export function normalizeTeam(hires, { workers, maxTeam, existing = [], leadModel, leadRoles = [] }) {
   const team = [...existing];
   const add = (h) => {
     let name = str(h.name, 24) || DEFAULT_NAMES[h.role];
@@ -27,7 +28,7 @@ export function normalizeTeam(hires, { workers, maxTeam, existing = [] }) {
     while (team.some((m) => m.id === `${h.role}${n}`)) n++;
     team.push({
       id: `${h.role}${n}`, role: h.role, name, title: str(h.title, 40) || ROLES[h.role],
-      model: workers.includes(h.model) ? h.model : workers[0], why: str(h.why, 160),
+      model: leadModel && leadRoles.includes(h.role) ? leadModel : workers.includes(h.model) ? h.model : workers[0], why: str(h.why, 160),
     });
   };
   const wanted = (Array.isArray(hires) ? hires : []).filter((h) => h && h.role !== 'ceo' && ROLES[h.role]);
@@ -39,7 +40,7 @@ export function normalizeTeam(hires, { workers, maxTeam, existing = [] }) {
 
 /** Turns the PM's plan into stories and tasks with safe ids, real assignees and no dependency cycles. */
 export function normalizeBoard(raw, { team, maxTasks, round = 1, focus = [] }) {
-  const builders = team.filter((m) => ['dev', 'designer'].includes(m.role));
+  const builders = team.filter((m) => BUILDERS.includes(m.role));
   const stories = [], tasks = [], idMap = new Map();
   for (const s of Array.isArray(raw?.stories) ? raw.stories : []) {
     const story = { id: `R${round}-S${stories.length + 1}`, round, title: str(s?.title, 120) || 'Story' };

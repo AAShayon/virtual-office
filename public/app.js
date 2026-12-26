@@ -26,7 +26,7 @@ let config, scene, stream, current = null, tab = 'talk', replaying = null;
 let S = blank();
 function blank() { return { team: new Map(), feed: [], tasks: [], stories: [], epics: [], rounds: [], usage: {}, phase: '', phaseLabel: '', status: 'idle' }; }
 
-const person = (id) => id === 'md' ? { id, name: 'MD', title: 'You', role: 'md' } : id === 'ceo' ? { id, name: 'CEO', title: 'Chief Executive Officer', role: 'ceo' } : S.team.get(id) ?? { id, name: id, title: '', role: 'dev' };
+const person = (id) => id === 'md' ? { id, name: 'MD', title: 'Owner, you', role: 'md' } : id === 'ceo' ? { id, name: 'CEO', title: 'Chief Executive Officer', role: 'ceo' } : S.team.get(id) ?? { id, name: id, title: '', role: 'dev' };
 const deskOf = (id) => [...S.team.keys()].indexOf(id);
 const face = (p) => h('span', { class: 'face', style: `background:${COLORS[p.role]}`, 'aria-hidden': 'true' }, p.name.slice(0, 2));
 
@@ -98,6 +98,7 @@ function render() {
 }
 function draw() {
   const running = S.status === 'running' && !replaying;
+  $('composer').hidden = running || Boolean(replaying);
   $('title').textContent = current ? S.title : 'New project';
   $('phase').textContent = replaying ? `Replay: ${S.phaseLabel}` : S.phaseLabel;
   $('stop').hidden = !running;
@@ -225,7 +226,7 @@ async function replay() {
 let settings = {};
 function fillSettings(s) {
   const usable = (k) => config.profiles.find((p) => p.key === k)?.ready;
-  const profile = s?.profile ?? (usable(config.defaultProfile) ? config.defaultProfile : config.profiles.find((p) => p.ready)?.key ?? config.defaultProfile);
+  const profile = usable(s?.profile) ? s.profile : (usable(config.defaultProfile) ? config.defaultProfile : config.profiles.find((p) => p.ready)?.key ?? config.defaultProfile);
   settings = { profile, ceoModel: s?.ceoModel, workers: s?.workers, parallel: s?.parallel ?? config.parallel, allowCommands: s?.allowCommands ?? false };
   drawSettings();
 }
@@ -234,12 +235,14 @@ function drawSettings() {
   if (!p.ceo.includes(settings.ceoModel)) settings.ceoModel = p.ceo[0];
   settings.workers = (settings.workers ?? []).filter((w) => p.workers.includes(w));
   if (!settings.workers.length) settings.workers = p.workers.filter((w) => w !== 'qwen-cli');
-  $('settings-toggle').textContent = `CEO: ${settings.ceoModel}, ${p.label}`;
+  const wanted = config.profiles.find((x) => x.key === config.defaultProfile);
+  $('settings-toggle').textContent = `CEO, PM, Senior SWE: ${settings.ceoModel}`;
+  $('standin').textContent = wanted.ready ? '' : `${wanted.ceo[0]} is not available yet. ${wanted.reason}`;
   const select = (value, options, set) => h('select', { onchange: (e) => { set(e.target.value); drawSettings(); } }, options.map(([v, label, off]) => h('option', { value: v, selected: v === value, disabled: Boolean(off) }, label)));
   $('settings').replaceChildren(
     h('label', {}, 'AI account', select(settings.profile, config.profiles.map((x) => [x.key, x.ready ? x.label : `${x.label} (not ready)`, !x.ready]), (v) => { settings.profile = v; })),
-    h('label', {}, 'CEO model', select(settings.ceoModel, p.ceo.map((m) => [m, m]), (v) => { settings.ceoModel = v; })),
-    h('fieldset', {}, h('legend', {}, 'Models the CEO may give to staff'), p.workers.map((m) => h('label', {}, h('input', { type: 'checkbox', checked: settings.workers.includes(m), onchange: (e) => {
+    h('label', {}, 'CEO, PM and Senior SWE model', select(settings.ceoModel, p.ceo.map((m) => [m, m]), (v) => { settings.ceoModel = v; })),
+    h('fieldset', {}, h('legend', {}, 'Models the CEO may give to other staff'), p.workers.map((m) => h('label', {}, h('input', { type: 'checkbox', checked: settings.workers.includes(m), onchange: (e) => {
       settings.workers = p.workers.filter((w) => w === m ? e.target.checked : settings.workers.includes(w)); drawSettings();
     } }), ` ${m}`))),
     h('label', {}, 'Tasks at the same time', h('input', { type: 'number', min: 1, max: 4, value: settings.parallel, onchange: (e) => { settings.parallel = e.target.value; } })),

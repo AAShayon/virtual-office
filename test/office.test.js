@@ -56,17 +56,25 @@ test('reads JSON with or without a code fence, and rejects prose', () => {
 
 test('team always has the core roles, allowed models and unique names', () => {
   const team = normalizeTeam([{ role: 'dev', name: 'Rafi', model: 'expensive' }, { role: 'dev', name: 'Rafi', model: 'w2' }, { role: 'hacker' }], { workers, maxTeam: 7 });
-  for (const r of ['pm', 'ba', 'dev', 'qa']) assert.ok(team.some((m) => m.role === r), r);
+  for (const r of ['pm', 'ba', 'swe', 'qa']) assert.ok(team.some((m) => m.role === r), r);
   assert.ok(team.every((m) => workers.includes(m.model)));
   assert.equal(new Set(team.map((m) => m.name)).size, team.length);
   assert.equal(new Set(team.map((m) => m.id)).size, team.length);
+});
+
+test('CEO, PM and senior engineer share the lead model; the rest get worker models', async () => {
+  const root = tmp(), ai = fakeAI();
+  const app = createApp({ root, config: { ...config(), leadRoles: ['pm', 'swe'] }, run: ai.run });
+  const id = app.office.start({ prompt: 'x' }); await app.office.active.done;
+  const s = app.store.load(id);
+  for (const m of s.team) assert.equal(m.model, ['pm', 'swe'].includes(m.role) ? 'boss' : m.role === 'dev' ? 'w2' : 'w1', m.role);
 });
 
 test('board drops cycles and unknown assignees, and refuses an empty plan', () => {
   const team = normalizeTeam([], { workers, maxTeam: 7 });
   const b = normalizeBoard({ stories: [{ tasks: [{ id: 'x', dependsOn: ['y'], assignee: 'qa1' }, { id: 'y', dependsOn: ['x', 'zz'] }] }] }, { team, maxTasks: 6 });
   assert.deepEqual(b.tasks.map((t) => t.deps), [[], ['R1-T1']]);
-  assert.ok(b.tasks.every((t) => t.assignee === 'dev1'));
+  assert.ok(b.tasks.every((t) => t.assignee === 'swe1'));
   assert.throws(() => normalizeBoard({ stories: [] }, { team, maxTasks: 6 }));
 });
 
