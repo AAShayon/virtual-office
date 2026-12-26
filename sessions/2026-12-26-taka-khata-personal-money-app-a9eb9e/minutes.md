@@ -161,6 +161,8 @@ Kaj 2 chhoto bhage abar korte chai. Budget baraben?
 
 **Sadia:** Bodlechi: js/google-auth.js, js/schema.js, js/sheets-store.js, js/views.js (eaten line), ar charti test file. memory-store.js bodlano lageni; forms.js, app.js chhuini. Test chalano hoyni. calc.js-e unsavedGoal ache kina jachai korini.
 
+**Rafiq:** js/forms.js banalam, onno file bodlaini. Export: openForm, confirmBox, readSetup. Run ba test kora hoyni. Onuman: tab nam Entries, Dues, Repayments, Fixed; notun lekhar id store/app dibe. Egulo schema-r sathe milano dorkar.
+
 ## Board
 
 - [x] R1-T1 Date ar hisab er logic, test shoho (Rafiq, done) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
@@ -170,5 +172,5 @@ Kaj 2 chhoto bhage abar korte chai. Budget baraben?
 - [ ] R2-T2 Forms, app er control, prepare() ar skipped (Rafiq, failed) - focus: prepare() ar skipped shongshodhon test shoho
 - [x] R2-T3 Shob screen er views (Sadia, done) - focus: Demo mode e puro app shuru theke shesh porjonto cholbe
 - [ ] R3-T1 Task A: choto shongshodhon, test shoho (Sadia, review) - focus: docs/ROUND3.md er brief hubohu mana
-- [ ] R3-T2 Task B: js/forms.js (Rafiq, doing) - focus: Budget choto: file ekbar pora, ekbar lekha
+- [ ] R3-T2 Task B: js/forms.js (Rafiq, review) - focus: Budget choto: file ekbar pora, ekbar lekha
 - [ ] R3-T3 Task C: js/app.js (Rafiq, todo) - focus: MD nije browser e app chaliye dekhte parben

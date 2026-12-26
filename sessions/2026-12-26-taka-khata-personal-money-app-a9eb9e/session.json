@@ -27,7 +27,7 @@
       "title": "Senior Software Engineer",
       "model": "claude-opus-5-6",
       "why": "",
-      "served": "claude-opus-5-6"
+      "served": "claude-sonnet-5-6"
     },
     {
       "id": "qa1",
@@ -291,8 +291,9 @@
       "focus": "Budget choto: file ekbar pora, ekbar lekha",
       "assignee": "swe1",
       "deps": [],
-      "status": "doing",
-      "model": "claude-sonnet-5-6"
+      "status": "review",
+      "model": "claude-sonnet-5-6",
+      "note": "js/forms.js banalam, onno file bodlaini. Export: openForm, confirmBox, readSetup. Run ba test kora hoyni. Onuman: tab nam Entries, Dues, Repayments, Fixed; notun lekhar id store/app dibe. Egulo schema-r sathe milano dorkar."
     },
     {
       "id": "R3-T3",
@@ -379,9 +380,9 @@
       "calls": 4
     },
     "swe1": {
-      "input": 58181,
-      "output": 23669,
-      "calls": 1
+      "input": 142163,
+      "output": 41106,
+      "calls": 2
     },
     "qa1": {
       "input": 147856,
