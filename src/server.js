@@ -6,6 +6,7 @@ import { Store, safeJoin } from './store.js';
 import { Git } from './git.js';
 import { Office } from './engine.js';
 import { profileStatus } from './providers.js';
+import { Login } from './login.js';
 import { listClaudeSessions, readClaudeSession } from './claude-sessions.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -14,7 +15,7 @@ const TYPES = {
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.md': 'text/plain', '.txt': 'text/plain',
 };
 
-export function createApp({ root = ROOT, config, run, sessionsDir = path.join(root, 'sessions') }) {
+export function createApp({ root = ROOT, config, run, sessionsDir = path.join(root, 'sessions'), login = new Login() }) {
   const store = new Store(sessionsDir);
   const git = new Git(root);
   const office = new Office({ store, git, config, run });
@@ -56,8 +57,12 @@ export function createApp({ root = ROOT, config, run, sessionsDir = path.join(ro
     if (post && !sameOrigin(req)) return json(res, 403, { error: 'Not allowed' });
     if (a === 'config') {
       const profiles = await Promise.all(Object.entries(config.profiles).map(async ([key, p]) =>
-        ({ key, label: p.label, lead: p.lead, build: p.build, light: p.light, ...await profileStatus(p) })));
+        ({ key, label: p.label, lead: p.lead, build: p.build, light: p.light, login: Boolean(p.login), ...await profileStatus(p) })));
       return json(res, 200, { company: config.company, defaultProfile: config.defaultProfile, helpers: config.helpers ?? [], parallel: config.limits.parallel, previewPort, profiles, git: await git.ready(), active: office.active?.id ?? null });
+    }
+    if (a === 'login') {
+      if (post) login.start();
+      return json(res, 200, login.status());
     }
     if (a === 'claude-sessions') {
       if (!post) return json(res, 200, listClaudeSessions());
@@ -116,9 +121,9 @@ export function createApp({ root = ROOT, config, run, sessionsDir = path.join(ro
     return sendFile(res, store.workFile(id, rest.join('/') || 'index.html'));
   }));
   return {
-    office, store, git,
+    office, store, git, login,
     listen: () => Promise.all([[main, port], [preview, previewPort]].map(([s, p]) => new Promise((ok, no) => s.once('error', no).listen(p, '127.0.0.1', ok)))),
-    close: () => { for (const s of [main, preview]) { s.closeAllConnections(); s.close(); } },
+    close: () => { login.cancel(); for (const s of [main, preview]) { s.closeAllConnections(); s.close(); } },
   };
 }
 
@@ -130,6 +135,6 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import
     console.error(e.code === 'EADDRINUSE' ? `Port ${config.port} or ${config.port + 1} is in use. Try: PORT=4400 npm start` : e.message);
     process.exit(1);
   });
-  const quit = async () => { const run = app.office.active; run?.abort.abort(); await run?.done; process.exit(0); };
+  const quit = async () => { app.login.cancel(); const run = app.office.active; run?.abort.abort(); await run?.done; process.exit(0); };
   process.once('SIGINT', quit); process.once('SIGTERM', quit);
 }

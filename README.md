@@ -34,7 +34,7 @@ Set in `office.config.json` and in the settings under the request box.
 | Building | Sonnet 5.6 | Haiku 5.5 or GLM 5.3 Flash |
 | Documentation and small edits | Haiku 5.5 | Haiku 5.5 or Qwen 3.7 Flash |
 
-The Claude account needs `claude auth login`. Tokens.bd needs `TOKENSBD_API_KEY` or its key file. AgentRouter (DeepSeek) and the gateway in `~/.claude/settings.json` can also be chosen as the account.
+For the Claude account, press **Login to Claude** under the request box and finish in the browser (or run `claude auth login`). Tokens.bd needs `TOKENSBD_API_KEY` or its key file. AgentRouter (DeepSeek) and the gateway in `~/.claude/settings.json` can also be chosen as the account.
 
 AgentRouter and Qwen Code are optional helpers, off by default. When one is on, it gets the small tasks; if it fails, the office switches to another model and says so.
 

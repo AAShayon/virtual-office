@@ -241,7 +241,7 @@ async function replay() {
 }
 
 // ---------- request settings ----------
-let settings = {};
+let settings = {}, loggingIn = false;
 function fillSettings(s) {
   const usable = (k) => config.profiles.find((p) => p.key === k)?.ready;
   const profile = usable(s?.profile) ? s.profile : (usable(config.defaultProfile) ? config.defaultProfile : config.profiles.find((p) => p.ready)?.key ?? config.defaultProfile);
@@ -253,7 +253,8 @@ function drawSettings() {
   for (const tier of ['lead', 'build', 'light']) if (!p[tier].includes(settings[tier])) settings[tier] = p[tier][0];
   const wanted = config.profiles.find((x) => x.key === config.defaultProfile);
   $('settings-toggle').textContent = `Lead: ${settings.lead}, ${settings.mode === 'full' ? 'full meeting' : 'token saver'}`;
-  $('standin').textContent = wanted.ready ? '' : `${wanted.lead[0]} is not available yet. ${wanted.reason}`;
+  $('login').hidden = wanted.ready || !wanted.login;
+  if (!loggingIn) $('standin').textContent = `Log in to use ${wanted.lead[0]}. Until then ${settings.lead} leads.`;
   const select = (value, options, set) => h('select', { onchange: (e) => { set(e.target.value); drawSettings(); } }, options.map(([v, label, off]) => h('option', { value: v, selected: v === value, disabled: Boolean(off) }, label)));
   const model = (tier, label) => h('label', {}, label, select(settings[tier], p[tier].map((m) => [m, m]), (v) => { settings[tier] = v; }));
   $('settings').replaceChildren(
@@ -268,6 +269,27 @@ function drawSettings() {
       ' Let staff run node, npm and python on this computer to test their work'),
     ...config.profiles.filter((x) => !x.ready).map((x) => h('div', { class: 'full small soft' }, `${x.label}: ${x.reason}`)));
 }
+
+// ---------- Claude login ----------
+async function login() {
+  loggingIn = true; $('login-button').textContent = 'Open login page again';
+  $('standin').textContent = 'Finish the login in the browser window that just opened.';
+  try {
+    await api('login', {});
+    let now;
+    do { await new Promise((r) => setTimeout(r, 1500)); now = await api('login'); } while (now.state === 'waiting');
+    if (now.state !== 'done') throw new Error(now.error || 'The login was stopped.');
+    config = await api('config');
+    const account = config.profiles.find((p) => p.login);
+    if (!account.ready) throw new Error('Claude did not confirm the login. Try again.');
+    loggingIn = false; Object.assign(settings, { profile: account.key, lead: null, build: null, light: null }); drawSettings();
+  } catch (e) {
+    loggingIn = false; $('login-button').textContent = 'Login to Claude'; $('standin').textContent = e.message;
+  }
+}
+$('login-button').addEventListener('click', () => {
+  if (loggingIn) api('login', {}).catch(fail); else login();
+});
 
 // ---------- start ----------
 $('composer').addEventListener('submit', async (e) => {

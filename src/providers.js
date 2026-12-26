@@ -40,7 +40,7 @@ export function profileStatus(profile) {
         { env: childEnv(profile), timeout: 15000 }, (_e, out) => {
           let ok = false;
           try { ok = JSON.parse(out).loggedIn === true; } catch { /* not signed in */ }
-          resolve(ok ? { ready: true } : { ready: false, reason: 'Not signed in. Run "claude auth login" in a terminal.' });
+          resolve(ok ? { ready: true } : { ready: false, reason: 'Not signed in.' });
         });
       child.stdin?.end();
     });

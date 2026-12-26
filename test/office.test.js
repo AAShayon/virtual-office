@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { extractJSON, normalizeTeam, normalizeBoard, resolveModel, schedule } from '../src/plan.js';
 import { Store, redact, safeJoin } from '../src/store.js';
 import { createApp } from '../src/server.js';
+import { Login } from '../src/login.js';
 import { claudeArgs, childEnv } from '../src/providers.js';
 import { listClaudeSessions, readClaudeSession } from '../src/claude-sessions.js';
 
@@ -207,6 +208,20 @@ test('agents get no shell unless allowed, and no inherited Claude settings', () 
   assert.ok(!claudeArgs({ ...base, access: null, commands: true }).join(' ').includes('Bash'));
   const env = childEnv({}, { PATH: 'x', ANTHROPIC_BASE_URL: 'y', CLAUDECODE: '1' });
   assert.equal(env.PATH, 'x'); assert.equal(env.ANTHROPIC_BASE_URL, undefined); assert.equal(env.CLAUDECODE, undefined);
+});
+
+test('login reports waiting, success, failure and a missing command', async () => {
+  const dir = tmp(), script = (name, body) => { const f = path.join(dir, name); fs.writeFileSync(f, `#!/bin/sh\n${body}\n`, { mode: 0o755 }); return f; };
+  const settle = async (l) => { while (l.status().state === 'waiting') await new Promise((r) => setTimeout(r, 10)); return l.status(); };
+  const good = new Login(script('good', '[ "$3 $4" = "auth login" ] && sleep 0.1'));
+  good.start(); assert.equal(good.status().state, 'waiting');
+  good.start(); assert.equal((await settle(good)).state, 'done'); // a second click replaces the first attempt
+  const bad = new Login(script('bad', 'echo denied >&2; exit 1')); bad.start();
+  assert.deepEqual(await settle(bad), { state: 'failed', error: 'denied' });
+  const none = new Login(path.join(dir, 'none')); none.start();
+  assert.match((await settle(none)).error, /not installed/);
+  const slow = new Login(script('slow', 'exec sleep 5'), 50); slow.start();
+  assert.match((await settle(slow)).error, /too long/);
 });
 
 test('the server refuses other hosts and other websites', async () => {
