@@ -2,7 +2,7 @@
   "format": "virtual-office/1",
   "title": "Taka Khata - personal money app",
   "createdAt": "2026-12-26T05:09:28.425583+00:00",
-  "status": "running",
+  "status": "done",
   "team": [
     {
       "id": "pm1",
@@ -348,9 +348,9 @@
       "focus": "docs/ROUND4.md er Task A er protita screen shongshodhon kora",
       "assignee": "designer1",
       "deps": [],
-      "status": "review",
+      "status": "done",
       "model": "claude-sonnet-5-6",
-      "note": "1 views.js, i18n.js: main number\n2 views.js: whole taka\n3 views.js, app.css: demo line\n4 app.css: sticky Save; ebar save error Save bar er thik upore\n5 views.js, app.css: welcome\n6 demo-data.js: Bangla names\n7 app.css: 8px\n\nTest, browser, 360x740, light/dark chalai ni."
+      "note": "QA and security: Points 1-7 found in views.js, i18n.js, app.css, demo-data.js; output escaped, no secrets. Farhana's report not seen, so that criterion is unconfirmed. By my estimate, an overspent month's warning may push stats below 360x740; check on phone."
     },
     {
       "id": "R4-T2",
@@ -427,7 +427,7 @@
     {
       "n": 4,
       "prompt": "Taka Khata app er round 4: ami browser e chaliye dekhechi, app cholche. Ja ja thik korte hobe docs/ROUND4.md e lekha ache.\n\nThik duita task banabe:\nTask A (screen er shongshodhon): Farhana (designer), normal.\nTask B (README.md): Sadia (dev), light.\nDuita alada file, eksathe cholbe. Protyeke docs/ROUND4.md er nijer Task ongsho ar okhane lekha file gulo chara onno file porbe na, onno kichu bodlabe na.",
-      "status": "running",
+      "status": "done",
       "startedAt": "2026-12-26T05:38:35.952Z",
       "goal": "docs/ROUND4.md e lekha screen er shongshodhon shesh kora ar README.md toiri kora, onno kichu na bodle.",
       "focus": [
@@ -436,7 +436,9 @@
         "Nijer Task ongsho ar okhane lekha file chara onno file na pora, onno kichu na bodlano",
         "Duita task alada file e, eksathe cholbe"
       ],
-      "decision": "Duita task, eksathe: Farhana Task A, Sadia Task B. Shudhu docs/ROUND4.md er nijer ongsho ar okhaner file. Chhoto edit, nam ar export oporibortito, README te kono gopon tothyo na. Ja chalano hoyni ta report e shoja bola hobe."
+      "decision": "Duita task, eksathe: Farhana Task A, Sadia Task B. Shudhu docs/ROUND4.md er nijer ongsho ar okhaner file. Chhoto edit, nam ar export oporibortito, README te kono gopon tothyo na. Ja chalano hoyni ta report e shoja bola hobe.",
+      "report": "Round 4 er screen er 7 ta shongshodhon code e ache. Dekhte work folder e python3 -m http.server chaliye browser e index.html#demo khulun. QA shudhu code pore dekheche: app, npm test, phone er 360x740 screen, light/dark kichui chalano hoyni. Mash e beshi khoroch hole warning er karone nicher shongkha gulo screen er baire jete pare, phone e dekhe nin. README.md ei QA te dekha hoyni.",
+      "endedAt": "2026-12-26T05:42:41.302Z"
     }
   ],
   "usage": {
@@ -456,9 +458,9 @@
       "calls": 3
     },
     "qa1": {
-      "input": 487624,
-      "output": 39977,
-      "calls": 4
+      "input": 670452,
+      "output": 47447,
+      "calls": 5
     },
     "designer1": {
       "input": 310937,

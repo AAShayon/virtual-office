@@ -238,6 +238,14 @@ Test, browser, 360x740, light/dark chalai ni.
 
 Test, browser, 360x740, light/dark chalai ni.
 
+### QA and security check the fixes
+
+**Mitu:** I read the code; all 7 Task A points are there and I found no exploitable weakness. Nothing was run. I never saw Farhana's report, and with no diff, 'no other file changed' rests on file order only.
+
+### CEO reports to the MD
+
+**CEO:** Round 4 er screen er 7 ta shongshodhon code e ache. Dekhte work folder e python3 -m http.server chaliye browser e index.html#demo khulun. QA shudhu code pore dekheche: app, npm test, phone er 360x740 screen, light/dark kichui chalano hoyni. Mash e beshi khoroch hole warning er karone nicher shongkha gulo screen er baire jete pare, phone e dekhe nin. README.md ei QA te dekha hoyni.
+
 ## Board
 
 - [x] R1-T1 Date ar hisab er logic, test shoho (Rafiq, done) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
@@ -249,5 +257,5 @@ Test, browser, 360x740, light/dark chalai ni.
 - [x] R3-T1 Task A: choto shongshodhon, test shoho (Sadia, done) - focus: docs/ROUND3.md er brief hubohu mana
 - [x] R3-T2 Task B: js/forms.js (Rafiq, done) - focus: Budget choto: file ekbar pora, ekbar lekha
 - [x] R3-T3 Task C: js/app.js (Rafiq, done) - focus: MD nije browser e app chaliye dekhte parben
-- [ ] R4-T1 Task A: screen er shongshodhon (Farhana, review) - focus: docs/ROUND4.md er Task A er protita screen shongshodhon kora
+- [x] R4-T1 Task A: screen er shongshodhon (Farhana, done) - focus: docs/ROUND4.md er Task A er protita screen shongshodhon kora
 - [x] R4-T2 Task B: README.md (Sadia, done) - focus: docs/ROUND4.md er Task B onujayi README.md lekha
