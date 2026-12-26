@@ -12,8 +12,10 @@ function h(tag, props = {}, ...kids) {
   el.append(...kids.flat().filter((x) => x != null && x !== false));
   return el;
 }
+// The published site has no server behind it: it shows recorded sessions from files made by src/build-static.js.
+const RECORDED = document.documentElement.dataset.mode === 'recorded';
 async function api(path, body) {
-  const res = await fetch(`/api/${path}`, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  const res = await fetch(RECORDED ? `data/${path}.json` : `/api/${path}`, body === undefined ? {} : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.error ?? 'The office did not answer');
   return data;
@@ -98,13 +100,13 @@ function render() {
 }
 function draw() {
   const running = S.status === 'running' && !replaying;
-  $('composer').hidden = running || Boolean(replaying);
+  $('composer').hidden = RECORDED || running || Boolean(replaying);
   $('title').textContent = current ? S.title : 'New project';
   $('phase').textContent = replaying ? `Replay: ${S.phaseLabel}` : S.phaseLabel;
   $('stop').hidden = !running;
   $('replay').hidden = !current || running || !S.rounds.length; $('replay').textContent = replaying ? 'End replay' : 'Replay';
   $('export').hidden = !current || running;
-  if (current) $('export').href = `/api/sessions/${current}/export`;
+  if (current) $('export').href = RECORDED ? `data/sessions/${current}/export.json` : `/api/sessions/${current}/export`;
   $('send').disabled = running || Boolean(replaying);
   $('prompt-label').textContent = current && S.rounds.length ? 'Next request for the CEO' : 'Brief your CEO';
   for (const b of document.querySelectorAll('[data-tab]')) b.setAttribute('aria-selected', b.dataset.tab === tab);
@@ -165,13 +167,14 @@ async function filesView() {
   if (!current) return view.replaceChildren(h('p', { class: 'soft' }, 'What the team builds appears here.'));
   const id = current, files = await api(`sessions/${id}/files`);
   if (tab !== 'files' || id !== current) return;
-  const url = (p) => `http://${location.hostname}:${config.previewPort}/${id}/${p.split('/').map(encodeURIComponent).join('/')}`;
+  const link = (p) => `${id}/${p.split('/').map(encodeURIComponent).join('/')}`;
+  const url = (p) => RECORDED ? `work/${link(p)}` : `http://${location.hostname}:${config.previewPort}/${link(p)}`;
   view.replaceChildren(...(files.length ? files.map((f) => h('div', {}, h('div', { class: 'row' },
     h('button', { class: 'file', onclick: async (e) => {
       const box = e.currentTarget.closest('.row').parentElement, old = box.querySelector('pre');
       if (old) return old.remove();
-      const res = await fetch(`/api/sessions/${id}/file?path=${encodeURIComponent(f.path)}`);
-      box.append(h('pre', {}, res.ok ? await res.text() : (await res.json()).error));
+      const res = await fetch(RECORDED ? `work/${link(f.path)}` : `/api/sessions/${id}/file?path=${encodeURIComponent(f.path)}`);
+      box.append(h('pre', {}, res.ok ? await res.text() : 'This file could not be opened.'));
     } }, f.path, h('span', { class: 'soft small' }, `${Math.max(1, Math.round(f.size / 1024))} KB`)),
     /\.html?$/.test(f.path) && h('a', { class: 'button', href: url(f.path), target: '_blank', rel: 'noopener' }, 'Open')))) : [h('p', { class: 'soft' }, 'No files yet.')]));
 }
@@ -196,6 +199,10 @@ async function open(id) {
   loadList(); setTab(tab);
 }
 function connect(id) {
+  if (RECORDED) {
+    recorded(id).then((all) => { if (id !== current || replaying) return; for (const ev of all) apply(ev, true); settle(); render(); }).catch(fail);
+    return;
+  }
   let live = false;
   stream = new EventSource(`/api/sessions/${id}/stream`);
   stream.onmessage = (m) => {
@@ -224,11 +231,18 @@ function show(ev) {
   apply(ev, false);
   render(); if (['board', 'end', 'round'].includes(ev.type)) loadList(); if (tab === 'files' && ['task', 'end'].includes(ev.type)) filesView().catch(() => {});
 }
+async function recorded(id) {
+  if (RECORDED) return api(`sessions/${id}/events`);
+  const all = [];
+  await new Promise((done) => { const es = new EventSource(`/api/sessions/${id}/stream`); es.onmessage = (m) => { const ev = JSON.parse(m.data); if (ev.type === 'live') { es.close(); done(); } else all.push(ev); }; });
+  return all;
+}
 async function replay() {
   if (replaying) return open(current);
-  const id = current, all = [];
-  stream.close();
-  await new Promise((done) => { const es = new EventSource(`/api/sessions/${id}/stream`); es.onmessage = (m) => { const ev = JSON.parse(m.data); if (ev.type === 'live') { es.close(); done(); } else all.push(ev); }; });
+  const id = current;
+  stream?.close();
+  const all = await recorded(id);
+  if (id !== current) return;
   let stopped = false; replaying = { stop: () => { stopped = true; } };
   const { title, lead } = S; S = { ...blank(), title, lead }; resetScene(); settle();
   const wait = { round: 1500, phase: 3600, say: 3200, hire: 900, tool: 350, task: 500, think: 250, end: 2500 };
@@ -345,4 +359,9 @@ $('cctv').append(...CAMERAS.map((c, i) => h('button', { onclick: () => pickCamer
 const tick = () => { for (const t of $('cctv').querySelectorAll('time')) t.textContent = new Date().toLocaleTimeString('en-GB'); };
 tick(); setInterval(tick, 1000);
 await open(location.hash.slice(1) || config.active || null).catch((e) => { fail(e); return open(null); });
-if (!config.git) $('error').textContent = 'Sessions are not being saved to git, because this folder is not its own git repository.';
+if (RECORDED) {
+  for (const id of ['new', 'import-claude', 'import-file']) $(id).hidden = true;
+  $('visitor').hidden = false; $('visitor').querySelector('a').href = config.source;
+  // A first visit starts the newest project's replay, so there is something happening right away.
+  if (!location.hash) { const [first] = await api('sessions'); if (first) { await open(first.id); replay().catch(fail); } }
+} else if (!config.git) $('error').textContent = 'Sessions are not being saved to git, because this folder is not its own git repository.';

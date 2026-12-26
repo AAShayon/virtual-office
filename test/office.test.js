@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { extractJSON, normalizeTeam, normalizeBoard, resolveModel, schedule } from '../src/plan.js';
 import { Store, redact, safeJoin } from '../src/store.js';
 import { createApp } from '../src/server.js';
+import { buildStatic } from '../src/build-static.js';
 import { Login } from '../src/login.js';
 import { claudeArgs, childEnv } from '../src/providers.js';
 import { listClaudeSessions, readClaudeSession } from '../src/claude-sessions.js';
@@ -208,6 +209,17 @@ test('agents get no shell unless allowed, and no inherited Claude settings', () 
   assert.ok(!claudeArgs({ ...base, access: null, commands: true }).join(' ').includes('Bash'));
   const env = childEnv({}, { PATH: 'x', ANTHROPIC_BASE_URL: 'y', CLAUDECODE: '1' });
   assert.equal(env.PATH, 'x'); assert.equal(env.ANTHROPIC_BASE_URL, undefined); assert.equal(env.CLAUDECODE, undefined);
+});
+
+test('the published copy holds finished sessions, their files and only relative links', async () => {
+  const o = office(fakeAI()), out = path.join(tmp(), 'dist');
+  const id = o.office.start({ prompt: 'x' }); await o.office.active.done;
+  assert.equal(buildStatic({ root: o.root, out, source: 'https://example.test' }), 1);
+  const read = (f) => fs.readFileSync(path.join(out, f), 'utf8');
+  assert.equal(JSON.parse(read(`data/sessions/${id}/events.json`)).at(-1).type, 'end');
+  assert.equal(read(`work/${id}/index.html`), '<h1>hi</h1>');
+  assert.match(read('index.html'), /data-mode="recorded"/);
+  assert.doesNotMatch(read('index.html'), /(src|href)="\//);
 });
 
 test('login reports waiting, success, failure and a missing command', async () => {

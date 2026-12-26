@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Virtual Office</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23f2b544'/><path d='M4 12V5h8v7M7 12V9h2v3' fill='none' stroke='%2318221e' stroke-width='1.5'/></svg>">
-<link rel="stylesheet" href="/style.css">
-<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head>
 <body>
 <aside id="side">
@@ -21,6 +21,10 @@
 </aside>
 <main>
   <div id="stage"><div id="labels" aria-hidden="true"></div></div>
+  <div id="visitor" hidden>
+    <p>These are real recorded projects. To give the team your own work, run the office on your computer.</p>
+    <a class="button primary" target="_blank" rel="noopener">Get the office</a>
+  </div>
   <div id="cctv" hidden></div>
   <div id="cams" role="group" aria-label="Cameras"></div>
   <header id="top">
@@ -54,6 +58,6 @@
   <div id="view" role="tabpanel" tabindex="0"></div>
 </section>
 <dialog id="dialog"></dialog>
-<script type="module" src="/app.js"></script>
+<script type="module" src="./app.js"></script>
 </body>
 </html>

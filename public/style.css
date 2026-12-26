@@ -43,8 +43,11 @@ main { position: relative; min-width: 0; overflow: hidden; }
 #top > * { pointer-events: auto; }
 #top > div:first-child { min-width: 0; background: #131b18d9; padding: 6px 12px; border-radius: 8px; }
 #top strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: min(38ch, 42vw); }
-#phase { color: var(--gold); font-size: 13px; }
+#phase { display: block; color: var(--gold); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #top .row { align-items: flex-start; }
+#visitor { position: absolute; z-index: 2; left: 50%; bottom: 16px; translate: -50%; width: min(600px, calc(100% - 32px)); display: flex; align-items: center; justify-content: space-between; gap: 16px; background: #1a2420f2; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 10px 16px; }
+#visitor p { margin: 0; }
+body.wall #visitor { display: none; }
 #cams { position: absolute; z-index: 2; right: 16px; top: 62px; display: grid; gap: 3px; }
 #cams button { background: #131b18d9; border-color: transparent; padding: 3px 10px; font-size: 12px; text-align: right; }
 #cams button[aria-pressed=true] { background: var(--gold); color: #221a06; }
@@ -125,7 +128,7 @@ dialog h2 { margin: 0 0 4px; font-size: 17px; }
   .side-foot { grid-column: 1 / -1; }
   .side-foot button { flex: 1; padding: 4px 8px; }
   #sessions button { width: 170px; }
-  #cams { left: 0; right: 0; top: 66px; display: flex; overflow-x: auto; padding: 0 12px 4px; }
+  #cams { left: 0; right: 0; top: 74px; display: flex; overflow-x: auto; padding: 0 12px 4px; }
   #cams button { flex: none; }
   #cctv { inset: 104px 8px 8px; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); }
   #cctv time { display: none; }

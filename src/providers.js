@@ -70,7 +70,7 @@ export function claudeArgs({ model, system, access, commands, budget }) {
 
 function toolTarget(input = {}, cwd) {
   const raw = input.file_path ?? input.path ?? input.pattern ?? input.command ?? '';
-  return String(raw).replaceAll(cwd + path.sep, '').replaceAll(cwd, '.').slice(0, 120);
+  return String(raw).replaceAll(cwd + path.sep, '').replaceAll(cwd, '.').replaceAll(os.homedir(), '~').slice(0, 120);
 }
 
 /** Resolves { text, served, usage }. Rejects with a readable message. */

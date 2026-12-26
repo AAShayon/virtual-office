@@ -6,6 +6,7 @@
   "description": "A 3D virtual office where you are the MD and Claude agents meet, plan, build and test.",
   "scripts": {
     "start": "node src/server.js",
+    "build": "node src/build-static.js",
     "import": "node src/import-cli.js",
     "test": "node --test test/*.test.js"
   },

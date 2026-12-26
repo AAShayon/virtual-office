@@ -1,5 +1,7 @@
 # Virtual Office
 
+**Live:** https://aashayon.github.io/virtual-office/ (no login; replays recorded projects)
+
 A 3D office in the browser. You are the MD and owner: you write one request, and Claude agents do the rest.
 
 1. You brief the CEO. The CEO writes down what they understood and the focus points.
@@ -13,6 +15,10 @@ Each request is a new round in the same project, with its own tasks on the board
 ## Start
 
 Needs Node 20 or newer, git, and the `claude` command.
+
+```bash
+git clone https://github.com/AAShayon/virtual-office.git
+```
 
 ```bash
 npm install
@@ -74,6 +80,10 @@ The office commits that folder after planning, after each task and at the end. I
 ```bash
 npm run import -- /path/to/other/virtual-office
 ```
+
+## The live site
+
+GitHub Pages only serves files, so the live site is a read-only copy: it replays the projects in `sessions/` and opens what the team built. New work needs the office running on your computer, because the agents run through your own `claude` command. Every push to `main` tests, rebuilds and publishes the site. Anything in `sessions/` becomes public when you push it.
 
 ## Permissions
 
