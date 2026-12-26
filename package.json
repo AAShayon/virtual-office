@@ -1,0 +1,14 @@
+{
+  "name": "virtual-office",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A 3D virtual office where you are the MD and Claude agents meet, plan, build and test.",
+  "scripts": {
+    "start": "node src/server.js",
+    "import": "node src/import-cli.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": { "three": "^0.188.0" }
+}
