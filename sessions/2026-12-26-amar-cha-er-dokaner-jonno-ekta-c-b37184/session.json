@@ -154,7 +154,8 @@
         "R1-T2",
         "R1-T3"
       ],
-      "status": "todo"
+      "status": "review",
+      "note": "index.html finalize korechi: meta description, theme-color, title ar Bangla heading-e dokaner naam placeholder ([দোকানের নাম]) add korechi; relative style.css link ar defer script.js link thik ache, kono inline script/style ba external dependency nei. script.js-e menu data ar total logic ek source-ei ache, duplicate nai, tai change lage ni. style.css-e hat di ni. Kichhui run kori ni, tai ekhono test hoyni."
     }
   ],
   "rounds": [
@@ -190,9 +191,9 @@
       "calls": 2
     },
     "swe1": {
-      "input": 56623,
-      "output": 6311,
-      "calls": 3
+      "input": 112970,
+      "output": 9169,
+      "calls": 4
     },
     "reviewer1": {
       "input": 1137,

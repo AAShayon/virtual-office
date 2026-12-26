@@ -41,9 +41,11 @@
 
 **Mim:** style.css banalam t1/t2-r class/id use kore (.tea-card, .qty-btn, #total-btn, #total). 360px-e ek column, overflow-x hidden, 44px tap target, maroon/cream theme, Bangla font stack — kono @import/CDN/inline style nai. Kono browser-e run kori ni, tai test howa hoy nai.
 
+**Tanvir:** index.html finalize korechi: meta description, theme-color, title ar Bangla heading-e dokaner naam placeholder ([দোকানের নাম]) add korechi; relative style.css link ar defer script.js link thik ache, kono inline script/style ba external dependency nei. script.js-e menu data ar total logic ek source-ei ache, duplicate nai, tai change lage ni. style.css-e hat di ni. Kichhui run kori ni, tai ekhono test hoyni.
+
 ## Board
 
 - [ ] R1-T1 Create single page and 4-tea Bangla menu (Tanvir, review) - focus: Bangla menu with 4 teas and prices
 - [ ] R1-T2 Show total price on button click (Tanvir, review) - focus: Button click shows total price
 - [ ] R1-T3 Mobile-first responsive Bangla styling (Mim, review) - focus: Mobile-friendly responsive layout
-- [ ] R1-T4 Finalize local-only single-page wiring (Tanvir, todo) - focus: Single one-page site
+- [ ] R1-T4 Finalize local-only single-page wiring (Tanvir, review) - focus: Single one-page site
