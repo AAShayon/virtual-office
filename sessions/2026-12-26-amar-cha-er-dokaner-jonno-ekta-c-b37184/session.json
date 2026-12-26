@@ -1,0 +1,222 @@
+{
+  "format": "virtual-office/1",
+  "id": "2026-12-26-amar-cha-er-dokaner-jonno-ekta-c-b37184",
+  "createdAt": "2026-12-26T04:42:30.544Z",
+  "status": "running",
+  "team": [
+    {
+      "id": "pm1",
+      "role": "pm",
+      "name": "Rafi",
+      "title": "Product Manager",
+      "model": "claude-haiku-5-5",
+      "why": "Keeps the small scope on track and coordinates the team",
+      "served": "claude-haiku-5-5"
+    },
+    {
+      "id": "ba1",
+      "role": "ba",
+      "name": "Nusrat",
+      "title": "Business Analyst",
+      "model": "claude-haiku-5-5",
+      "why": "Pins down menu items, prices and total-price behavior",
+      "served": "claude-haiku-5-5"
+    },
+    {
+      "id": "swe1",
+      "role": "swe",
+      "name": "Tanvir",
+      "title": "Senior Software Engineer",
+      "model": "claude-haiku-5-5",
+      "why": "Leads the technical side and builds the page",
+      "served": "claude-haiku-5-5"
+    },
+    {
+      "id": "qa1",
+      "role": "qa",
+      "name": "Farzana",
+      "title": "QA Engineer",
+      "model": "claude-haiku-5-5",
+      "why": "Checks menu, button, total math and mobile view",
+      "served": "claude-haiku-5-5"
+    },
+    {
+      "id": "reviewer1",
+      "role": "reviewer",
+      "name": "Sabbir",
+      "title": "Security Reviewer",
+      "model": "claude-haiku-5-5",
+      "why": "Reviews the small static site for safety issues",
+      "served": "claude-haiku-5-5"
+    },
+    {
+      "id": "designer1",
+      "role": "designer",
+      "name": "Mim",
+      "title": "UI Designer",
+      "model": "z-ai/glm-5.3-flash",
+      "why": "Shapes a clean mobile-first Bangla layout",
+      "served": "z-ai/glm-5.3-flash"
+    }
+  ],
+  "epics": [
+    {
+      "title": "Cha Dokan One-Page Menu",
+      "round": 1
+    }
+  ],
+  "stories": [
+    {
+      "id": "R1-S1",
+      "round": 1,
+      "title": "As a customer I can see the Bangla tea menu and get the total price with one button"
+    },
+    {
+      "id": "R1-S2",
+      "round": 1,
+      "title": "As a customer the page looks good on mobile and works as one local single-page site"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "R1-T1",
+      "story": "R1-S1",
+      "round": 1,
+      "title": "Create single page and 4-tea Bangla menu",
+      "instructions": "Project root-e index.html ar script.js banao. index.html: lang=\"bn\", viewport meta, ekta <main>, menu container id=\"menu\", total output id=\"total\", button id=\"total-btn\" (label \"মোট দাম দেখুন\"), style.css link ar script.js defer diye load; kono inline script ba external CDN noi. script.js: ekta teas array-e 4 ta cha {id,name,price}: দুধ চা ৳30, লাল চা ৳20, মাল্টা চা ৳40, মসলা চা ৳35. Pratyek cha card render koro: naam, ৳ dam, +/- button ar quantity display default 1. state object-e quantity rakho, 0-er niche namabe na. TextContent use koro, innerHTML-e data likho na. Total calculation t2-e hobe, ekhane sudhu menu ar quantity state.",
+      "acceptance": [
+        "index.html root-e ache, lang=\"bn\" ar viewport meta shoho",
+        "Menu-te thik 4 ta Bangla cha naam ar taka dam dekha jay",
+        "Pratyek cha-r quantity default 1, +/- diye barte-komte pare, 0-er niche jay na",
+        "index.html/script.js-e inline JS ba external CDN request nei"
+      ],
+      "focus": "Bangla menu with 4 teas and prices",
+      "assignee": "swe1",
+      "deps": [],
+      "status": "todo"
+    },
+    {
+      "id": "R1-T2",
+      "story": "R1-S1",
+      "round": 1,
+      "title": "Show total price on button click",
+      "instructions": "script.js ar index.html update koro (t1-er structure-er sathe). #total-btn click korle teas state theke total = sum(price * quantity) hiseb koro ar #total-e textContent diye \"মোট: ৳X\" dekhao; page load-e total faka thakbe, only click-e update. 0 quantity wala cha total-e add hobe na; boro quantity (e.g. 99) thik hiseb korbe. Quantity state ar price ek source theke asbe, user input diye HTML inject hobe na. Total update logic ekta function-e rakho.",
+      "acceptance": [
+        "Button click korle total = protita cha-r dam × quantity-er jog, ৳ shoho #total-e dekha jay",
+        "Quantity 0 hole sei cha total-e jog hobe na; boro quantity-o thik hiseb hobe",
+        "Page load-e total dekha jay na, click-er por update hoy",
+        "Calculation pure function/state theke ashe, innerHTML-e user data jay na"
+      ],
+      "focus": "Button click shows total price",
+      "assignee": "swe1",
+      "deps": [
+        "R1-T1"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "R1-T3",
+      "story": "R1-S2",
+      "round": 1,
+      "title": "Mobile-first responsive Bangla styling",
+      "instructions": "style.css banao (t1/t2-er id ar class use koro). Mobile-first: 360px-e cha card gulo ek column-e stack, kono horizontal scroll nei; choto screen-e padding/typography adjust koro, boro screen-e max-width center koro. Warm cha theme: maroon (#6B2E2E-er moto) ar cream background, clear contrast. Bangla font stack local/system fallback diye dao (\"Hind Siliguri\", \"Noto Sans Bengali\", \"SolaimanLipi\", sans-serif); @import ba Google Fonts CDN link dibe na. +/- ar total button-er tap target minimum 44px, button prominent, total area boro ar clear. Inline style use korbe na.",
+      "acceptance": [
+        "360px width-e layout ek column, horizontal scroll nei",
+        "Tap target (button, +/-) minimum 44px",
+        "Warm maroon/cream theme ar Bangla text readable",
+        "style.css-e kono external URL, @import ba CDN nei"
+      ],
+      "focus": "Mobile-friendly responsive layout",
+      "assignee": "designer1",
+      "deps": [
+        "R1-T2"
+      ],
+      "status": "todo"
+    },
+    {
+      "id": "R1-T4",
+      "story": "R1-S2",
+      "round": 1,
+      "title": "Finalize local-only single-page wiring",
+      "instructions": "index.html ar script.js take finalize koro jate puro site ekta single page hisebe local folder theke chole. index.html-e style.css relative link ar script.js relative defer link thik ache kina dekh; title, meta description, theme-color, ar Bangla page heading (dokaner naam placeholder) add koro. Kono inline script/style, external font, CDN ba network dependency thakbe na; shob asset local (index.html, style.css, script.js). script.js-er menu data ar total logic ek source-e rekhe duplicate na koro. style.css-e kono change lagle designer1-er kache pathao, nijer take edit korbe na.",
+      "acceptance": [
+        "index.html, style.css, script.js — ei tin local file diye page chole, kono external request nei",
+        "index.html-e inline script/style nei, relative link/defer thik ache",
+        "Single page-e menu, quantity, total button shob ek page-e kaj kore",
+        "Duplicate data/logic nei; style.css untouched by swe1"
+      ],
+      "focus": "Single one-page site",
+      "assignee": "swe1",
+      "deps": [
+        "R1-T2",
+        "R1-T3"
+      ],
+      "status": "todo"
+    }
+  ],
+  "rounds": [
+    {
+      "n": 1,
+      "prompt": "Amar cha-er dokaner jonno ekta choto one-page website banao: menu te 4 ta cha dam shoho, ar ekta button jeta chaple total dam dekhay. Bangla lekha, mobile-e bhalo dekhate hobe.",
+      "status": "running",
+      "startedAt": "2026-12-26T04:42:30.545Z",
+      "goal": "Build a small, mobile-friendly Bangla one-page website for the tea shop that lists 4 teas with prices and shows the total price when a button is clicked.",
+      "focus": [
+        "Bangla menu with 4 teas and prices",
+        "Button click shows total price",
+        "Mobile-friendly responsive layout",
+        "Single one-page site"
+      ],
+      "decision": "Siddhanto: menu-te 4 ta cha, Bangla naam ar dam; protitar default 1 cup, +/- diye quantity. Button e total = quantity × dam. Alada JS file, self-hosted Bangla font, inline JS nei. Age calculation ar 360px test, tarpor design. Kaj shuru hok."
+    }
+  ],
+  "usage": {
+    "ceo": {
+      "input": 2232,
+      "output": 3587,
+      "calls": 2
+    },
+    "ba1": {
+      "input": 685,
+      "output": 527,
+      "calls": 1
+    },
+    "designer1": {
+      "input": 605,
+      "output": 91,
+      "calls": 1
+    },
+    "swe1": {
+      "input": 1015,
+      "output": 1542,
+      "calls": 1
+    },
+    "reviewer1": {
+      "input": 1137,
+      "output": 102,
+      "calls": 1
+    },
+    "qa1": {
+      "input": 1239,
+      "output": 325,
+      "calls": 1
+    },
+    "pm1": {
+      "input": 3182,
+      "output": 7029,
+      "calls": 2
+    }
+  },
+  "title": "Amar cha-er dokaner jonno ekta choto one-page website banao: menu te 4 ta cha da",
+  "profile": "tokensbd",
+  "ceoModel": "claude-haiku-5-5",
+  "workers": [
+    "claude-haiku-5-5",
+    "qwen/qwen-3.7-flash",
+    "z-ai/glm-5.3-flash",
+    "agentrouter:deepseek-v4.1-flash"
+  ],
+  "parallel": 2,
+  "allowCommands": false,
+  "ceoServed": "claude-haiku-5-5"
+}
