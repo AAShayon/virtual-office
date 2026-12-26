@@ -271,8 +271,9 @@
       "focus": "docs/ROUND3.md er brief hubohu mana",
       "assignee": "dev1",
       "deps": [],
-      "status": "todo",
-      "model": "claude-sonnet-5-6"
+      "status": "review",
+      "model": "claude-sonnet-5-6",
+      "note": "Bodlechi: js/google-auth.js, js/schema.js, js/sheets-store.js, js/views.js (eaten line), ar charti test file. memory-store.js bodlano lageni; forms.js, app.js chhuini. Test chalano hoyni. calc.js-e unsavedGoal ache kina jachai korini."
     },
     {
       "id": "R3-T2",
@@ -290,7 +291,7 @@
       "focus": "Budget choto: file ekbar pora, ekbar lekha",
       "assignee": "swe1",
       "deps": [],
-      "status": "todo",
+      "status": "doing",
       "model": "claude-sonnet-5-6"
     },
     {
@@ -373,9 +374,9 @@
       "calls": 4
     },
     "dev1": {
-      "input": 288950,
-      "output": 65125,
-      "calls": 3
+      "input": 429280,
+      "output": 78725,
+      "calls": 4
     },
     "swe1": {
       "input": 58181,

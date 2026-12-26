@@ -20,7 +20,7 @@ const MAX_PAISA = 1_000_000_000 * 100;
 
 export function emptyData() {
   return {
-    entries: [], dues: [], repayments: [], fixed: [],
+    entries: [], dues: [], repayments: [], fixed: [], skipped: 0,
     settings: { salary: 0, salaryFrom: '', goal: 0, goalFrom: '', startDate: '', openingCash: 0, openingSavings: 0 },
   };
 }
@@ -78,7 +78,7 @@ const READERS = {
     const allowed = type === 'income' ? INCOME : type === 'expense' ? EXPENSE : null;
     return {
       date: date(r.date), type, amount: money(r.amount),
-      category: !allowed || allowed.includes(category) ? category : null,
+      category: !allowed || allowed.includes(category) ? category : 'other',
       note: text(r.note), fixedId: text(r.fixedId),
     };
   },
@@ -96,7 +96,7 @@ const READERS = {
     const category = text(r.category);
     return {
       name: text(r.name), amount: money(r.amount),
-      category: category === '' || EXPENSE.includes(category) ? category : null,
+      category: category === '' || EXPENSE.includes(category) ? category : 'other',
       fromMonth: month(r.fromMonth), untilMonth: optional(r.untilMonth, month),
     };
   },
@@ -112,4 +112,11 @@ export function fromRow(tab, array) {
   const fields = READERS[tab](raw);
   if (Object.values(fields).includes(null)) return null;
   return { id, ...fields, updatedAt: text(raw.updatedAt), deleted: false };
+}
+
+// A row with content that is not deleted but cannot be read.
+export function isSkipped(tab, array) {
+  if (array.every((cell) => text(cell) === '')) return false;
+  const deleted = text(array[TABS[tab].indexOf('deleted')]).toUpperCase() === 'TRUE';
+  return !deleted && fromRow(tab, array) === null;
 }

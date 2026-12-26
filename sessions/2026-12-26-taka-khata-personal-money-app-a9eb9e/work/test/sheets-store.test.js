@@ -263,6 +263,28 @@ test('with a duplicate id the last row wins, for load, save and remove', async (
   assert.deepEqual((await store.load()).entries, []);
 });
 
+test('load counts the rows it could not read', async () => {
+  const google = fakeGoogle();
+  const entry = (id, changes = {}) => row('Entries', { ...lunch, id, ...changes });
+  const broken = (id) => entry(id).map((cell, i) => (i === 3 ? 'abc' : cell));
+  const deleted = (cells) => cells.map((cell, i) => (i === cells.length - 1 ? true : cell));
+  const odd = entry('odd', { category: 'pets' });
+  google.addFile({
+    tabs: withHeaders({
+      Entries: [
+        entry('e1'), broken('bad'), entry(''), entry(''), [], ['', '', ''], deleted(broken('gone')),
+        broken('fixed-later'), entry('fixed-later'), broken('removed-later'), deleted(entry('removed-later')), odd,
+      ],
+      Dues: [['d1', 'not a date']],
+      Settings: [['nonsense', 'x']],
+    }),
+  });
+  const data = await storeOf(google).load();
+  assert.deepEqual(data.entries.map((item) => item.id), ['e1', 'fixed-later', 'odd']);
+  assert.equal(data.entries[2].category, 'other');
+  assert.equal(data.skipped, 5); // bad, two without id, d1, nonsense
+});
+
 test('operations started together create one file and one row', async () => {
   const google = fakeGoogle();
   const store = storeOf(google);

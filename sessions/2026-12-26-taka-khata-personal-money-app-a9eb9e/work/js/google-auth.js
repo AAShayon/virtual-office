@@ -52,7 +52,18 @@ export function createAuth({ clientId, hint, loadScript = loadGoogleScript, now 
   }
 
   return {
+    // Loads the Google script ahead of the click. Opens no window and never fails.
+    async prepare() {
+      if (oauth2()) return;
+      try {
+        await loadScript();
+      } catch {
+        // signIn() tries again and reports the error.
+      }
+    },
+
     // Call from a tap or click, otherwise the browser blocks the window.
+    // No await may come before askGoogle() when the script is already loaded.
     async signIn() {
       if (!clientId) throw fail('auth', 'No Google client ID is set');
       if (!oauth2()) {

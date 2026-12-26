@@ -103,6 +103,32 @@ test('a script that does not load is a network error', async () => {
   await assert.rejects(empty.signIn(), { code: 'network' });
 });
 
+test('prepare loads the script once and opens no window', async () => {
+  let loads = 0;
+  const { google, configs } = fakeGoogle();
+  const loadScript = async () => { loads += 1; globalThis.google = google; };
+  const auth = createAuth({ clientId: 'client-1', loadScript });
+  await auth.prepare();
+  await auth.prepare();
+  assert.equal(loads, 1);
+  assert.equal(configs.length, 0);
+  assert.equal(auth.valid(), false);
+});
+
+test('prepare swallows a loading error', async () => {
+  const auth = createAuth({ clientId: 'client-1', loadScript: async () => { throw new Error('offline'); } });
+  assert.equal(await auth.prepare(), undefined);
+});
+
+test('with the script loaded, signIn opens the window before it returns', async () => {
+  let requests = 0;
+  const { auth } = authWith((config) => { requests += 1; config.callback(GRANTED); });
+  await auth.prepare();
+  const pending = auth.signIn();
+  assert.equal(requests, 1); // no await in between, so still inside the click
+  await pending;
+});
+
 test('a missing client ID is an auth error', async () => {
   const { auth, configs } = authWith(undefined, { clientId: '' });
   await assert.rejects(auth.signIn(), { code: 'auth' });

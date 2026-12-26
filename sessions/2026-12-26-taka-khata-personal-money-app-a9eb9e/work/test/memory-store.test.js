@@ -66,6 +66,10 @@ test('saveSettings merges a partial update', async () => {
   assert.equal(settings.goal, 600000);
 });
 
+test('load reports no skipped rows', async () => {
+  assert.equal((await createMemoryStore().load()).skipped, 0);
+});
+
 test('unknown tab throws code unknown', async () => {
   await assert.rejects(createMemoryStore().save('Nope', {}), { code: 'unknown' });
 });

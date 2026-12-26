@@ -1,5 +1,5 @@
 // Google Sheets store (PRD sections 4 to 6). Same interface as the memory store, plus url().
-import { TABS, emptyData, fromRow, newId, toRow } from './schema.js';
+import { TABS, emptyData, fromRow, isSkipped, newId, toRow } from './schema.js';
 
 const DRIVE = 'https://www.googleapis.com/drive/v3/files';
 const SHEETS = 'https://sheets.googleapis.com/v4/spreadsheets';
@@ -156,10 +156,15 @@ export function createSheetsStore({ getToken, fetch = globalThis.fetch }) {
     return updates;
   }
 
-  // The last row of an id wins, even if that row is deleted.
+  // The last row of an id wins, even if that row is deleted. Rows without an id stay apart,
+  // keyed by their position (a number, so it cannot clash with an id).
   function parseRows(tab, rows) {
-    const byId = new Map(rows.slice(1).map((row) => [text(row[0]), row]));
-    return [...byId.values()].map((row) => fromRow(tab, row)).filter(Boolean);
+    const byId = new Map(rows.slice(1).map((row, i) => [text(row[0]) || i, row]));
+    const latest = [...byId.values()];
+    return {
+      rows: latest.map((row) => fromRow(tab, row)).filter(Boolean),
+      skipped: latest.filter((row) => isSkipped(tab, row)).length,
+    };
   }
 
   async function read() {
@@ -172,7 +177,8 @@ export function createSheetsStore({ getToken, fetch = globalThis.fetch }) {
 
     const data = emptyData();
     ALL_TABS.forEach((tab, i) => {
-      const rows = parseRows(tab, tables[i]);
+      const { rows, skipped } = parseRows(tab, tables[i]);
+      data.skipped += skipped;
       if (tab !== 'Settings') data[KEYS[tab]] = rows;
       else for (const { id, value } of rows) data.settings[id] = value;
     });

@@ -123,7 +123,7 @@ function limitCard(plan) {
 function overMonth(plan) {
   if (!(plan.shortfall > 0)) return '';
   // The part of the money set aside for savings that the shortfall uses up (PRD 3.3).
-  const eaten = Math.min(plan.shortfall, plan.savings);
+  const eaten = Math.min(plan.shortfall, plan.unsavedGoal);
   return html`<div class="notice notice-warn">${icon('alert')}<div>
     <p><strong>${t('home.shortfall', { amount: money(plan.shortfall) })}</strong></p>
     ${eaten > 0 ? html`<p>${t('home.goalEaten', { amount: money(eaten) })}</p>` : ''}

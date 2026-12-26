@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { TABS, toRow, fromRow, emptyData, newId } from '../js/schema.js';
+import { TABS, toRow, fromRow, isSkipped, emptyData, newId } from '../js/schema.js';
 import { demoData } from '../js/demo-data.js';
 
 test('tabs, columns and order match the PRD', () => {
@@ -33,14 +33,38 @@ test('deleted, id-less and invalid rows give null', () => {
   const good = ['e1', '2026-12-11', 'expense', 10, 'food', '', '', '', false];
   const change = (i, value) => good.map((cell, j) => (j === i ? value : cell));
   assert.ok(fromRow('Entries', good));
-  for (const [i, value] of [[8, true], [8, 'TRUE'], [0, ''], [1, '2026-02-30'], [2, 'gift'], [3, -5], [3, 'abc'], [4, 'salary']]) {
+  for (const [i, value] of [[8, true], [8, 'TRUE'], [0, ''], [1, '2026-02-30'], [2, 'gift'], [3, -5], [3, 'abc']]) {
     assert.equal(fromRow('Entries', change(i, value)), null, `column ${i} = ${value}`);
+  }
+});
+
+test('an unknown category becomes other and the row is kept', () => {
+  const entry = (type, category) => fromRow('Entries', ['e1', '2026-12-11', type, 10, category]);
+  assert.equal(entry('expense', 'salary').category, 'other');
+  assert.equal(entry('expense', '').category, 'other');
+  assert.equal(entry('income', 'food').category, 'other');
+  assert.equal(entry('income', 'salary').category, 'salary');
+  assert.equal(fromRow('Fixed', ['f1', 'Rent', 10, 'pets', '2026-12']).category, 'other');
+});
+
+test('isSkipped is true only for a filled, not deleted, unreadable row', () => {
+  const good = ['e1', '2026-12-11', 'expense', 10, 'food', '', '', '', false];
+  const change = (i, value) => good.map((cell, j) => (j === i ? value : cell));
+  assert.equal(isSkipped('Entries', good), false);
+  assert.equal(isSkipped('Entries', change(3, 'abc')), true);
+  assert.equal(isSkipped('Entries', change(0, '')), true);
+  assert.equal(isSkipped('Entries', []), false);
+  assert.equal(isSkipped('Entries', ['', '', '']), false);
+  for (const deleted of [true, 'TRUE']) {
+    const row = change(3, 'abc');
+    row[8] = deleted;
+    assert.equal(isSkipped('Entries', row), false);
   }
 });
 
 test('emptyData and newId', () => {
   assert.deepEqual(emptyData(), {
-    entries: [], dues: [], repayments: [], fixed: [],
+    entries: [], dues: [], repayments: [], fixed: [], skipped: 0,
     settings: { salary: 0, salaryFrom: '', goal: 0, goalFrom: '', startDate: '', openingCash: 0, openingSavings: 0 },
   });
   assert.notEqual(newId(), newId());
