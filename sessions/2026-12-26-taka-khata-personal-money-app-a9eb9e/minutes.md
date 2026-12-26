@@ -163,6 +163,8 @@ Kaj 2 chhoto bhage abar korte chai. Budget baraben?
 
 **Rafiq:** js/forms.js banalam, onno file bodlaini. Export: openForm, confirmBox, readSetup. Run ba test kora hoyni. Onuman: tab nam Entries, Dues, Repayments, Fixed; notun lekhar id store/app dibe. Egulo schema-r sathe milano dorkar.
 
+**Rafiq:** js/app.js banalam, onno file chhuini. Kichhui run ba test kora hoyni. MD server diye khule #demo-te dekhben: sign-in chhara Aj screen, lekha jog, bodlano, mocha. Google sign-in, Sheet-e save ar store-er notun id neowa jachai hoyni.
+
 ## Board
 
 - [x] R1-T1 Date ar hisab er logic, test shoho (Rafiq, done) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
@@ -173,4 +175,4 @@ Kaj 2 chhoto bhage abar korte chai. Budget baraben?
 - [x] R2-T3 Shob screen er views (Sadia, done) - focus: Demo mode e puro app shuru theke shesh porjonto cholbe
 - [ ] R3-T1 Task A: choto shongshodhon, test shoho (Sadia, review) - focus: docs/ROUND3.md er brief hubohu mana
 - [ ] R3-T2 Task B: js/forms.js (Rafiq, review) - focus: Budget choto: file ekbar pora, ekbar lekha
-- [ ] R3-T3 Task C: js/app.js (Rafiq, todo) - focus: MD nije browser e app chaliye dekhte parben
+- [ ] R3-T3 Task C: js/app.js (Rafiq, review) - focus: MD nije browser e app chaliye dekhte parben

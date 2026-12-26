@@ -27,7 +27,7 @@
       "title": "Senior Software Engineer",
       "model": "claude-opus-5-6",
       "why": "",
-      "served": "claude-sonnet-5-6"
+      "served": "claude-opus-5-6"
     },
     {
       "id": "qa1",
@@ -314,8 +314,9 @@
       "deps": [
         "R3-T2"
       ],
-      "status": "todo",
-      "model": "claude-opus-5-6"
+      "status": "review",
+      "model": "claude-opus-5-6",
+      "note": "js/app.js banalam, onno file chhuini. Kichhui run ba test kora hoyni. MD server diye khule #demo-te dekhben: sign-in chhara Aj screen, lekha jog, bodlano, mocha. Google sign-in, Sheet-e save ar store-er notun id neowa jachai hoyni."
     }
   ],
   "rounds": [
@@ -380,9 +381,9 @@
       "calls": 4
     },
     "swe1": {
-      "input": 142163,
-      "output": 41106,
-      "calls": 2
+      "input": 294920,
+      "output": 66710,
+      "calls": 3
     },
     "qa1": {
       "input": 147856,
