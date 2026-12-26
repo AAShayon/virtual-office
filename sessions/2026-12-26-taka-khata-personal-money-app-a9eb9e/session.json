@@ -53,7 +53,7 @@
       "title": "Software Developer",
       "model": "claude-sonnet-5-6",
       "why": "",
-      "served": "claude-sonnet-5-6"
+      "served": "claude-haiku-5-5"
     },
     {
       "id": "designer1",
@@ -348,7 +348,7 @@
       "focus": "docs/ROUND4.md er Task A er protita screen shongshodhon kora",
       "assignee": "designer1",
       "deps": [],
-      "status": "todo",
+      "status": "doing",
       "model": "claude-sonnet-5-6"
     },
     {
@@ -367,8 +367,9 @@
       "focus": "docs/ROUND4.md er Task B onujayi README.md lekha",
       "assignee": "dev1",
       "deps": [],
-      "status": "todo",
-      "model": "claude-haiku-5-5"
+      "status": "review",
+      "model": "claude-haiku-5-5",
+      "note": "I created README.md in the project root, covering each Task B point in ROUND4.md: a Banglish summary, demo link, privacy, local run, tests, client ID location, and one line per js/ file. I did not change any other file. Nothing is run or tested yet. The file is about 65 lines, not 40. The `npm test` wording and port 8000 are not checked against package.json."
     }
   ],
   "rounds": [
@@ -444,9 +445,9 @@
       "calls": 5
     },
     "dev1": {
-      "input": 429280,
-      "output": 78725,
-      "calls": 4
+      "input": 473390,
+      "output": 82752,
+      "calls": 5
     },
     "swe1": {
       "input": 294920,

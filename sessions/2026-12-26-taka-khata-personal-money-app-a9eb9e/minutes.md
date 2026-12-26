@@ -208,6 +208,10 @@ Kaj 2 chhoto bhage abar korte chai. Budget baraben?
 
 ### Project Manager puts up the board
 
+### Team at work
+
+**Sadia:** I created README.md in the project root, covering each Task B point in ROUND4.md: a Banglish summary, demo link, privacy, local run, tests, client ID location, and one line per js/ file. I did not change any other file. Nothing is run or tested yet. The file is about 65 lines, not 40. The `npm test` wording and port 8000 are not checked against package.json.
+
 ## Board
 
 - [x] R1-T1 Date ar hisab er logic, test shoho (Rafiq, done) - focus: Hisab PRD section 3 ar 8.1 er shathe hubohu milbe, shob taka integer paisa
@@ -219,5 +223,5 @@ Kaj 2 chhoto bhage abar korte chai. Budget baraben?
 - [x] R3-T1 Task A: choto shongshodhon, test shoho (Sadia, done) - focus: docs/ROUND3.md er brief hubohu mana
 - [x] R3-T2 Task B: js/forms.js (Rafiq, done) - focus: Budget choto: file ekbar pora, ekbar lekha
 - [x] R3-T3 Task C: js/app.js (Rafiq, done) - focus: MD nije browser e app chaliye dekhte parben
-- [ ] R4-T1 Task A: screen er shongshodhon (Farhana, todo) - focus: docs/ROUND4.md er Task A er protita screen shongshodhon kora
-- [ ] R4-T2 Task B: README.md (Sadia, todo) - focus: docs/ROUND4.md er Task B onujayi README.md lekha
+- [ ] R4-T1 Task A: screen er shongshodhon (Farhana, doing) - focus: docs/ROUND4.md er Task A er protita screen shongshodhon kora
+- [ ] R4-T2 Task B: README.md (Sadia, review) - focus: docs/ROUND4.md er Task B onujayi README.md lekha
