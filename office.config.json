@@ -2,7 +2,7 @@
   "company": "MD Studio",
   "port": 4310,
   "defaultProfile": "claude",
-  "leadRoles": ["pm", "swe"],
+  "leadRoles": ["pm", "swe", "qa", "reviewer"],
   "limits": { "parallel": 2, "maxTasks": 6, "maxTeam": 7, "fixRounds": 1, "talkTimeoutSec": 180, "workTimeoutSec": 600, "maxBudgetUsdPerCall": 1 },
   "profiles": {
     "tokensbd": {
@@ -11,13 +11,21 @@
       "keyEnv": "TOKENSBD_API_KEY",
       "keyFile": "~/.config/tokensbd/api-key",
       "ceo": ["claude-haiku-5-5"],
-      "workers": ["claude-haiku-5-5", "qwen/qwen-3.7-flash", "z-ai/glm-5.3-flash"]
+      "workers": ["claude-haiku-5-5", "qwen/qwen-3.7-flash", "z-ai/glm-5.3-flash", "agentrouter:deepseek-v4.1-flash"]
+    },
+    "agentrouter": {
+      "label": "AgentRouter",
+      "baseUrl": "https://agentrouter.org",
+      "keyEnv": "AGENTROUTER_API_KEY",
+      "keyFile": "~/.config/agentrouter/api-key",
+      "ceo": ["deepseek-v4.1-flash"],
+      "workers": ["deepseek-v4.1-flash"]
     },
     "claude": {
       "label": "Claude account",
       "login": true,
       "ceo": ["claude-opus-5-6", "claude-fable-5-2"],
-      "workers": ["claude-sonnet-5-6", "claude-haiku-5-5", "qwen-cli"]
+      "workers": ["claude-sonnet-5-6", "claude-haiku-5-5", "agentrouter:deepseek-v4.1-flash", "tokensbd:claude-haiku-5-5", "qwen-cli"]
     },
     "gateway": {
       "label": "Local gateway",

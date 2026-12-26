@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { runAgent as defaultRun } from './providers.js';
-import { BUILDERS, extractJSON, normalizeTeam, normalizeBoard, schedule } from './plan.js';
+import { BUILDERS, resolveModel, extractJSON, normalizeTeam, normalizeBoard, schedule } from './plan.js';
 
 const clip = (s, n) => (s.length > n ? s.slice(0, n) + '\n[cut]' : s);
 const SPEAK = 'Reply in the language and script the MD used (Bangla, Banglish or English). Speak plainly, in first person, no markdown.';
@@ -83,7 +83,7 @@ export class Office {
 
   async #round(session, signal) {
     const round = session.rounds.at(-1);
-    const ctx = { session, round, signal, log: [], profile: this.config.profiles[session.profile] };
+    const ctx = { session, round, signal, log: [] };
     let status = 'done', text = '';
     try {
       this.emit(session.id, { type: 'round', round: round.n, prompt: round.prompt });
@@ -125,10 +125,10 @@ export class Office {
   }
 
   async #ask(ctx, m, prompt, { access = null, system = '' } = {}) {
-    const { session, signal, profile } = ctx;
+    const { session, signal } = ctx;
     const { limits } = this.config;
     const call = (model) => this.run({
-      model, profile, signal, prompt, access, system: this.#system(ctx, m, system),
+      ...resolveModel(model, session.profile, this.config.profiles), signal, prompt, access, system: this.#system(ctx, m, system),
       cwd: this.store.work(session.id), commands: session.allowCommands, budget: limits.maxBudgetUsdPerCall,
       timeoutMs: (access ? limits.workTimeoutSec : limits.talkTimeoutSec) * 1000,
       onTool: (tool, target) => this.emit(session.id, { type: 'tool', who: m.id, tool, target }),
@@ -202,7 +202,7 @@ ${round.prompt}
 ${this.#background(ctx)}
 
 Current team: ${team}.
-Hire only the people this work needs, at most ${maxTeam} in total. There must be one pm, one ba, one swe (the senior engineer, who leads the technical side and builds) and one qa. Add a dev or designer only if there is enough work. Allowed roles: pm, ba, swe, designer, dev, qa, reviewer. Allowed models: ${session.workers.join(', ')} (${this.leadRoles.join(' and ')} get theirs automatically). Small jobs need one or two builders.
+Hire only the people this work needs, at most ${maxTeam} in total. There must be one pm, one ba, one swe (the senior engineer, who leads the technical side and builds), one qa and one reviewer (security). Add a dev or designer only if there is enough work. Allowed roles: pm, ba, swe, designer, dev, qa, reviewer. Allowed models: ${session.workers.join(', ')} (${this.leadRoles.join(' and ')} get theirs automatically). Small jobs need one or two builders.
 Use this shape:
 {"say":"what you tell the MD: how you understood it and what happens next, max 45 words","goal":"one sentence","focus":["2 to 5 short points taken from the request that all work must serve"],"hires":[{"role":"dev","name":"short Bangladeshi first name","title":"job title","model":"one allowed model","why":"short reason"}]}`,
     (j) => { if (typeof j.say !== 'string' || !j.say.trim()) throw new Error('"say" is missing'); return j; }, { system: SPEAK });
@@ -229,7 +229,7 @@ Use this shape:
       designer: 'Give the look, layout and one interaction that matters.',
       swe: 'Set the technical approach and the files, and name one risk. Prefer few files and no dependencies.',
       dev: 'Say how you would build your part within the senior engineer\'s approach.',
-      reviewer: 'Name the quality or security point to watch.',
+      reviewer: 'Name the main security point to watch in this work, or say plainly that the risk is low.',
       qa: 'Say how you will check it, with the most important test.',
       pm: 'Sum up how you will split the work and what comes first.',
     };
@@ -246,7 +246,7 @@ Use this shape:
     const builders = team.filter((m) => BUILDERS.includes(m.role));
     const board = await this.#askJSON(ctx, team.find((m) => m.role === 'pm'), `${facts}\n\nMeeting:\n${ctx.log.join('\n')}
 
-Write the board. At most ${this.config.limits.maxTasks} tasks, fewer is better; do not make tasks for meetings or QA. Two tasks that touch the same file must depend on each other. List tasks in working order. "focus" is the number of the focus point the task serves; every focus point needs at least one task.
+Write the board. At most ${this.config.limits.maxTasks} tasks, fewer is better; do not make tasks for meetings, QA or security review. Two tasks that touch the same file must depend on each other. List tasks in working order. "focus" is the number of the focus point the task serves; every focus point needs at least one task.
 Give the hardest or most central task to the senior engineer (swe). Assign tasks only to: ${builders.map((m) => `${m.id} (${m.name}, ${m.title})`).join(', ')}.
 Use this shape:
 {"epic":"name","stories":[{"title":"As a user I ...","tasks":[{"id":"t1","title":"short","focus":1,"assignee":"${builders[0].id}","instructions":"what to build, exact file names, how it connects to other files","acceptance":["checkable statement"],"dependsOn":[]}]}]}`,
@@ -278,7 +278,7 @@ Your task ${t.id}: ${t.title}
 ${t.instructions}
 ${t.focus ? `It serves this point of the MD's request: ${t.focus}` : ''}
 Acceptance criteria:\n${t.acceptance.map((a) => `- ${a}`).join('\n') || '- The task works as described'}
-${fix ? `\nQA rejected it. Fix this:\n${fix}\n` : ''}
+${fix ? `\nThe checks rejected it. Fix this:\n${fix}\n` : ''}
 The project folder is ${this.store.work(session.id)} and it is the only place you can write. Use full paths inside it. Look at existing files before editing. Do only this task, completely. ${session.allowCommands ? 'You may run node, npm test and python3 to check your work.' : 'You cannot run commands, so say that your work is not run yet.'}
 Finish with at most 40 words on what you changed.`, { access: 'edit', system: SPEAK });
       this.#say(ctx, m, clip(text, 800));
@@ -294,33 +294,42 @@ Finish with at most 40 words on what you changed.`, { access: 'edit', system: SP
 
   async #quality(ctx, tasks) {
     const { session } = ctx;
-    const qa = session.team.find((m) => m.role === 'qa');
+    const inspectors = ['qa', 'reviewer'].map((role) => session.team.find((m) => m.role === role)).filter(Boolean);
     for (let pass = 0; ; pass++) {
       const open = tasks.filter((t) => t.status === 'review');
       if (!open.length) return;
-      this.#phase(ctx, 'review', pass ? 'QA checks the fixes' : 'QA checks the work');
-      const result = await this.#askJSON(ctx, qa, `Check these tasks against their acceptance criteria. The project folder is ${this.store.work(session.id)}. Read the actual files; do not trust the builder's words. ${session.allowCommands ? 'Run node, npm test or python3 where that proves something.' : 'You cannot run anything here, so judge by reading, and say so.'} Do not change files.
+      this.#phase(ctx, 'review', pass ? 'QA and security check the fixes' : 'QA and security check the work');
+      const inspect = (m) => this.#askJSON(ctx, m, `${m.role === 'qa' ? 'Check these tasks against their acceptance criteria.' : 'Review the security of these tasks: injection and XSS, secrets in code, unsafe input or file handling, risky third-party code, private data.'} The project folder is ${this.store.work(session.id)}. Read the actual files; do not trust the builder's words. ${session.allowCommands ? 'Run node, npm test or python3 where that proves something.' : 'You cannot run anything here, so judge by reading, and say so.'} Do not change files.
 
 The MD's request: ${clip(ctx.round.prompt, 3000)}
 ${open.map((t) => `${t.id} ${t.title}\n${t.acceptance.map((a) => `- ${a}`).join('\n')}`).join('\n\n')}
 
-Fail a task only for a real defect or an unmet criterion.
+${m.role === 'qa' ? 'Fail a task only for a real defect or an unmet criterion.' : 'Fail a task only for a weakness someone could really exploit here. QA covers everything else.'} Give a result for every task.
 Use this shape:
 {"say":"your summary for the team, max 40 words","results":[{"id":"${open[0].id}","pass":true,"note":"evidence, or exactly what to fix"}]}`,
       (j) => { if (!Array.isArray(j.results)) throw new Error('"results" is missing'); return j; }, { access: 'read', system: SPEAK });
-      if (result.say) this.#say(ctx, qa, clip(String(result.say), 800));
+      // Both must finish before anything else starts, so a failure in one never leaves the other running.
+      const settled = await Promise.allSettled(inspectors.map(inspect));
+      const broken = settled.find((s) => s.status === 'rejected');
+      if (broken) throw broken.reason;
+      const reviews = settled.map((s, i) => ({ who: inspectors[i], ...s.value }));
+      for (const r of reviews) if (r.say) this.#say(ctx, r.who, clip(String(r.say), 800));
       const rejected = [];
       for (const t of open) {
-        const r = result.results.find((x) => x?.id === t.id);
-        if (r?.pass === true) this.#task(ctx, t, 'done', String(r.note ?? ''));
-        else rejected.push([t, String(r?.note ?? 'QA gave no result for this task.')]);
+        const verdicts = reviews.map((r) => {
+          const found = r.results.find((x) => x?.id === t.id);
+          return { pass: found?.pass === true, note: `${r.who.role === 'qa' ? 'QA' : 'Security'}: ${found?.note ?? 'gave no result for this task.'}` };
+        });
+        const problems = verdicts.filter((v) => !v.pass);
+        if (!problems.length) this.#task(ctx, t, 'done', verdicts.map((v) => v.note).join('\n'));
+        else rejected.push([t, problems.map((v) => v.note).join('\n')]);
       }
       if (!rejected.length) return;
       if (pass >= this.config.limits.fixRounds) {
-        for (const [t, note] of rejected) this.#task(ctx, t, 'failed', `QA: ${note}`);
+        for (const [t, note] of rejected) this.#task(ctx, t, 'failed', note);
         return;
       }
-      this.#phase(ctx, 'work', 'Fixing what QA found');
+      this.#phase(ctx, 'work', 'Fixing what the checks found');
       const notes = new Map(rejected.map(([t, note]) => [t.id, note]));
       await schedule(rejected.map(([t]) => t), session.parallel, (t) => this.#build(ctx, t, tasks, notes.get(t.id)),
         (t) => this.#task(ctx, t, 'failed', 'Not fixed: a task it depends on failed.'));
@@ -337,7 +346,7 @@ Result of each task:\n${tasks.map((t) => `${t.id} ${t.title}: ${t.status}. ${t.n
 
 Files now:\n${this.store.files(session.id).slice(0, 80).map((f) => f.path).join('\n')}
 
-Commands were ${session.allowCommands ? 'allowed' : 'not allowed, so nothing was run; QA only read the files'}.
+Commands were ${session.allowCommands ? 'allowed' : 'not allowed, so nothing was run; QA and security only read the files'}.
 Report to the MD: what is ready, which file to open, and honestly what failed or was not tested. Max 80 words.`, { system: SPEAK });
     round.report = clip(text, 3000);
     this.#say(ctx, ceo, round.report);

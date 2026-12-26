@@ -11,11 +11,17 @@ export function extractJSON(text) {
 
 export const ROLES = {
   ceo: 'CEO', pm: 'Project Manager', ba: 'Business Analyst', designer: 'UI/UX Designer',
-  swe: 'Senior Software Engineer', dev: 'Software Engineer', qa: 'QA Engineer', reviewer: 'Code Reviewer',
+  swe: 'Senior Software Engineer', dev: 'Software Engineer', qa: 'QA Engineer', reviewer: 'Security and Code Reviewer',
 };
 const DEFAULT_NAMES = { pm: 'Nadia', ba: 'Tanvir', designer: 'Mim', swe: 'Farhan', dev: 'Rafi', qa: 'Sadia', reviewer: 'Arif' };
-const REQUIRED = ['pm', 'ba', 'swe', 'qa'];
+const REQUIRED = ['pm', 'ba', 'swe', 'qa', 'reviewer'];
 export const BUILDERS = ['swe', 'dev', 'designer'];
+/** "account:model" runs on another configured AI account; a plain name stays on the project's own. */
+export function resolveModel(name, home, profiles) {
+  const cut = name.indexOf(':'), key = name.slice(0, cut);
+  return cut > 0 && Object.hasOwn(profiles, key) ? { profile: profiles[key], model: name.slice(cut + 1) } : { profile: profiles[home], model: name };
+}
+
 const str = (v, max) => String(v ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 
 /** Turns the CEO's hiring list into a valid team: known roles, allowed models, core roles always filled. */

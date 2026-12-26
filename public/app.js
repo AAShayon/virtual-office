@@ -21,7 +21,7 @@ async function api(path, body) {
 const fail = (e) => { $('error').textContent = e.message; };
 
 const LABEL = { idle: 'Ready', running: 'Working', done: 'Done', partial: 'Some tasks failed', failed: 'Failed', stopped: 'Stopped', interrupted: 'Interrupted' };
-const TASK = { todo: 'To do', doing: 'Doing', review: 'In QA', done: 'Done', failed: 'Failed' };
+const TASK = { todo: 'To do', doing: 'Doing', review: 'In review', done: 'Done', failed: 'Failed' };
 let config, scene, stream, current = null, tab = 'talk', replaying = null;
 let S = blank();
 function blank() { return { team: new Map(), feed: [], tasks: [], stories: [], epics: [], rounds: [], usage: {}, phase: '', phaseLabel: '', status: 'idle' }; }
@@ -137,7 +137,7 @@ function boardView(openIds) {
   if (!S.rounds.length) return [h('p', { class: 'soft' }, 'Every request gets its own set of tasks here, with what each one is for.')];
   return [...S.rounds].reverse().flatMap((r) => {
     const tasks = S.tasks.filter((t) => t.round === r.n);
-    const groups = [['todo', 'To do'], ['doing', 'Doing'], ['review', 'In QA'], ['done', 'Finished']]
+    const groups = [['todo', 'To do'], ['doing', 'Doing'], ['review', 'In review'], ['done', 'Finished']]
       .map(([k, label]) => [label, tasks.filter((t) => t.status === k || (k === 'done' && t.status === 'failed'))]);
     return [h('h2', {}, `Request ${r.n}${S.epics[r.n - 1] ? `: ${S.epics[r.n - 1].title}` : ''}`),
       h('div', { class: 'brief' }, h('dl', {},
@@ -154,7 +154,7 @@ function teamView() {
   return [h('p', { class: 'soft' }, `Tokens used: ${total[0].toLocaleString('en')} in, ${total[1].toLocaleString('en')} out`),
     ...people.map((p) => {
       const u = S.usage[p.id], model = u?.model ?? p.model ?? S.ceoModel ?? '';
-      const differs = u?.served && u.served !== model;
+      const differs = u?.served && u.served !== model.replace(/^[a-z]+:/, '');
       return h('div', { class: 'person' }, face(p), h('div', {}, h('b', {}, p.name), h('div', { class: 'soft' }, p.title), h('div', { class: 'small' }, model),
         differs && h('div', { class: 'small warn' }, `Answered by a different model: ${u.served}`),
         u && h('div', { class: 'small soft' }, `${u.calls} calls, ${u.input.toLocaleString('en')} in, ${u.output.toLocaleString('en')} out`), p.why && h('div', { class: 'small soft' }, p.why)));
@@ -236,12 +236,12 @@ function drawSettings() {
   settings.workers = (settings.workers ?? []).filter((w) => p.workers.includes(w));
   if (!settings.workers.length) settings.workers = p.workers.filter((w) => w !== 'qwen-cli');
   const wanted = config.profiles.find((x) => x.key === config.defaultProfile);
-  $('settings-toggle').textContent = `CEO, PM, Senior SWE: ${settings.ceoModel}`;
+  $('settings-toggle').textContent = `Decisions, testing, security: ${settings.ceoModel}`;
   $('standin').textContent = wanted.ready ? '' : `${wanted.ceo[0]} is not available yet. ${wanted.reason}`;
   const select = (value, options, set) => h('select', { onchange: (e) => { set(e.target.value); drawSettings(); } }, options.map(([v, label, off]) => h('option', { value: v, selected: v === value, disabled: Boolean(off) }, label)));
   $('settings').replaceChildren(
     h('label', {}, 'AI account', select(settings.profile, config.profiles.map((x) => [x.key, x.ready ? x.label : `${x.label} (not ready)`, !x.ready]), (v) => { settings.profile = v; })),
-    h('label', {}, 'CEO, PM and Senior SWE model', select(settings.ceoModel, p.ceo.map((m) => [m, m]), (v) => { settings.ceoModel = v; })),
+    h('label', {}, 'Lead model (CEO, PM, Senior SWE, QA, Security)', select(settings.ceoModel, p.ceo.map((m) => [m, m]), (v) => { settings.ceoModel = v; })),
     h('fieldset', {}, h('legend', {}, 'Models the CEO may give to other staff'), p.workers.map((m) => h('label', {}, h('input', { type: 'checkbox', checked: settings.workers.includes(m), onchange: (e) => {
       settings.workers = p.workers.filter((w) => w === m ? e.target.checked : settings.workers.includes(w)); drawSettings();
     } }), ` ${m}`))),

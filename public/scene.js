@@ -192,7 +192,7 @@ export function createScene(stage, labels, company) {
     g.fillStyle = '#edf1ea'; g.font = '36px ui-sans-serif, system-ui, sans-serif'; wrap(g, text, 44, 112, w - 88, 48, 5);
   });
   meetingScreen.redraw(); box(5.7, 2.2, 0.08, DARK, 4.6, 2.15, -10.14); screen(5.5, 2.05, meetingScreen.tex, 4.6, 2.15, -10.08);
-  const COLS = [['todo', 'To do', '#a9b8af'], ['doing', 'Doing', '#f2b544'], ['review', 'QA', '#8fb8ea'], ['done', 'Done', '#6fcf97']];
+  const COLS = [['todo', 'To do', '#a9b8af'], ['doing', 'Doing', '#f2b544'], ['review', 'Review', '#8fb8ea'], ['done', 'Done', '#6fcf97']];
   const wallBoard = canvasTexture(1024, 420, (g, w, h, tasks = []) => {
     g.fillStyle = '#f6f1e6'; g.fillRect(0, 0, w, h); g.textBaseline = 'top';
     COLS.forEach(([key, label, color], i) => {

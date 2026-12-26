@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
 import { execFileSync } from 'node:child_process';
-import { extractJSON, normalizeTeam, normalizeBoard, schedule } from '../src/plan.js';
+import { extractJSON, normalizeTeam, normalizeBoard, resolveModel, schedule } from '../src/plan.js';
 import { Store, redact, safeJoin } from '../src/store.js';
 import { createApp } from '../src/server.js';
 import { claudeArgs, childEnv } from '../src/providers.js';
@@ -23,7 +23,7 @@ const board = { epic: 'E', stories: [{ title: 'S', tasks: [
   { id: 'b', title: 'B', assignee: 'dev1', instructions: 'y', acceptance: ['ok'], dependsOn: ['a'] }] }] };
 
 /** Stands in for the AI: answers by what each prompt asks for. */
-function fakeAI({ qa = () => true, onBuild = () => {} } = {}) {
+function fakeAI({ qa = () => true, security = false, onBuild = () => {} } = {}) {
   const calls = [];
   let qaRuns = 0;
   return { calls, run: async (o) => {
@@ -34,7 +34,7 @@ function fakeAI({ qa = () => true, onBuild = () => {} } = {}) {
     else if (o.prompt.includes('Write the board')) text = JSON.stringify(board);
     else if (o.access === 'edit') { await onBuild(o); fs.writeFileSync(path.join(o.cwd, 'index.html'), '<h1>hi</h1>'); o.onTool('Write', 'index.html'); text = 'Built.'; }
     else if (o.access === 'read') {
-      qaRuns++;
+      if (o.prompt.startsWith('Check')) qaRuns++; else if (security) return { text: JSON.stringify({ results: o.prompt.match(/R\d+-T\d+(?= )/g).map((id) => ({ id, pass: false, note: 'XSS' })) }), served: 's', usage: { input: 1, output: 1 } };
       const ids = [...new Set(o.prompt.match(/R\d+-T\d+/g))];
       text = JSON.stringify({ say: 'Checked', results: ids.map((id) => ({ id, pass: qa(id, qaRuns), note: 'note' })) });
     }
@@ -56,7 +56,7 @@ test('reads JSON with or without a code fence, and rejects prose', () => {
 
 test('team always has the core roles, allowed models and unique names', () => {
   const team = normalizeTeam([{ role: 'dev', name: 'Rafi', model: 'expensive' }, { role: 'dev', name: 'Rafi', model: 'w2' }, { role: 'hacker' }], { workers, maxTeam: 7 });
-  for (const r of ['pm', 'ba', 'swe', 'qa']) assert.ok(team.some((m) => m.role === r), r);
+  for (const r of ['pm', 'ba', 'swe', 'qa', 'reviewer']) assert.ok(team.some((m) => m.role === r), r);
   assert.ok(team.every((m) => workers.includes(m.model)));
   assert.equal(new Set(team.map((m) => m.name)).size, team.length);
   assert.equal(new Set(team.map((m) => m.id)).size, team.length);
@@ -121,6 +121,20 @@ test('QA rejection sends work back once, then marks it failed honestly', async (
   const b = broken.office.start({ prompt: 'x' }); await broken.office.active.done;
   assert.equal(broken.store.load(b).status, 'partial');
   assert.ok(broken.store.load(b).tasks.every((t) => t.status === 'failed'));
+});
+
+test('work with a security hole is never marked done, even when QA passes it', async () => {
+  const o = office(fakeAI({ security: true }));
+  const id = o.office.start({ prompt: 'x' }); await o.office.active.done;
+  const s = o.store.load(id);
+  assert.equal(s.status, 'partial');
+  assert.ok(s.tasks.every((t) => t.status === 'failed' && t.note === 'Security: XSS'));
+});
+
+test('a worker model can live on another AI account', () => {
+  const profiles = { home: { a: 1 }, other: { b: 2 } };
+  assert.deepEqual(resolveModel('other:m/x', 'home', profiles), { profile: { b: 2 }, model: 'm/x' });
+  assert.deepEqual(resolveModel('qwen/x:free', 'home', profiles), { profile: { a: 1 }, model: 'qwen/x:free' });
 });
 
 test('stop ends the round and frees the office', async () => {
