@@ -113,7 +113,8 @@
       "deps": [
         "R1-T1"
       ],
-      "status": "todo"
+      "status": "review",
+      "note": "script.js-e calculateTotal (pure function, teas array ar state theke jog, 0 quantity bad) ar updateTotal add korechi; #total-btn click-e textContent diye \"মোট: ৳X\" dekhay. index.html-e already #total-btn ar #total chhilo, tai change lage ni. Kichhui run kori ni, tai ekhono test hoyni."
     },
     {
       "id": "R1-T3",
@@ -188,9 +189,9 @@
       "calls": 1
     },
     "swe1": {
-      "input": 20363,
-      "output": 4336,
-      "calls": 2
+      "input": 56623,
+      "output": 6311,
+      "calls": 3
     },
     "reviewer1": {
       "input": 1137,

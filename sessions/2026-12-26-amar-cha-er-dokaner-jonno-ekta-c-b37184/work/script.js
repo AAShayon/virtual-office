@@ -15,6 +15,8 @@ teas.forEach(function (tea) {
 });
 
 const menuEl = document.getElementById("menu");
+const totalBtn = document.getElementById("total-btn");
+const totalEl = document.getElementById("total");
 
 function renderMenu() {
   menuEl.textContent = "";
@@ -74,4 +76,20 @@ function renderMenu() {
   });
 }
 
+function calculateTotal(qtyState) {
+  return teas.reduce(function (sum, tea) {
+    const qty = qtyState[tea.id] || 0;
+    if (qty > 0) {
+      sum += tea.price * qty;
+    }
+    return sum;
+  }, 0);
+}
+
+function updateTotal() {
+  totalEl.textContent = "মোট: ৳" + calculateTotal(state);
+}
+
 renderMenu();
+
+totalBtn.addEventListener("click", updateTotal);
